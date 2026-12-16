@@ -1,0 +1,17 @@
+{
+  "mode": "FIXTURE offline preflight only",
+  "catalog": {
+    "F15": "filter fifteen",
+    "F50": "filter fifty",
+    "V20": "valve twenty"
+  },
+  "prompt_sha256": "7e21fe88a7c5c8bdbf4d27766e807b410589b169f918091b72e3c5254274783c",
+  "synthetic_input_seconds": [
+    1.634,
+    1.668,
+    1.508,
+    2.522
+  ],
+  "cap_seconds": 60,
+  "remote_call_executed": false
+}

@@ -27,3 +27,4 @@ Run tests/verify_voice.py to compare SHA-linked inputs and the native receipt. N
 - device.txt is a synthetic Web Audio loop. Physical devices pending. synth.txt covers repeated synthesis. sip-final is a single loopback smoke test. Latest run.json includes competing browser work. Earlier latency.json predates the new decoder.
 providers.json shows local read-only tool replays. retell-sdk.json shows official SDK plus loopback media with fake signaling. No hosted agent evidence.
 rtc.json documents four synthetic local WebRTC turns, including one playback interruption. Timing includes deliberate test delay on turn four.
+retell-preflight.json covers local prompt catalog match and synthetic input durations only. Dashboard observations recorded in docs/MANAGED.md.
