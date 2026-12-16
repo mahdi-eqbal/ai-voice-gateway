@@ -1,0 +1,43 @@
+{
+  "commit": "80a288a5e15f953ccd671db3d34a168335610a5e",
+  "mode": "LOCAL_LIVE ASGI TestClient, synthetic, DB routing override",
+  "at": "2026-12-16T18:58:42.048155+00:00",
+  "ticket": "e726f8b1-acf8-5eae-9da1-5cb966d54da8",
+  "case": "d8bc1ef0c90f4a7aa104610b9244c808",
+  "status": "hold",
+  "events": [
+    "intake"
+  ],
+  "classification": "rfq",
+  "counts": {
+    "cases": 8,
+    "sources": 8,
+    "orders": 0,
+    "outbox": 0
+  },
+  "errors": [
+    "ERP unavailable"
+  ],
+  "replay": "receipt cached",
+  "origin": "independent synthetic operator and caller, no remote confirmation",
+  "parsed_line": {
+    "part": "F15",
+    "qty": 50,
+    "unit": "each"
+  },
+  "events_gateway": [
+    "human",
+    "edit",
+    "confirm",
+    "verify",
+    "approve"
+  ],
+  "fields": {
+    "sku": "F15",
+    "date": null,
+    "unit": "each",
+    "intent": "RFQ",
+    "catalog": 1,
+    "quantity": 50
+  }
+}

@@ -52,7 +52,28 @@ with patch.object(core,'_connect',isolated),TestClient(api.app,raise_server_exce
     assert session.status_code==200,session.status_code
     headers={'Authorization':'Bearer '+session.json()['session']}
     assert client.post('/upload/txt',content=b'test').status_code in (401,403)
-    if '--browser' in sys.argv:
+    rfq='--rfq-fixture' in sys.argv
+    if rfq:
+        if set(sys.argv[2:])!={'--exercise','--rfq-fixture'}:
+            raise ValueError('incompatible test modes')
+        from check import api as request,evt
+        from src.retell_review import review_event
+        sid=uuid.uuid5(uuid.NAMESPACE_URL,'urn:bvg:synthetic:reviewed-rfq:v1')
+        line=dict(sku='F15',quantity=50,unit='each')
+        held=request('turn',review_event(sid,dict(name='request_rfq_review',args=line),
+                    lambda s:request('search_product?sku='+s)))
+        def step(old,text,action,role):
+            event=evt(text,action,old)
+            event['event']=str(uuid.uuid5(sid,action))
+            return request('turn',event,role)
+        assert held['status']=='callback'
+        edited=step(held,'quote F15 50 each','edit','desk')
+        confirmed=step(edited,'yes','confirm','caller')
+        verified=step(confirmed,'fixture contact checked','verify','verifier')
+        a=step(verified,'review only','approve','desk')
+        events=[(e['action'],) for e in request('history/'+str(sid),role='desk')]
+        assert events==[(x,) for x in ('human','edit','confirm','verify','approve')]
+    elif '--browser' in sys.argv:
         from check import api as request,evt
         ticket=json.loads(Path('evidence/handsfree.json').read_text())['states'][-1]['ticket'] if '--guided' in sys.argv else Path('runtime/browser-ticket.txt').read_text()
         state=request('status/'+ticket)
@@ -77,7 +98,7 @@ with patch.object(core,'_connect',isolated),TestClient(api.app,raise_server_exce
         res=client.post('/upload/txt',headers=headers,content=raw)
         assert res.status_code==200,res.status_code
         return res.json()
-    if '--browser' in sys.argv:
+    if rfq or '--browser' in sys.argv:
         from src.handoff import encode,submit,reconcile
         from hashlib import sha256
         assert encode(a)==raw
@@ -102,7 +123,7 @@ with patch.object(core,'_connect',isolated),TestClient(api.app,raise_server_exce
     else:
         case=upload()
     assert case['status']=='hold' and not case['order'] and not case['quote']
-    if '--browser' not in sys.argv:assert upload()['id']==case['id']
+    if not rfq and '--browser' not in sys.argv:assert upload()['id']==case['id']
     if '--race' in sys.argv:
         from concurrent.futures import ThreadPoolExecutor
         from src.handoff import submit
@@ -147,10 +168,12 @@ with patch.object(core,'_connect',isolated),TestClient(api.app,raise_server_exce
     record=dict(commit=ref,mode='LOCAL_LIVE ASGI TestClient, synthetic, DB routing override',at=datetime.datetime.now(datetime.UTC).isoformat(),
         ticket=a['ticket'],case=case['id'],status=case['status'],events=[e['event'] for e in d['events']],
         classification=d['effective'].get('classification'),counts=counts,errors=case['offer']['errors'],replay='same case')
-    if '--browser' in sys.argv:
+    if rfq:
+        record['origin']='independent synthetic operator and caller, no remote confirmation'
+    if rfq or '--browser' in sys.argv:
         record.update(parsed_line={key:lines[0][key] for key in ('part','qty','unit')},events_gateway=[e[0] for e in events],replay='receipt cached',fields=f)
     print(record)
-    (lab.ROOT/('evidence/guided-p02.json' if '--guided' in sys.argv else 'evidence/browser_p02.json' if '--browser' in sys.argv else 'evidence/p02.json')).write_text(json.dumps(record,indent=2))
+    (lab.ROOT/('evidence/rfq-fixture-p02.json' if rfq else 'evidence/guided-p02.json' if '--guided' in sys.argv else 'evidence/browser_p02.json' if '--browser' in sys.argv else 'evidence/p02.json')).write_text(json.dumps(record,indent=2))
 assert not git('status','--porcelain')
 
 

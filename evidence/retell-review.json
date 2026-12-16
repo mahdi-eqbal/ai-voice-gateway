@@ -1,0 +1,17 @@
+{
+  "mode": "Manual projection of hosted readback into LOCAL_LIVE Gateway",
+  "fixture_schema": true,
+  "webhook": false,
+  "desk_visible": true,
+  "unconfirmed": true,
+  "replay": "same ticket",
+  "invalid_rejected": 9,
+  "conflicting_replay_http": 409,
+  "direct_confirmation_http": 409,
+  "p02_sent": false,
+  "readback": {
+    "sku": "F15",
+    "quantity": 50,
+    "unit": "each"
+  }
+}

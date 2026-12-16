@@ -23,3 +23,13 @@ Run python tests/install_sdk.py then node tests/retell.cjs with Playwright avail
 Dashboard checkpoint. BVG Lab - RFQ English 01 is an unpublished single prompt draft using Tell 1 and Cimo (US English). Duration 1.0 m, estimated $0.105/min. Initial storage Everything, Keep forever. Hold until owner selects ZDR and billing and synthetic input are checked. Local tests/retell_draft.py validates fixtures only. The server fixture uses latest_published and cannot target this draft.
 Billing follow-up. Trial credit USD 10 observed and the UI invites enabling auto-recharge. No payment settings changed. No call started.
 First hosted call supersedes pending status. See evidence/retell-first.json. Draft now appends fixtures/retell-rfq-addendum.txt to the original prompt. Local regression only, no second call authorized. Check clarification on unseen ambiguous input before release.
+
+## Retell review boundary
+
+Calls 2 and 3 used the same timed synthetic input. Accuracy mode produced the intended final readback on call 3. No confirmation followed. Keep Cimo, accuracy mode and the existing prompt for now. No keyword boost or additional call was needed. See evidence/retell-comparison.json. Exact utterance matching on a single repeated sample is not a population accuracy estimate.
+
+The draft still has no external tool. tests/retell_review.py uses a manual projection. tests/retell_ingress.py uses FastAPI TestClient with synthetic signed wrapped requests and the running Gateway. The separate tests/p02.py --exercise --rfq-fixture path scripts an independent synthetic approval. Never infer approval from a readback.
+
+Proposed future exposure requires explicit owner approval, an eligible HTTPS host, protected signing key injection and a dedicated test agent. Expose only POST /retell/v1/review with edge rate and size limits, no request body logs, strict agent binding and a time-limited test window. No direct access to Gateway, P02, PostgreSQL or operator routes. Keep all unconfirmed items on the desk. Use a single final review request per call. No automatic retries after uncertain writes. Verify payload compatibility and disable the endpoint immediately after the test. Only synthetic content may be used. No tunnel is configured.
+
+Protocol references [custom functions](https://docs.retellai.com/build/single-multi-prompt/custom-function) and [raw signature verification](https://docs.retellai.com/features/secure-webhook).

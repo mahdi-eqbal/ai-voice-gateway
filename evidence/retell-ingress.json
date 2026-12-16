@@ -1,0 +1,10 @@
+{
+  "mode": "FIXTURE signed ASGI to LOCAL_LIVE Gateway and PostgreSQL",
+  "rejected_before_gateway": 7,
+  "requests": 2,
+  "persisted_revisions": 1,
+  "desk_visible": true,
+  "transcript_forwarded": false,
+  "public_endpoint": false,
+  "p02_sent": false
+}
