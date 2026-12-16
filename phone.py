@@ -42,6 +42,7 @@ def respond(raw,state):
         token=pack({k:state[k] for k in ('turn','until','phase','slots')})
         audio=worker('tts',prompt.encode())
         return JSONResponse(dict(context=token,heard=heard,prompt=prompt,phase=phase,turn=state['turn'],retry=retry,
+            reason=decoded.get('reason') if retry else '',slots=state['slots'] if phase=='readback' else None,
             sound=base64.b64encode(audio).decode()))
     except (ValueError,subprocess.SubprocessError):return Response(status_code=422)
     finally:slot.release()
@@ -53,6 +54,12 @@ async def guard(req:Request,call):
     if req.method=='GET' and path in assets:
         name,mime=assets[path]
         out=Response((lab.ROOT/'src'/name).read_bytes(),media_type=mime)
+    elif req.method=='POST' and path=='/practice/example':
+        if req.headers.get('origin')!='http://'+host or req.headers.get('x-practice')!='1' or req.headers.get('content-length')!='0':
+            return Response(status_code=403)
+        # Fixed fictitious prompt, never accepted by the business gateway.
+        out=JSONResponse({'context':pack(dict(turn=4,until=int(time.time())+180,phase='readback',
+            slots=dict(sku='F15',quantity=50,unit='each')))})
     elif req.method=='POST' and path=='/practice':
         h=req.headers
         if h.get('origin')!='http://'+host or h.get('x-practice')!='1' or 'transfer-encoding' in h:return Response(status_code=403)

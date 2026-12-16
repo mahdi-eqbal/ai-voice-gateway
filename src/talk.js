@@ -61,9 +61,32 @@ function reset(){
  ++epoch;stopVoice();release();clearTimeout(expiry);request?.abort();ctx?.close();ctx=null;token=''
  mic.disabled=false;mic.textContent='شروع صحبت'
  el('hint').textContent='Quote filter';el('heard').textContent=el('reply').textContent=''
+ el('why').textContent=el('summary').textContent=''
+ el('manual').hidden=true
  statusLine.textContent='آمادهٔ شروع دوباره'
 }
 el('stop').onclick=reset
+el('manual').onclick=()=>{
+ reset()
+ statusLine.textContent='تمرین دستی پایان یافت. تأیید صوتی انجام نشد و درخواستی ثبت نشد.'
+}
+el('example').onclick=async()=>{
+ reset()
+ const id=epoch
+ mic.disabled=true
+ try{
+ const res=await fetch('/practice/example',{method:'POST',headers:{'X-Practice':'1'}})
+ if(!res.ok)throw Error('HTTP '+res.status)
+ const data=await res.json()
+ if(id!==epoch)return
+ token=data.context
+ el('summary').textContent='F15 × 50 each'
+ el('hint').textContent='Yes, correct'
+ statusLine.textContent='مثال آماده است. شروع صحبت را بزنید و پس از پیام شنیدن، عبارت را یک‌سره بگویید.'
+ mic.disabled=false
+ expiry=setTimeout(reset,150000)
+ }catch(e){fail(e,id)}
+}
 window.onpagehide=reset
 document.onvisibilitychange=()=>{if(document.hidden)reset()}
 function fail(e,id){
@@ -81,6 +104,11 @@ async function send(samples,id){
  if(id!==epoch)return
  clearTimeout(timer)
  token=d.context
+ el('summary').textContent=d.slots?d.slots.sku+' × '+d.slots.quantity+' each':''
+ el('manual').hidden=!d.retry
+ const reasons={weak:'سطح صوت پایین بود.',unmatched:'موتور پاسخ کوتاه هیچ عبارتی پیدا نکرد.',other:'موتور پاسخ کوتاه عبارت دیگری برداشت کرد.',disagree:'دو روش تشخیص روی پاسخ توافق نداشتند.',similarity:'صدا به نمونه‌های مصنوعی تأیید شباهت کافی نداشت.',ambiguous:'امتیاز دو پاسخ نزدیک بود.',conflict:'نتیجه با تشخیص مکالمه سازگار نبود.'}
+ el('why').textContent=d.retry?((reasons[d.reason]||'تأیید رد شد.')+' طول ورودی '+(samples.length/16000).toFixed(1)+' ثانیه'):''
+ 
  el('heard').textContent=d.heard?'Heard · '+d.heard:(d.retry?'تأیید واضح نبود. تعداد قبلی حفظ شد.':'صدا رسید، اما عبارت شناسایی نشد.')
  el('reply').textContent=d.prompt
  el('hint').textContent=d.retry?'Yes, correct':({product:'Filter fifteen',quantity:'Fifteen each',readback:d.turn<4?'Change quantity to fifty each':'Yes, correct',correct:'Change quantity to fifty each',retry:'Quote filter'})[d.phase]||''
@@ -133,7 +161,7 @@ mic.onclick=async()=>{
  const x=e.data
  samples.push(...x)
  if(x.some(v=>Math.abs(v)>.035)){started=true;quiet=0}else quiet+=x.length
- if(samples.length>=128000||(started&&quiet>=9600))finish()
+ if(samples.length>=128000||(started&&quiet>=14400))finish()
  }
  source.connect(node);node.connect(ctx.destination)
  mic.textContent='پایان صحبت';mic.disabled=false

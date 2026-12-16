@@ -104,10 +104,19 @@ def decode(raw,dialog=False,readback=False):
         elif gap>=.002:
             text=candidate
             decision='spectral'
+    reason=''
     if readback and Path('runtime/assent.npz').exists() and heard!='cancel':
         if __package__:from .assent import check
         else:from assent import check
         h,label,sim,margin=check(pcm)
+        positive=('yes','yes correct')
+        if audioop.rms(pcm,2)<=100:reason='weak'
+        elif not h:reason='unmatched'
+        elif h not in positive:reason='other'
+        elif label not in positive:reason='disagree'
+        elif sim<.85:reason='similarity'
+        elif margin<.08:reason='ambiguous'
+        else:reason='conflict'
         if label in ('no','not correct','incorrect','no incorrect') and sim>=.80 and margin>=.04:
             text=heard='no'
             decision='negative'
@@ -117,7 +126,7 @@ def decode(raw,dialog=False,readback=False):
         elif heard=='yes' or (label in ('yes','yes correct') and sim>=.78 and not heard):
             text=heard=''
             decision='uncertain'
-    return dict(heard=heard,grammar=original,text=text,decision=decision,seconds=n/16000,
+    return dict(reason=reason if not heard else '',heard=heard,grammar=original,text=text,decision=decision,seconds=n/16000,
                 words=[[s.word,s.start_frame,s.end_frame] for s in (d.seg() or [])] if original and heard==original else [])
 
 if __name__=='__main__':

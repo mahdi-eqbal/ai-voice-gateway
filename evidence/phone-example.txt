@@ -1,0 +1,2 @@
+PASS isolated F15 x 50 readback, synthetic yes correct, playback and mic shutdown
+PASS silent input, diagnostic, preserved quantity and manual exit
