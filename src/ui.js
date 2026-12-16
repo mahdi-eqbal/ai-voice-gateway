@@ -1,8 +1,17 @@
 const el=id=>document.getElementById(id)
 let current, ticket=crypto.randomUUID(), epoch=0, capture, busy=false
-function interrupt(){
+let live=false,remaining=0
+function endCall(){
+ live=false
+ el('live').textContent='Guided call stopped. No further microphone capture.'
+ el('auto').disabled=false
+ el('guided').disabled=false
+}
+function interrupt(stop=true){
+ if(stop&&live)endCall()
  epoch++
  const a=el('sound')
+ a.onended=null
  a.pause()
  if(a.src) URL.revokeObjectURL(a.src)
  a.removeAttribute('src')
@@ -17,7 +26,7 @@ async function call(path,body){
 }
 function run(fn){return async()=>{
  el('error').textContent=''
- try{await fn()}catch(e){el('error').textContent=e.message}
+ try{await fn()}catch(e){if(live)interrupt();el('error').textContent=e.message}
 }}
 function action(a,text,s,extra={}){
  return call('turn',{event:crypto.randomUUID(),ticket:s?.ticket||ticket,previous:s?.rev||0,action:a,text,binding:s?.binding||'',...extra})
@@ -29,27 +38,40 @@ function describe(s){
 async function turn(a,text='',blob){
  if(busy)return
  busy=true
- interrupt()
+ interrupt(false)
  const seq=epoch
  el('yes').disabled=true
  try{
  let extra={}
  el('heard').textContent=''
+ if(!blob&&live)endCall()
  if(blob){
  el('text').value=''
- const d=await call('audio',blob)
+ const d=await call(el('guided').checked?'audio?dialog=true':'audio',blob)
  if(epoch!==seq)return
  el('heard').textContent='Heard · '+(d.heard||'no clear speech')
  extra.media=d.media
  }
  const s=await action(a,text,current,extra)
  current=s
+ if(s.prompt){
+ const li=document.createElement('li')
+ li.textContent=el('heard').textContent+' → '+s.prompt
+ el('history').append(li)
+ }
  el('result').textContent=describe(s)
  if(epoch!==seq)return
  el('yes').disabled=s.status!=='validated'
  const audio=await call('reply/'+ticket+'?rev='+s.rev)
  if(epoch===seq){
  el('sound').src=URL.createObjectURL(audio)
+ if(live){
+ el('sound').onended=()=>{
+ if(!live||epoch!==seq)return
+ if(['review','callback'].includes(s.phase)||!remaining)return endCall()
+ listenNext()
+ }
+ }
  await el('sound').play()
  }
  }finally{busy=false}
@@ -58,7 +80,7 @@ el('draft').onclick=run(()=>turn('draft',el('text').value))
 el('human').onclick=run(()=>turn('human'))
 el('yes').onclick=run(()=>turn('confirm','yes'))
 el('stop').onclick=interrupt
-el('reset').onclick=()=>{if(busy)return;interrupt();current=null;ticket=crypto.randomUUID();el('yes').disabled=true;el('result').textContent='Ready';el('heard').textContent='';el('text').value=''}
+el('reset').onclick=()=>{if(busy)return;interrupt();current=null;el('history').replaceChildren();ticket=crypto.randomUUID();el('yes').disabled=true;el('result').textContent='Ready';el('heard').textContent='';el('text').value=''}
 el('file').onchange=run(()=>turn('draft','',el('file').files[0]))
 function wav(samples){
  // Align the leading quiet region for the grammar decoder. Keep 100ms before threshold.
@@ -71,10 +93,24 @@ function wav(samples){
  samples.forEach((s,i)=>v.setInt16(44+2*i,Math.max(-1,Math.min(1,s))*32767,true))
  return new Blob([buf],{type:'audio/wav'})
 }
+function listenNext(){
+ remaining--
+ el('live').textContent='Listening for a synthetic voice turn. '+remaining+' more after this.'
+ el('mic').click()
+}
+el('auto').onclick=()=>{
+ if(live||busy||capture||!el('key').value.trim())return
+ el('reset').click()
+ live=true;remaining=8
+ el('auto').disabled=true
+ el('guided').checked=true
+ el('guided').disabled=true
+ listenNext()
+}
 el('mic').onclick=run(async()=>{
  if(capture)return capture(true)
  if(busy)return
- if(el('sound').paused)interrupt();else epoch++
+ if(el('sound').paused)interrupt(false);else epoch++
  const seq=epoch
  const stream=await navigator.mediaDevices.getUserMedia({audio:{autoGainControl:false,noiseSuppression:false,echoCancellation:false}})
  if(seq!==epoch){stream.getTracks().forEach(t=>t.stop());return}
@@ -91,6 +127,7 @@ el('mic').onclick=run(async()=>{
  if(!capture)return
  capture=null;stream.getTracks().forEach(t=>t.stop());node.disconnect();source.disconnect();ctx.close()
  el('mic').textContent='Start speaking'
+ if(live&&!started){endCall();return}
  if(send)run(()=>turn('draft','',wav(data.slice(0,192000))))()
  }
  el('mic').textContent='Finish turn'
@@ -130,7 +167,9 @@ el('sync').onclick=run(async()=>{
  el('yes').disabled=current.status!=='validated'
 })
 
-el('key').addEventListener('input',()=>{el('queue').replaceChildren();interrupt()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&(live||capture))interrupt()})
+el('key').addEventListener('input',()=>{el('queue').replaceChildren();el('history').replaceChildren();interrupt()})
 window.addEventListener('pagehide',interrupt)
+
 
 

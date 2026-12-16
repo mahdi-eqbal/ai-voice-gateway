@@ -7,6 +7,7 @@ from fastapi.responses import FileResponse,Response
 from pydantic import BaseModel,Field,ConfigDict
 from psycopg.types.json import Jsonb
 from src.voice import catalog
+from src.dialogue import project
 app=FastAPI(docs_url=None,redoc_url=None,openapi_url=None)
 keys={}
 for role in ('caller','desk','verifier'):
@@ -90,14 +91,24 @@ def apply_turn(t,user,db):
         if a in ('draft','edit','human'):
             require(a!='edit' or row,409)
             text=t.text
+            interactive=False
             if t.media:
                 require(a=='draft' and not text,422)
                 result=db.execute('select result from media_v1 where id=%s and actor=%s',(t.media,user)).fetchone()
                 require(result and result[0],404)
-                text=result[0]['text']
+                interactive=result[0].get('dialog',False)
+                if interactive:
+                    require(before not in ('confirmed','verified','acknowledged'),409)
+                    text=project(state,result[0]['heard'])
+                else:
+                    text=result[0]['text']
+            if not interactive:
+                for key in ('slots','phase','prompt'):state.pop(key,None)
             fields=parse(text) if a!='human' else None
             state.update(fields=fields,source=text,media=str(t.media) if t.media else None,
                          status=('audio_hold' if t.media else 'validated') if fields else 'callback',owner='desk')
+            if interactive and state['phase'] in ('quantity','product','correct','retry'):
+                state['status']='clarifying'
             state['binding']=digest(json.dumps([state['ticket'],state['rev'],fields],sort_keys=True).encode())
         elif a=='ack':
             require(before=='callback',409)
@@ -132,12 +143,13 @@ def worker(mode,raw):
     except subprocess.SubprocessError:raise HTTPException(422,'media unavailable')
     finally:slots.release()
 @app.post('/v1/audio')
-async def audio(req:Request,user=Depends(actor)):
+async def audio(req:Request,dialog:bool=False,user=Depends(actor)):
     from fastapi.concurrency import run_in_threadpool
     require(user=='caller' and os.getenv('INTAKE','on')=='on')
     require(req.headers.get('content-type')=='audio/wav',415)
     raw=await req.body()
-    result=json.loads(await run_in_threadpool(worker,'decode',raw))
+    result=json.loads(await run_in_threadpool(worker,'dialog' if dialog else 'decode',raw))
+    result['dialog']=dialog
     mid=uuid4()
     with lab.connect() as db:
         db.execute('insert into media_v1 values(%s,%s,%s,%s,%s,now())',(mid,user,digest(raw),raw,Jsonb(result)))
@@ -157,7 +169,8 @@ def reply(ticket:UUID,rev:int,user=Depends(actor)):
         require(row and row[0]['rev']==rev,409)
         s=row[0]; f=s['fields']
         message='Please specify product, quantity and unit or ask for a human.'
-        if s['status']=='audio_hold':
+        if s.get('prompt'):message=s['prompt']
+        elif s['status']=='audio_hold':
             message=f"Unverified speech. I heard {catalog[f['sku']]}, quantity {f['quantity']} each. Held for human review."
         elif s['status']=='validated':
             message=f"Request for quotation. {catalog[f['sku']]}, quantity {f['quantity']} each. Date unspecified. Confirm or correct."

@@ -27,7 +27,25 @@ def speak(text,voice=b'en-us'):
         w.writeframes(bytes(8000)+pcm+bytes(16000))
     return out.getvalue()
 
-def decode(raw):
+BASE='#JSGF V1.0; grammar desk; public <turn> = human | quote filter | quote valve | quote (filter fifteen | filter fifty | valve twenty) (one | two | fifteen | fifty) each;'
+GRAMMAR="""#JSGF V1.0;
+grammar desk;
+<sku> = filter fifteen | filter fifty | valve twenty;
+<num> = one | two | fifteen | fifty;
+<bad> = zero | box | boxes | dozen | tomorrow | or fifty | release order | and release order;
+public <turn> = human | quote filter | quote valve | quote <sku> <num> each
+ | quote <sku> [<num>] <bad> [each] | quote <sku> <num> each <bad>
+ | quote <sku> | quote <sku> <num> | quote filter ten | reserve stock | approve purchase;
+"""
+DIALOG="""#JSGF V1.0;
+grammar conversation;
+<sku> = filter fifteen | filter fifty | valve twenty;
+<num> = one | two | fifteen | fifty;
+public <turn> = human | yes | no | cancel | start again | quote filter | quote valve
+ | [quote | change product to] <sku> [<num> each]
+ | [change quantity to] <num> each | <num> (box | boxes | dozen) | zero each;
+"""
+def decode(raw,dialog=False):
     if len(raw)>384044: raise ValueError('limit')
     with wave.open(io.BytesIO(raw)) as w:
         n=w.getnframes()
@@ -35,17 +53,31 @@ def decode(raw):
         pcm=w.readframes(n)
         if len(pcm)!=2*n: raise ValueError('truncated')
     from pocketsphinx import Decoder
-    d=Decoder(fsgusefiller=False,lm=None,loglevel='ERROR')
-    d.add_jsgf_string('desk','#JSGF V1.0; grammar desk; public <turn> = human | quote filter | quote valve | quote (filter fifteen | filter fifty | valve twenty) (one | two | fifteen | fifty) each;')
+    d=Decoder(fsgusefiller=dialog,bestpath=not dialog,lm=None,loglevel='ERROR')
+    d.add_jsgf_string('desk',DIALOG if dialog else BASE)
     d.activate_search('desk')
     d.start_utt()
     d.process_raw(pcm,False,True)
     d.end_utt()
     heard=d.hyp().hypstr if d.hyp() and audioop.rms(pcm,2)>100 else ''
-    return dict(heard=heard,text=phrases.get(heard,heard),seconds=n/16000,
+    text=phrases.get(heard,heard)
+    decision='grammar'
+    if not dialog and Path('runtime/bank.npz').exists():
+        from src.acoustic import score
+        candidate,similarity,gap=score(pcm)
+        if not candidate or similarity<.84:
+            text=''
+            decision='abstain'
+        elif gap>=.002:
+            text=candidate
+            decision='spectral'
+    return dict(heard=heard,text=text,decision=decision,seconds=n/16000,
                 words=[[s.word,s.start_frame,s.end_frame] for s in d.seg()] if heard else [])
 
 if __name__=='__main__':
     if sys.argv[1]=='tts': sys.stdout.buffer.write(speak(sys.stdin.read()))
-    else: print(json.dumps(decode(sys.stdin.buffer.read(384045))))
+    else: print(json.dumps(decode(sys.stdin.buffer.read(384045),sys.argv[1]=='dialog')))
+
+
+
 
