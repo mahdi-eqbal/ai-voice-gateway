@@ -8,19 +8,35 @@ numbers={1:'one',2:'two',15:'fifteen',50:'fifty'}
 phrases={f'quote {name} {word} each':f'quote {sku} {q} each'
          for sku,name in catalog.items() for q,word in numbers.items()}
 
+import threading
+_synth_lock=threading.Lock()
+_engine=None
+_chunks=[]
+@c.CFUNCTYPE(c.c_int,c.c_void_p,c.c_int,c.c_void_p)
+def _receive(ptr,n,_):
+    if ptr and n>0:_chunks.append(c.string_at(ptr,n*2))
+    return 0
+
 def speak(text,voice=b'en-us'):
-    lib=loader.load_library()
-    rate=lib.espeak_Initialize(2,0,str(Path(loader.get_data_path()).parent).encode(),0)
-    if rate<=0 or lib.espeak_SetVoiceByName(voice): raise RuntimeError('synth unavailable')
-    chunks=[]
-    @c.CFUNCTYPE(c.c_int,c.c_void_p,c.c_int,c.c_void_p)
-    def receive(ptr,n,_):
-        if ptr: chunks.append(c.string_at(ptr,n*2))
-        return 0
-    lib.espeak_SetSynthCallback(receive)
-    b=text.encode()
-    if lib.espeak_Synth(b,len(b)+1,0,1,0,1,None,None): raise RuntimeError('synthesis')
-    pcm=audioop.ratecv(b''.join(chunks),2,1,rate,16000,None)[0]
+    global _engine
+    with _synth_lock:
+        if _engine is None:
+            lib=loader.load_library()
+            lib.espeak_Initialize.argtypes=[c.c_int,c.c_int,c.c_char_p,c.c_int]
+            lib.espeak_SetVoiceByName.argtypes=[c.c_char_p]
+            lib.espeak_SetSynthCallback.argtypes=[type(_receive)]
+            lib.espeak_SetSynthCallback.restype=None
+            lib.espeak_Synth.argtypes=[c.c_char_p,c.c_size_t,c.c_uint,c.c_int,c.c_uint,c.c_uint,c.c_void_p,c.c_void_p]
+            rate=lib.espeak_Initialize(2,0,str(Path(loader.get_data_path()).parent).encode(),0)
+            if rate<=0:raise RuntimeError('synth unavailable')
+            lib.espeak_SetSynthCallback(_receive)
+            _engine=lib,rate
+        lib,rate=_engine
+        if lib.espeak_SetVoiceByName(voice):raise RuntimeError('voice unavailable')
+        _chunks.clear()
+        b=text.encode()
+        if lib.espeak_Synth(b,len(b)+1,0,1,0,1,None,None):raise RuntimeError('synthesis')
+        pcm=audioop.ratecv(b''.join(_chunks),2,1,rate,16000,None)[0]
     out=io.BytesIO()
     with wave.open(out,'wb') as w:
         w.setparams((1,2,16000,0,'NONE','NONE'))
@@ -62,8 +78,22 @@ def decode(raw,dialog=False):
     heard=d.hyp().hypstr if d.hyp() and audioop.rms(pcm,2)>100 else ''
     text=phrases.get(heard,heard)
     decision='grammar'
+    original=heard
+    if dialog and Path('runtime/dialog.npz').exists():
+        if __package__:from .acoustic import score
+        else:from acoustic import score
+        candidate,similarity,gap=score(pcm,'dialog')
+        # A template alone cannot assert assent. Avoid flipping a close SKU pair.
+        close_sku=original.startswith('filter ') and candidate.startswith('filter ') and gap<.03
+        if original=='yes' and (candidate!='yes' or similarity<.85):
+            text=heard=''
+            decision='abstain'
+        elif not close_sku and candidate and candidate!='yes' and similarity>=.83 and gap>.008:
+            text=heard=candidate
+            decision='dialog-template'
     if not dialog and Path('runtime/bank.npz').exists():
-        from src.acoustic import score
+        if __package__:from .acoustic import score
+        else:from acoustic import score
         candidate,similarity,gap=score(pcm)
         if not candidate or similarity<.84:
             text=''
@@ -71,12 +101,15 @@ def decode(raw,dialog=False):
         elif gap>=.002:
             text=candidate
             decision='spectral'
-    return dict(heard=heard,text=text,decision=decision,seconds=n/16000,
-                words=[[s.word,s.start_frame,s.end_frame] for s in d.seg()] if heard else [])
+    return dict(heard=heard,grammar=original,text=text,decision=decision,seconds=n/16000,
+                words=[[s.word,s.start_frame,s.end_frame] for s in (d.seg() or [])] if original and heard==original else [])
 
 if __name__=='__main__':
     if sys.argv[1]=='tts': sys.stdout.buffer.write(speak(sys.stdin.read()))
     else: print(json.dumps(decode(sys.stdin.buffer.read(384045),sys.argv[1]=='dialog')))
+
+
+
 
 
 

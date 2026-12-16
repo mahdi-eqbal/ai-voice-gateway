@@ -114,17 +114,20 @@ el('mic').onclick=run(async()=>{
  const seq=epoch
  const stream=await navigator.mediaDevices.getUserMedia({audio:{autoGainControl:false,noiseSuppression:false,echoCancellation:false}})
  if(seq!==epoch){stream.getTracks().forEach(t=>t.stop());return}
- const ctx=new AudioContext({sampleRate:16000})
+ let ctx
  let source,node
  try{
+ ctx=new AudioContext({sampleRate:16000})
  await ctx.audioWorklet.addModule('/capture.js')
  if(epoch!==seq)throw Error('Cancelled')
  source=ctx.createMediaStreamSource(stream)
  node=new AudioWorkletNode(ctx,'voice-capture')
- }catch(e){stream.getTracks().forEach(t=>t.stop());ctx.close();throw e}
+ }catch(e){stream.getTracks().forEach(t=>t.stop());ctx?.close();throw e}
  let data=[],quiet=0,started=false
+ const cutoff=setTimeout(()=>{if(seq===epoch)interrupt()},14000)
  capture=send=>{
  if(!capture)return
+ clearTimeout(cutoff)
  capture=null;stream.getTracks().forEach(t=>t.stop());node.disconnect();source.disconnect();ctx.close()
  el('mic').textContent='Start speaking'
  if(live&&!started){endCall();return}
@@ -149,6 +152,30 @@ async function refresh(){
  function button(title,fn){
  const b=document.createElement('button');b.textContent=title;b.onclick=run(fn);card.append(b)
  }
+ const log=document.createElement('ol')
+ card.append(log)
+ button('Turn history',async()=>{
+ const rows=await call('history/'+s.ticket)
+ log.replaceChildren()
+ for(const row of rows){
+ const li=document.createElement('li')
+ li.textContent=[row.rev,row.action,row.heard,row.source,row.prompt].filter(Boolean).join(' · ')
+ if(row.media&&row.action==='draft'){
+ const replay=document.createElement('button')
+ replay.textContent='Play turn '+row.rev
+ replay.onclick=run(async()=>{
+ interrupt()
+ const seq=epoch
+ const sound=await call('replay/'+row.media)
+ if(seq!==epoch)return
+ el('sound').src=URL.createObjectURL(sound)
+ await el('sound').play()
+ })
+ li.append(replay)
+ }
+ log.append(li)
+ }
+ })
  if(s.media)button('Replay',async()=>{interrupt();el('sound').src=URL.createObjectURL(await call('replay/'+s.media));await el('sound').play()})
  for(const [state,a,t] of [['callback','ack',''],['confirmed','verify','fixture contact checked'],['verified','approve','review only']]){
  if(s.status===state)button(a+' (fixture)',async()=>{await action(a,t,s);await refresh()})

@@ -55,4 +55,5 @@ with wave.open(buf,'wb') as w:
 data=api('audio',buf.getvalue())
 s=api('turn',evt(media=data['media']))
 assert s['status'] in ['audio_hold','callback']
-print(json.dumps(dict(mode='FIXTURE loopback UDP',trace=trace,packets=i+1,codec='PCMU',heard=data['heard'],ticket=s['ticket'],status=s['status'])))
+print(json.dumps(dict(mode='FIXTURE loopback UDP',trace=trace,packets=i+1,codec='PCMU',fields=s['fields'],heard=data['heard'],ticket=s['ticket'],status=s['status'])))
+

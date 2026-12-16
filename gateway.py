@@ -34,11 +34,16 @@ async def guard(req,call):
     out=await call(req)
     out.headers['Cache-Control']='no-store'
     out.headers['Content-Security-Policy']="default-src 'self'; media-src blob:; frame-ancestors 'none'; base-uri 'none'"
+    if req.url.path=='/device':out.headers['Content-Security-Policy'] += "; connect-src 'none'; form-action 'none'"
     return out
 @app.get('/')
 def home():return FileResponse('src/index.html')
 @app.get('/capture.js')
 def capture():return FileResponse('src/capture.js',media_type='application/javascript')
+@app.get('/device')
+def device():return FileResponse('src/device.html',headers={'Permissions-Policy':'microphone=(self)'})
+@app.get('/device.js')
+def device_script():return FileResponse('src/device.js',media_type='application/javascript')
 @app.get('/desk.css')
 def css():return FileResponse('src/desk.css',media_type='text/css')
 @app.get('/ui.js')
@@ -129,6 +134,16 @@ def status(ticket:UUID,user=Depends(actor)):
         row=db.execute('select result from events_v1 where ticket=%s order by rev desc limit 1',(ticket,)).fetchone()
         require(row,404)
         return row[0]
+@app.get('/v1/history/{ticket}')
+def history(ticket:UUID,user=Depends(actor)):
+    require(user=='desk')
+    with lab.connect() as db:
+        events=db.execute('''select e.rev,e.action,e.result->>'phase',e.result->>'media',
+            m.result->>'heard',e.result->>'source',e.result->>'prompt'
+            from events_v1 e left join media_v1 m on m.id::text=e.result->>'media'
+            where e.ticket=%s order by e.rev limit 100''',(ticket,)).fetchall()
+        require(events,404)
+        return [dict(zip(('rev','action','phase','media','heard','source','prompt'),r)) for r in events]
 @app.get('/v1/queue')
 def queue(user=Depends(actor)):
     require(user!='caller')
@@ -180,6 +195,7 @@ def reply(ticket:UUID,rev:int,user=Depends(actor)):
 if __name__=='__main__':
     import uvicorn
     uvicorn.run(app,host='127.0.0.1',port=8765,access_log=False,limit_concurrency=16,proxy_headers=False)
+
 
 
 

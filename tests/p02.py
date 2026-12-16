@@ -54,7 +54,7 @@ with patch.object(core,'_connect',isolated),TestClient(api.app,raise_server_exce
     assert client.post('/upload/txt',content=b'test').status_code in (401,403)
     if '--browser' in sys.argv:
         from check import api as request,evt
-        ticket=Path('runtime/browser-ticket.txt').read_text()
+        ticket=json.loads(Path('evidence/handsfree.json').read_text())['states'][-1]['ticket'] if '--guided' in sys.argv else Path('runtime/browser-ticket.txt').read_text()
         state=request('status/'+ticket)
         if state['status']=='confirmed':
             state=request('turn',evt('fixture contact checked','verify',state),'verifier')
@@ -150,7 +150,8 @@ with patch.object(core,'_connect',isolated),TestClient(api.app,raise_server_exce
     if '--browser' in sys.argv:
         record.update(parsed_line={key:lines[0][key] for key in ('part','qty','unit')},events_gateway=[e[0] for e in events],replay='receipt cached',fields=f)
     print(record)
-    (lab.ROOT/('evidence/browser_p02.json' if '--browser' in sys.argv else 'evidence/p02.json')).write_text(json.dumps(record,indent=2))
+    (lab.ROOT/('evidence/guided-p02.json' if '--guided' in sys.argv else 'evidence/browser_p02.json' if '--browser' in sys.argv else 'evidence/p02.json')).write_text(json.dumps(record,indent=2))
 assert not git('status','--porcelain')
+
 
 
