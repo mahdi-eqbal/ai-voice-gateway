@@ -1,0 +1,12 @@
+{
+  "mode": "Retell SDK 3.0.5 LOCAL_LIVE WebRTC with FIXTURE signaling, synthetic audio",
+  "events": [
+    "call_started",
+    "call_ready",
+    "call_ended"
+  ],
+  "connected": "connected",
+  "inbound": 0.30168178241291177,
+  "outbound": 0.27352945438846377,
+  "mic": "ended"
+}

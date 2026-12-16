@@ -1,0 +1,44 @@
+{
+  "mode": "FIXTURE projected tool requests + LOCAL_LIVE Gateway",
+  "cost": 0,
+  "retell": {
+    "products": [
+      {
+        "sku": "F15",
+        "name": "filter fifteen",
+        "unit": "each"
+      },
+      {
+        "sku": "F50",
+        "name": "filter fifty",
+        "unit": "each"
+      },
+      {
+        "sku": "V20",
+        "name": "valve twenty",
+        "unit": "each"
+      }
+    ],
+    "blocked": 4
+  },
+  "vapi": {
+    "products": [
+      {
+        "sku": "F15",
+        "name": "filter fifteen",
+        "unit": "each"
+      },
+      {
+        "sku": "F50",
+        "name": "filter fifty",
+        "unit": "each"
+      },
+      {
+        "sku": "V20",
+        "name": "valve twenty",
+        "unit": "each"
+      }
+    ],
+    "blocked": 4
+  }
+}

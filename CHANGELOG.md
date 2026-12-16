@@ -6,3 +6,4 @@
 
 ## Guided dialogue
 Added contextual clarification, quantity and SKU correction, explicit review and terminal cancellation, automatic bounded listening after playback, desk history, local tone check, spectral and channel scoring, synthesis stress tests and paired accuracy evidence. Verified guided synthetic ticket through the existing isolated E03 test path.
+Retell 3.0.5 Chrome loopback and v3 session fixtures, Vapi and Retell projected read-only tool tests.

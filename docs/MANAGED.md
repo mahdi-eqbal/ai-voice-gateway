@@ -1,0 +1,22 @@
+# Managed browser evaluation • 2026-12-16
+
+First choice for a bounded synthetic trial is Retell. Its [v3 server-issued session](https://docs.retellai.com/api-references/create-web-call) supports a duration limit and [basic attributes only](https://docs.retellai.com/api-references/create-agent). Browser SDK 3.0.5 worked in Chrome with a local peer. No quality, accent, accuracy or latency ranking is possible yet. [Retell pricing](https://www.retellai.com/pricing) advertises $0.07–0.44/min. [Vapi pricing](https://vapi.ai/pricing) lists $0.05/min hosting plus selected providers. These are different cost bases. Verify actual configuration and remaining prepaid credit before testing.
+
+[Retell terms](https://www.retellai.com/legal/terms-of-service) and [Vapi terms](https://vapi.ai/terms-of-service) apply to the real customer and use. No specific Ireland exclusion identified in reviewed terms. Account acceptance and eligibility remain unverified. [Retell compliance](https://docs.retellai.com/general/compliance) says operations are outside the EU. [Vapi EU](https://docs.vapi.ai/security-and-privacy/eu-region) requires Premier. Check [Vapi data flow](https://docs.vapi.ai/security-and-privacy/data-flow) including logs and subprocessors. If EU processing is required, hold this trial for review. No personal voice, customer data, phone number, public webhook or P02 connection in this exercise.
+
+## Rehearsal
+
+Use a dedicated sandbox agent with no webhooks, tools, phone transfer or external integrations. Disable recordings, transcripts and logs, inspect retention and verify the published version. Use only a verified free balance with no payment or automatic recharge. One synthetic browser session capped at 60 seconds, abort on ambiguity or any payment prompt.
+
+Agent instruction for both candidates
+
+> Disclose that this is a simulated automated quote desk. Ask for the product, then the quantity in each. Valid items are filter fifteen F15, filter fifty F50 and valve twenty V20. Ask when uncertain. Repeat product and quantity after any correction. Acknowledge a request for a human and stop. Never claim to place an order, approve, transfer or provide price or availability.
+
+Use fixtures/dialog.json through the first four turns. Expect product clarification, quantity request, F15 × 15, then F15 × 50. Measure response onset, exact fields and cost. No live evidence until a verified remote response.
+
+## Reproduce from the project root
+
+Use project Python with PYTHONPATH=.deps;. and the running lab. Run python tests/providers.py and python tests/retell_web.py. The first projects only [Retell function](https://docs.retellai.com/build/single-multi-prompt/custom-function) and [Vapi tool](https://docs.vapi.ai/server-url/events) fields into a restricted schema. Never expose replay as a webhook. Signature verification, replay control and a separately approved endpoint would be required. The second injects mock HTTP only.
+
+Run python tests/install_sdk.py then node tests/retell.cjs with Playwright available. This uses the [server-created session adapter](https://docs.retellai.com/deploy/web-call) in the actual SDK. A local Chrome peer replaces cloud signaling and audio. No external ICE servers. Both tracks play the same synthetic sample, not a conversational response. The compatibility adapter is deprecated in SDK source, so keep the pinned version and retest on upgrade.
+

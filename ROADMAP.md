@@ -18,3 +18,4 @@ Critical path is independent speech accuracy and safe review, then known-channel
 
 ## Guided voice checkpoint
 Gate 3 now includes an opt-in six-turn hands-free browser path with two corrections and voice review intent. Gate 2 exercised this ticket through isolated E03 and native parsing. Gate 5 gained normalized spectral reranking. Gate 6 regained the loopback PCMU tuple. Gates 7 and 8 still require independent physical input, noisy accuracy, full latency and security. No gate promoted to pilot-ready.
+Managed browser milestone. Compare identical synthetic RFQ corrections after eligibility and cost checks. Gate 5 remains open.
