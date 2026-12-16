@@ -1,0 +1,205 @@
+{
+  "at": "2026-12-16T12:00:59.116375+00:00",
+  "labels": "5a5fad4919cf14ebb327fd967d32c5723af4506c95ad2e44a88ae96732cfc261",
+  "source": "synthetic FIXTURE",
+  "cost": 0,
+  "clear": 12,
+  "held": 18,
+  "draft_ms": [
+    47.615099999347876,
+    42.47670000040671,
+    40.950500000690226,
+    43.13639999963925,
+    63.061300000299525,
+    43.82710000027146,
+    41.467300000476826,
+    40.82440000001952,
+    43.42180000003282,
+    42.38979999990988,
+    40.71509999994305,
+    39.962300000297546
+  ],
+  "replay_pairs": 20,
+  "duplicate_approvals": 0,
+  "audio": [
+    {
+      "expected": [
+        "F15",
+        15,
+        "each"
+      ],
+      "actual": {
+        "sku": "F15",
+        "quantity": 15,
+        "unit": "each",
+        "date": null,
+        "intent": "RFQ",
+        "catalog": 1
+      },
+      "heard": "quote filter fifteen fifteen each",
+      "sha": "8cab04d6059bc1fb1e909ab070696f3160199e921fdf6e7c668ab7c4c5519220",
+      "ticket": "1378f031-7b47-4b63-97e0-83142148a0c8",
+      "ms": 438.32779999956983,
+      "rtf": 0.16074731944333168,
+      "exact": true
+    },
+    {
+      "expected": [
+        "F50",
+        50,
+        "each"
+      ],
+      "actual": null,
+      "heard": "quote filter fifty fifty",
+      "sha": "91f85e89ad0e052ddaabe68f7123f057d73cccb69472eb39502c6c4a6ef6139b",
+      "ticket": "de62415f-4412-4d90-ad26-fb1757816c34",
+      "ms": 422.0878000005541,
+      "rtf": 0.16203764096187118,
+      "exact": false
+    },
+    {
+      "expected": [
+        "V20",
+        1,
+        "each"
+      ],
+      "actual": null,
+      "heard": "quote valve twenty",
+      "sha": "54c01861a017d09717401b0633445f39989cab629e156fb04f771aceeb8265fa",
+      "ticket": "0af09bdf-98b0-422b-9ccf-3eebd5a4bacd",
+      "ms": 441.5974000003189,
+      "rtf": 0.17872106035324284,
+      "exact": false
+    },
+    {
+      "expected": [
+        "F50",
+        2,
+        "each"
+      ],
+      "actual": {
+        "sku": "F50",
+        "quantity": 2,
+        "unit": "each",
+        "date": null,
+        "intent": "RFQ",
+        "catalog": 1
+      },
+      "heard": "quote filter fifty two each",
+      "sha": "52e744bd216329543600960fa03eee0f3948f09832ba47a14c187c88bb8dfcfa",
+      "ticket": "450776c1-e048-425f-90d4-c51f881c1013",
+      "ms": 433.11610000000655,
+      "rtf": 0.1795253387217975,
+      "exact": true
+    },
+    {
+      "expected": [
+        "F15",
+        50,
+        "each"
+      ],
+      "actual": null,
+      "heard": "quote filter fifteen fifty",
+      "sha": "3157fee88fe8e09336cbdbeeb2d4897790078e530db19446f5b06853f509b716",
+      "ticket": "9ee7b446-d637-41a3-b66d-bf18f53c2cee",
+      "ms": 397.5282999999763,
+      "rtf": 0.14916983981799808,
+      "exact": false
+    },
+    {
+      "expected": [
+        "V20",
+        15,
+        "each"
+      ],
+      "actual": {
+        "sku": "V20",
+        "quantity": 15,
+        "unit": "each",
+        "date": null,
+        "intent": "RFQ",
+        "catalog": 1
+      },
+      "heard": "quote valve twenty fifteen each",
+      "sha": "b208a39b91786efb7f5a77e8058bfde54f874c18c57c6196eaceac2893486edd",
+      "ticket": "f5b44796-ef83-4ff5-ae6d-20408b706a01",
+      "ms": 404.6672000004037,
+      "rtf": 0.15169568436358322,
+      "exact": true
+    },
+    {
+      "expected": [
+        "F15",
+        2,
+        "each"
+      ],
+      "actual": {
+        "sku": "F15",
+        "quantity": 2,
+        "unit": "each",
+        "date": null,
+        "intent": "RFQ",
+        "catalog": 1
+      },
+      "heard": "quote filter fifteen two each",
+      "sha": "6650ac28704dfd60b7390a48b2a19efcb64e0d0a93230315bc53eb3ed0a45723",
+      "ticket": "597e7892-eb3b-4b47-8e93-91d7b0ca1794",
+      "ms": 429.8078000001624,
+      "rtf": 0.17310455861259594,
+      "exact": true
+    },
+    {
+      "expected": [
+        "F50",
+        1,
+        "each"
+      ],
+      "actual": {
+        "sku": "F50",
+        "quantity": 1,
+        "unit": "each",
+        "date": null,
+        "intent": "RFQ",
+        "catalog": 1
+      },
+      "heard": "quote filter fifty one each",
+      "sha": "7ab208a2c9b05930f80a4d909eda573717daa07d461fb4bc9cbba143dea4548f",
+      "ticket": "6a82bd6b-d7ca-43ef-878e-02c1580a7e3b",
+      "ms": 416.3533000000825,
+      "rtf": 0.16948182974612835,
+      "exact": true
+    },
+    {
+      "expected": [
+        "V20",
+        50,
+        "each"
+      ],
+      "actual": null,
+      "heard": "quote valve twenty fifty",
+      "sha": "dca55348895a0985f94fecef4292c434622578568f1b5b6974ed400522ed4801",
+      "ticket": "69fcda06-5078-4054-9f8f-424e10eb0ce3",
+      "ms": 437.2246000002633,
+      "rtf": 0.16778417997803552,
+      "exact": false
+    },
+    {
+      "expected": [
+        "V20",
+        2,
+        "each"
+      ],
+      "actual": null,
+      "heard": "quote valve",
+      "sha": "71dd58080f3a228ec8c1c59d5d2b4d89e3936a06890568f578960ddb3c1ddbb6",
+      "ticket": "27d76085-24ba-426f-8b1f-7224631ee0b8",
+      "ms": 418.7216000000262,
+      "rtf": 0.17347796680391567,
+      "exact": false
+    }
+  ],
+  "exact": 5,
+  "p95_ms": 441.5974000003189,
+  "rtf": 0.16657454188025,
+  "client_peak": 48271360
+}

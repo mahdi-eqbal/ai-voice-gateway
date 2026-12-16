@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fenmere | Voice desk</title>
+<link rel="stylesheet" href="/desk.css">
+<main><header>FENMERE &nbsp; / &nbsp; ORDER DESK <span>LOCAL LAB</span></header>
+<h1>Voice enquiries</h1>
+<p>Automated speech assistant · Synthetic tests only · No orders or stock promises. Use a human callback for exceptions.</p>
+<label>Lab key <input id="key" type="password" autocomplete="off"></label> <button id="refresh">Review queue</button>
+<section><h2>Request a quotation</h2>
+<p>Say “quote filter fifteen two each”. Choose filter fifteen, filter fifty or valve twenty. Quantities one, two, fifteen or fifty. WAV mono 16 kHz PCM16, max 12 seconds.</p>
+<button id="mic">Start speaking</button> <button id="stop">Interrupt</button> <input type="file" id="file" accept=".wav">
+<p><input id="text" placeholder="quote F15 2 each"> <button id="draft">Read back</button> <button id="human">Human callback</button></p>
+<strong id="heard"></strong><p id="result" aria-live="polite">Ready for a synthetic enquiry.</p>
+<button id="sync">Check corrections</button> <button id="yes" disabled>Confirm displayed RFQ</button> <button id="reset">New enquiry</button>
+<audio id="sound" controls></audio></section>
+<div id="error" role="alert"></div><div id="queue"></div></main><script src="/ui.js"></script></html>
+
+

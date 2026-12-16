@@ -1,0 +1,17 @@
+[DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o
+function
+The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)
+ Finish turn Ready for a synthetic enquiry.
+200 http://127.0.0.1:8765/v1/audio
+200 http://127.0.0.1:8765/v1/turn
+200 http://127.0.0.1:8765/v1/reply/0308b3b2-
+Fake device Revision 1 · validated · RFQ F15 × 15 each · Date unspecified NaN
+UI pause event ms 0.5
+200 http://127.0.0.1:8765/v1/turn
+200 http://127.0.0.1:8765/v1/reply/0308b3b2-
+200 http://127.0.0.1:8765/v1/audio
+200 http://127.0.0.1:8765/v1/turn
+200 http://127.0.0.1:8765/v1/reply/0308b3b2-
+200 http://127.0.0.1:8765/v1/turn
+200 http://127.0.0.1:8765/v1/reply/0308b3b2-
+PASS clarification WAV read-back and confirmation with playing events

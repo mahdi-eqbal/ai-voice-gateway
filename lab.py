@@ -1,0 +1,27 @@
+"""Local-only disposable PostgreSQL cluster. Keep credentials inside ignored runtime."""
+import os, sys, secrets, subprocess, pathlib, time
+ROOT=pathlib.Path(__file__).resolve().parent
+os.chdir(ROOT)
+sys.path.insert(0,str(ROOT/'.deps'))
+import psycopg
+data=ROOT/'runtime'/'pg'
+key=data.parent/'db.key'
+port=55487
+def connect():
+    return psycopg.connect(host='127.0.0.1',port=port,user='voice_lab',dbname='postgres',
+        password=key.read_text().strip(),connect_timeout=3,sslmode='disable',options='-c statement_timeout=4000')
+def binary(name,*args):
+    subprocess.run([ROOT/'.deps'/'pgserver'/'pginstall'/'bin'/(name+'.exe'),*args],check=True)
+if __name__=='__main__':
+    data.parent.mkdir(exist_ok=True)
+    if sys.argv[1:]==['stop']:
+        binary('pg_ctl','-D',data,'-m','fast','stop')
+    else:
+        if not (data/'PG_VERSION').exists():
+            data.mkdir(exist_ok=True)
+            if not key.exists(): key.write_text(secrets.token_urlsafe(32))
+            binary('initdb','-D',data,'-U','voice_lab','-A','scram-sha-256','--pwfile',key,'--locale=C','-E','UTF8')
+        if not (data/'postmaster.pid').exists():
+            binary('pg_ctl','-D',data,'-l',data.parent/'pg.log','-o',f'-h 127.0.0.1 -p {port} -B 2048 -N 24','start')
+        with connect() as db:
+            print(db.execute('select version(),inet_server_addr()').fetchone())
