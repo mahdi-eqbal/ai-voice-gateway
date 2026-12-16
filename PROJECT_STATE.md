@@ -15,3 +15,4 @@ Phone /talk now has a standalone final-turn F15 x 50 practice button with visibl
 Latest priority supersedes further phone tuning. Retell SDK local test passed. Remote disabled pending account, eligibility and zero-spend verification. See docs/MANAGED.md.
 Retell workspace and USD 10 trial visible per owner. No hosted test yet. Four-turn independent aiortc loopback passed including correction during playback.
 Retell draft created and autosave observed. No publish, phone connection, remote call or API key. Owner ZDR action and billing verification pending. See docs/MANAGED.md.
+Owner screenshot shows ZDR selected. Verify persistence. Retell-Synthetic.cmd --check passed. Isolated login and one synthetic web call still pending. No remote call yet.

@@ -28,3 +28,4 @@ Run tests/verify_voice.py to compare SHA-linked inputs and the native receipt. N
 providers.json shows local read-only tool replays. retell-sdk.json shows official SDK plus loopback media with fake signaling. No hosted agent evidence.
 rtc.json documents four synthetic local WebRTC turns, including one playback interruption. Timing includes deliberate test delay on turn four.
 retell-preflight.json covers local prompt catalog match and synthetic input durations only. Dashboard observations recorded in docs/MANAGED.md.
+retell-input.json records local synthetic Chrome input energy windows only. No vendor session.
