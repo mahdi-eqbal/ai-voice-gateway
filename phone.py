@@ -25,15 +25,23 @@ def worker(mode,body):
 def respond(raw,state):
     if not slot.acquire(False):return Response(status_code=429)
     try:
-        heard=json.loads(worker('dialog',raw))['heard']
-        project(state,heard)
+        readback=state.get('phase')=='readback'
+        decoded=json.loads(worker('readback' if readback else 'dialog',raw))
+        heard=decoded['heard']
+        retry=readback and not heard
+        if retry:
+            state['prompt']='Please repeat yes correct, or say no to make a correction.'
+        else:
+            project(state,'yes' if heard=='yes correct' else heard)
+        if not retry and state['phase']=='readback':
+            state['prompt']=state['prompt'].replace('Say yes for desk review or correct a field.', 'Say yes correct to finish this practice, or change a field.')
         phase=state['phase']
         prompt={'review':'Simulation complete. No request was submitted.',
                 'callback':'This test has stopped. No callback was requested.'}.get(phase,state['prompt'])
         state.update(turn=state['turn']+1,until=int(time.time())+180)
         token=pack({k:state[k] for k in ('turn','until','phase','slots')})
         audio=worker('tts',prompt.encode())
-        return JSONResponse(dict(context=token,heard=heard,prompt=prompt,phase=phase,turn=state['turn'],
+        return JSONResponse(dict(context=token,heard=heard,prompt=prompt,phase=phase,turn=state['turn'],retry=retry,
             sound=base64.b64encode(audio).decode()))
     except (ValueError,subprocess.SubprocessError):return Response(status_code=422)
     finally:slot.release()
@@ -65,3 +73,4 @@ async def guard(req:Request,call):
     return out
 if __name__=='__main__':
     uvicorn.run(app,host='127.0.0.1',port=8771,access_log=False,proxy_headers=False,limit_concurrency=8)
+

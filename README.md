@@ -73,3 +73,5 @@ Run phone.py with the above Python from this folder. In desktop Chrome use chrom
 
 ### Android conversation practice
 With phone.py active and the existing 8771 reverse connection, visit http://127.0.0.1:8771/talk on the phone. Root remains a static tone check. Only the owner may use their own voice in this explicitly scoped test, in private with fictitious phrases only. Start each turn manually and wait for playback to finish. Stop clears the screen and cancels capture. Each clip is sent to the desktop via ADB forwarding, up to 8 seconds, processed in memory without application-level audio/transcript persistence. Signed state has a three-minute lifetime and a ten-turn ceiling. No ledger, case creation, service accounts or outbound processing. No pilot use. Close the tab, press Enter in the connector and disable wireless debugging when finished.
+
+For the optional phone readback recognizer run python -m src.assent from the project root using the configured lab Python after building the acoustic bank. A blank readback keeps prior slots for retry. Say yes correct to finish a practice or no to correct. Only the ephemeral phone path uses this recognizer.

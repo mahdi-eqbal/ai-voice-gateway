@@ -1,0 +1,212 @@
+[
+  [
+    "en-us",
+    "yes",
+    "yes",
+    "verified-phrase"
+  ],
+  [
+    "en-us",
+    "yes correct",
+    "yes correct",
+    "verified-phrase"
+  ],
+  [
+    "en-us",
+    "no",
+    "no",
+    "negative"
+  ],
+  [
+    "en-us",
+    "not correct",
+    "no",
+    "negative"
+  ],
+  [
+    "en-us",
+    "yesterday",
+    "",
+    "abstain"
+  ],
+  [
+    "en-us",
+    "do not confirm",
+    "",
+    "grammar"
+  ],
+  [
+    "en-us",
+    "change quantity to fifty each",
+    "change quantity to fifty each",
+    "dialog-template"
+  ],
+  [
+    "en",
+    "yes",
+    "yes",
+    "verified-phrase"
+  ],
+  [
+    "en",
+    "yes correct",
+    "yes correct",
+    "verified-phrase"
+  ],
+  [
+    "en",
+    "no",
+    "no",
+    "negative"
+  ],
+  [
+    "en",
+    "not correct",
+    "no",
+    "negative"
+  ],
+  [
+    "en",
+    "yesterday",
+    "",
+    "abstain"
+  ],
+  [
+    "en",
+    "do not confirm",
+    "no",
+    "grammar"
+  ],
+  [
+    "en",
+    "change quantity to fifty each",
+    "change quantity to fifty each",
+    "dialog-template"
+  ],
+  [
+    "en-gb-scotland",
+    "yes",
+    "yes",
+    "verified-phrase"
+  ],
+  [
+    "en-gb-scotland",
+    "yes correct",
+    "yes correct",
+    "verified-phrase"
+  ],
+  [
+    "en-gb-scotland",
+    "no",
+    "no",
+    "negative"
+  ],
+  [
+    "en-gb-scotland",
+    "not correct",
+    "no",
+    "negative"
+  ],
+  [
+    "en-gb-scotland",
+    "yesterday",
+    "",
+    "abstain"
+  ],
+  [
+    "en-gb-scotland",
+    "do not confirm",
+    "no",
+    "grammar"
+  ],
+  [
+    "en-gb-scotland",
+    "change quantity to fifty each",
+    "change quantity to fifty each",
+    "dialog-template"
+  ],
+  [
+    "en-029",
+    "yes",
+    "yes",
+    "verified-phrase"
+  ],
+  [
+    "en-029",
+    "yes correct",
+    "",
+    "uncertain"
+  ],
+  [
+    "en-029",
+    "no",
+    "no",
+    "negative"
+  ],
+  [
+    "en-029",
+    "not correct",
+    "no",
+    "negative"
+  ],
+  [
+    "en-029",
+    "yesterday",
+    "",
+    "abstain"
+  ],
+  [
+    "en-029",
+    "do not confirm",
+    "cancel",
+    "grammar"
+  ],
+  [
+    "en-029",
+    "change quantity to fifty each",
+    "change quantity to fifty each",
+    "dialog-template"
+  ],
+  [
+    "en-gb-x-gbclan",
+    "yes",
+    "yes",
+    "verified-phrase"
+  ],
+  [
+    "en-gb-x-gbclan",
+    "yes correct",
+    "yes correct",
+    "verified-phrase"
+  ],
+  [
+    "en-gb-x-gbclan",
+    "no",
+    "no",
+    "negative"
+  ],
+  [
+    "en-gb-x-gbclan",
+    "not correct",
+    "no",
+    "negative"
+  ],
+  [
+    "en-gb-x-gbclan",
+    "yesterday",
+    "",
+    "abstain"
+  ],
+  [
+    "en-gb-x-gbclan",
+    "do not confirm",
+    "no",
+    "grammar"
+  ],
+  [
+    "en-gb-x-gbclan",
+    "change quantity to fifty each",
+    "change quantity to fifty each",
+    "dialog-template"
+  ]
+]

@@ -81,9 +81,9 @@ async function send(samples,id){
  if(id!==epoch)return
  clearTimeout(timer)
  token=d.context
- el('heard').textContent='Heard · '+(d.heard||'—')
+ el('heard').textContent=d.heard?'Heard · '+d.heard:(d.retry?'تأیید واضح نبود. تعداد قبلی حفظ شد.':'صدا رسید، اما عبارت شناسایی نشد.')
  el('reply').textContent=d.prompt
- el('hint').textContent=({product:'Filter fifteen',quantity:'Fifteen each',readback:d.turn<4?'Change quantity to fifty each':'Yes',correct:'Change quantity to fifty each',retry:'Quote filter'})[d.phase]||''
+ el('hint').textContent=d.retry?'Yes, correct':({product:'Filter fifteen',quantity:'Fifteen each',readback:d.turn<4?'Change quantity to fifty each':'Yes, correct',correct:'Change quantity to fifty each',retry:'Quote filter'})[d.phase]||''
  const player=ctx.createBufferSource()
  player.buffer=await ctx.decodeAudioData(Uint8Array.from(atob(d.sound),c=>c.charCodeAt(0)).buffer)
  if(id!==epoch)return
@@ -120,7 +120,11 @@ mic.onclick=async()=>{
  finish=()=>{
  if(id!==epoch||!finish)return
  release();source.disconnect();node.disconnect()
- if(!started){reset();statusLine.textContent='صدایی تشخیص داده نشد.';return}
+ if(!started||samples.length<3200){
+ ctx.close();ctx=null;mic.disabled=false;mic.textContent='شروع صحبت'
+ statusLine.textContent=started?'عبارت خیلی کوتاه بود. دوباره بگویید.':'صدا به آستانهٔ شروع نرسید. نزدیک‌تر صحبت کنید.'
+ expiry=setTimeout(reset,150000);return
+ }
  send(samples.slice(0,128000),id).catch(e=>fail(e,id))
  }
  timer=setTimeout(finish,8000)

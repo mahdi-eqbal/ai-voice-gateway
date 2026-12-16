@@ -61,7 +61,7 @@ public <turn> = human | yes | no | cancel | start again | quote filter | quote v
  | [quote | change product to] <sku> [<num> each]
  | [change quantity to] <num> each | <num> (box | boxes | dozen) | zero each;
 """
-def decode(raw,dialog=False):
+def decode(raw,dialog=False,readback=False):
     if len(raw)>384044: raise ValueError('limit')
     with wave.open(io.BytesIO(raw)) as w:
         n=w.getnframes()
@@ -104,12 +104,26 @@ def decode(raw,dialog=False):
         elif gap>=.002:
             text=candidate
             decision='spectral'
+    if readback and Path('runtime/assent.npz').exists() and heard!='cancel':
+        if __package__:from .assent import check
+        else:from assent import check
+        h,label,sim,margin=check(pcm)
+        if label in ('no','not correct','incorrect','no incorrect') and sim>=.80 and margin>=.04:
+            text=heard='no'
+            decision='negative'
+        elif h in ('yes','yes correct') and label in ('yes','yes correct') and sim>=.85 and margin>=.08 and heard in ('','yes') and audioop.rms(pcm,2)>100:
+            text=heard=label
+            decision='verified-phrase'
+        elif heard=='yes' or (label in ('yes','yes correct') and sim>=.78 and not heard):
+            text=heard=''
+            decision='uncertain'
     return dict(heard=heard,grammar=original,text=text,decision=decision,seconds=n/16000,
                 words=[[s.word,s.start_frame,s.end_frame] for s in (d.seg() or [])] if original and heard==original else [])
 
 if __name__=='__main__':
     if sys.argv[1]=='tts': sys.stdout.buffer.write(speak(sys.stdin.read()))
-    else: print(json.dumps(decode(sys.stdin.buffer.read(384045),sys.argv[1]=='dialog')))
+    else: print(json.dumps(decode(sys.stdin.buffer.read(384045),sys.argv[1] in ('dialog','readback'),sys.argv[1]=='readback')))
+
 
 
 
