@@ -23,13 +23,14 @@ const {chromium}=require('playwright'),assert=require('node:assert')
  }
  }
  })
- await page.click('#start')
+ await page.click(process.argv.includes('--silent')?'#check':'#start')
  await page.waitForFunction(()=>!document.querySelector('#start').disabled,null,{timeout:8000})
  const output=await page.textContent('#result')
  console.log(output)
- assert(output.includes('4 از ۴'))
+ assert(output.includes(process.argv.includes('--silent')?'سکوت دیجیتال':'4 از ۴'))
  assert(await page.evaluate(()=>!window.testStream.active))
  assert(requests.every(url=>['device','device.js','desk.css'].includes(url.split('/').pop())))
  console.log('PASS synthetic loopback, microphone stopped, static assets only')
  }finally{await b.close()}
 })().catch(e=>{console.error(e.message);process.exitCode=1})
+
