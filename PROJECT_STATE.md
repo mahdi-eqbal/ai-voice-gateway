@@ -17,3 +17,4 @@ Retell workspace and USD 10 trial visible per owner. No hosted test yet. Four-tu
 Retell draft created and autosave observed. No publish, phone connection, remote call or API key. Owner ZDR action and billing verification pending. See docs/MANAGED.md.
 Owner screenshot shows ZDR selected. Verify persistence. Retell-Synthetic.cmd --check passed. Isolated login and one synthetic web call still pending. No remote call yet.
 Retell one Start Call attempt pending Chrome permission. ZDR and 60 s cap verified. Realtek permission preview conflicts with synthetic flags. No confirmed exchange. Check billing before retry.
+Retell browser call completed, target failed. $0.118 trial usage. Updated draft untested remotely. No Gateway link. See evidence/retell-first.json.

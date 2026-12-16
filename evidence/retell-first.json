@@ -1,0 +1,23 @@
+{
+  "mode": "VENDOR_SANDBOX_LIVE",
+  "channel": "Retell dashboard manual audio",
+  "source": "owner screenshot and live dashboard, normalized observations only",
+  "model": "Tell 1",
+  "voice": "Cimo",
+  "duration_display": "1:01",
+  "cap_seconds": 60,
+  "ended": "max duration reached",
+  "trial_cost_usd": 0.118,
+  "remaining_display_usd": 9.88,
+  "zdr_selected": true,
+  "observations": [
+    "Filter clarification requested despite verb error",
+    "Unrecognized product noun accepted without clarification",
+    "Correct initial readback F15 x 15",
+    "Ambiguous correction split into F15 x 14 and F50 x 1"
+  ],
+  "target": "F15 x 50",
+  "passed": false,
+  "gateway_connected": false,
+  "updated_draft_retested": false
+}

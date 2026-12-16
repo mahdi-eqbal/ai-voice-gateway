@@ -22,3 +22,4 @@ Run python tests/install_sdk.py then node tests/retell.cjs with Playwright avail
 
 Dashboard checkpoint. BVG Lab - RFQ English 01 is an unpublished single prompt draft using Tell 1 and Cimo (US English). Duration 1.0 m, estimated $0.105/min. Initial storage Everything, Keep forever. Hold until owner selects ZDR and billing and synthetic input are checked. Local tests/retell_draft.py validates fixtures only. The server fixture uses latest_published and cannot target this draft.
 Billing follow-up. Trial credit USD 10 observed and the UI invites enabling auto-recharge. No payment settings changed. No call started.
+First hosted call supersedes pending status. See evidence/retell-first.json. Draft now appends fixtures/retell-rfq-addendum.txt to the original prompt. Local regression only, no second call authorized. Check clarification on unseen ambiguous input before release.
