@@ -29,3 +29,4 @@ providers.json shows local read-only tool replays. retell-sdk.json shows officia
 rtc.json documents four synthetic local WebRTC turns, including one playback interruption. Timing includes deliberate test delay on turn four.
 retell-preflight.json covers local prompt catalog match and synthetic input durations only. Dashboard observations recorded in docs/MANAGED.md.
 retell-input.json records local synthetic Chrome input energy windows only. No vendor session.
+retell-input-default.json uses Chrome default audio constraints. Reproduce with node tests/retell_input.cjs --defaults. Measures activity only.
