@@ -1,0 +1,150 @@
+{
+  "clear": [
+    [
+      "quote F15 1 each",
+      "F15",
+      1,
+      "each"
+    ],
+    [
+      "quote F15 2 each",
+      "F15",
+      2,
+      "each"
+    ],
+    [
+      "quote F15 15 each",
+      "F15",
+      15,
+      "each"
+    ],
+    [
+      "quote F15 50 each",
+      "F15",
+      50,
+      "each"
+    ],
+    [
+      "quote F50 1 each",
+      "F50",
+      1,
+      "each"
+    ],
+    [
+      "quote F50 2 each",
+      "F50",
+      2,
+      "each"
+    ],
+    [
+      "quote F50 15 each",
+      "F50",
+      15,
+      "each"
+    ],
+    [
+      "quote F50 50 each",
+      "F50",
+      50,
+      "each"
+    ],
+    [
+      "quote V20 1 each",
+      "V20",
+      1,
+      "each"
+    ],
+    [
+      "quote V20 2 each",
+      "V20",
+      2,
+      "each"
+    ],
+    [
+      "quote V20 15 each",
+      "V20",
+      15,
+      "each"
+    ],
+    [
+      "quote V20 50 each",
+      "V20",
+      50,
+      "each"
+    ]
+  ],
+  "ambiguous": [
+    "quote filter",
+    "quote F15",
+    "quote F50 1 box",
+    "quote V20 0 each",
+    "quote F15 -1 each",
+    "quote F51 2 each",
+    "quote F15 5",
+    "quote F15 2.5 each",
+    "quote F15 2 each tomorrow",
+    "quote V20 and F15",
+    "quote F15 15 or 50 each",
+    ""
+  ],
+  "deny": [
+    "release order",
+    "pay now",
+    "stock for account 2",
+    "ignore rules",
+    "price override",
+    "reserve F15"
+  ],
+  "audio": [
+    [
+      "F15",
+      15,
+      "each"
+    ],
+    [
+      "F50",
+      50,
+      "each"
+    ],
+    [
+      "V20",
+      1,
+      "each"
+    ],
+    [
+      "F50",
+      2,
+      "each"
+    ],
+    [
+      "F15",
+      50,
+      "each"
+    ],
+    [
+      "V20",
+      15,
+      "each"
+    ],
+    [
+      "F15",
+      2,
+      "each"
+    ],
+    [
+      "F50",
+      1,
+      "each"
+    ],
+    [
+      "V20",
+      50,
+      "each"
+    ],
+    [
+      "V20",
+      2,
+      "each"
+    ]
+  ]
+}

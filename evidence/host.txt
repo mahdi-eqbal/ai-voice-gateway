@@ -1,0 +1,3 @@
+Windows-10-10.0.19045-SP0 AMD64 4 ['MMX', 'SSE', 'SSE2', 'SSE3', 'SSSE3', 'SSE41', 'POPCNT', 'SSE42', 'AVX', 'F16C', 'FMA3', 'AVX2']
+RAM total/free 17136558080 10308792320 110606487552
+input/output count 1 2

@@ -1,0 +1,4 @@
+# 001 • Local RFQ boundary
+V2 §§1–13 governs. Historical reference/Discovery-20261216 documents 01–08, README and Sources inform assets, market, decision, stack, authority, risk, economics and tests. ZIP SHA256 20843B14D91690CDEC33100F5651CC7B0A04C66E5F08EAD829E9BD432C8BDA0F. Keep references local, outside Git.
+Use CPU Windows Speech for bounded English because installed locally. Browser sends PCM over loopback. FastAPI owns policy. SQLite single-host fixture while Docker engine unavailable. Target PostgreSQL with serialized per-case revision checks. No eligibility assumptions. P02 owns commercial execution.
+Windows 10 19045 i5-6500, Radeon RX580 31.0.12027.9001 VRAM/compute unknown. Python 3.12.16 Node 24.24 Git 2.56 PWSh 7.7 Compose 5.8.1. WSL denied, containers unknown. One input, two outputs enumerated, mic permission unknown.
