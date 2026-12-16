@@ -19,5 +19,10 @@
   "target": "F15 x 50",
   "passed": false,
   "gateway_connected": false,
-  "updated_draft_retested": false
+  "updated_draft_retested": false,
+  "owner_listening_feedback": {
+    "audible": true,
+    "naturalness": "completely natural",
+    "scope": "one listener, first call"
+  }
 }

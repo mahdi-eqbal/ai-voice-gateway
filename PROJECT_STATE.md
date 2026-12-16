@@ -18,3 +18,4 @@ Retell draft created and autosave observed. No publish, phone connection, remote
 Owner screenshot shows ZDR selected. Verify persistence. Retell-Synthetic.cmd --check passed. Isolated login and one synthetic web call still pending. No remote call yet.
 Retell one Start Call attempt pending Chrome permission. ZDR and 60 s cap verified. Realtek permission preview conflicts with synthetic flags. No confirmed exchange. Check billing before retry.
 Retell browser call completed, target failed. $0.118 trial usage. Updated draft untested remotely. No Gateway link. See evidence/retell-first.json.
+Owner heard Cimo and rated it completely natural on call 1. Keep voice fixed for next comparison. Four additional local text ambiguity tests passed. Hosted correction retest pending.

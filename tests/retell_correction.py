@@ -20,3 +20,12 @@ state = readback()
 project(state,'change one to the fifty')
 assert project(state,'yes')=='' and state['phase']=='callback'
 print('PASS: ambiguous correction held, isolated corrections, no stale assent')
+
+for phrase in ('make that fifty', 'change it to the other one', 'fifty', 'delta fifteen'):
+    state = readback()
+    assert project(state, phrase) == ''
+    assert state['slots'] == {'sku':'F15','quantity':15,'unit':'each'}
+    assert state['phase'] == 'retry'
+    assert project(state, 'change quantity to fifty each') == 'quote F15 50 each'
+    assert state['phase'] == 'readback'
+print('PASS: 4 unseen text variants held, then explicit quantity corrected')
