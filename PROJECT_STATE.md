@@ -13,3 +13,4 @@ Phone practice checkpoint. Owner verified tones and all practice phrases except 
 
 Phone /talk now has a standalone final-turn F15 x 50 practice button with visible rejection reason and manual exit. Real owner yes correct failed before this change. Retest only final turn, no ledger or approval. To run tests/phone_example.cjs first synthesize runtime/test-yes.wav with src.voice.speak("yes correct"). See evidence/phone-example.txt.
 Latest priority supersedes further phone tuning. Retell SDK local test passed. Remote disabled pending account, eligibility and zero-spend verification. See docs/MANAGED.md.
+Retell workspace and USD 10 trial visible per owner. No hosted test yet. Four-turn independent aiortc loopback passed including correction during playback.

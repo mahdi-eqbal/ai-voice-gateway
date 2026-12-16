@@ -1,0 +1,35 @@
+{
+  "mode": "LOCAL_LIVE synthetic loopback",
+  "cost": 0,
+  "interruptions": 1,
+  "turns": [
+    {
+      "expected": "product",
+      "actual": "product",
+      "heard": "quote filter",
+      "vad_end_to_queue_ms": 1141,
+      "return_segment_ms": 5000
+    },
+    {
+      "expected": "quantity",
+      "actual": "quantity",
+      "heard": "filter fifteen",
+      "vad_end_to_queue_ms": 1062,
+      "return_segment_ms": 4480
+    },
+    {
+      "expected": "F15 15",
+      "actual": "F15 15",
+      "heard": "fifteen each",
+      "vad_end_to_queue_ms": 1141,
+      "return_segment_ms": 8000
+    },
+    {
+      "expected": "F15 50",
+      "actual": "F15 50",
+      "heard": "change quantity to fifty each",
+      "vad_end_to_queue_ms": 2016,
+      "return_segment_ms": 8000
+    }
+  ]
+}
