@@ -1,0 +1,6 @@
+1 quote filter product Which product? Filter fifteen, filter fifty, or valve twenty?
+2 filter fifteen quantity How many filter fifteen units? Say the number followed by each.
+3 fifteen each readback Quotation request for filter fifteen. Quantity 15 each. No date specified. Say yes for desk review or correct a field.
+4 change quantity to fifty each readback Quotation request for filter fifteen. Quantity 50 each. No date specified. Say yes for desk review or correct a field.
+5 yes review Simulation complete. No request was submitted.
+PASS five synthetic mobile turns, mic stopped, replies played, reset
