@@ -8,13 +8,13 @@ function Read-PhonePort([string]$Label){
     return "${phone}:$number"
 }
 if((Invoke-WebRequest -UseBasicParsing -Uri 'http://127.0.0.1:8771/' -TimeoutSec 3).StatusCode -ne 200){throw 'Local test unavailable'}
-if($CheckOnly){Write-Host 'Local test ready. No phone actions taken.';return}
+if($CheckOnly){ & $adb version; if($LASTEXITCODE -ne 0){throw "ADB unavailable"}; Write-Host 'Local test ready. No phone actions taken.';return}
 if(!(Test-Path -LiteralPath $adb)){throw 'Official Android Platform Tools not staged.'}
 Write-Host "Continue only if Wireless debugging shows $phone on your trusted phone. Otherwise close this window."
 $target=Read-PhonePort 'Main Wireless debugging port (currently 38773)'
 $pair=Read-PhonePort 'Tap Pair device with pairing code. Enter only the PORT after the colon'
 if($pair -eq $target){throw 'Use the separate pairing port'}
-Write-Host 'Enter the six-digit code at the adb prompt. Do not send it in chat.'
+Write-Host 'Enter the six-digit code at the adb prompt privately. Do not send it in chat.'
 & $adb pair $pair
 if($LASTEXITCODE -ne 0){throw 'Pairing failed'}
 & $adb connect $target
@@ -29,3 +29,5 @@ try {
     }finally{& $adb -s $target reverse --remove tcp:8771}
 }finally{& $adb disconnect $target}
 Write-Host 'Forget this computer on the phone and turn off Wireless debugging.'
+
+
