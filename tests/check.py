@@ -66,6 +66,8 @@ def run():
         data=api('audio',raw)
         dt=time.perf_counter()-t
         s=api('turn',evt(media=data['media']))
+        assert s['status'] in ('audio_hold','callback')
+        api('turn',evt('yes','confirm',s),expected=409)
         assert api('replay/'+data['media'],role='desk')==raw
         assert api("reply/"+s['ticket']+"?rev=1")[:4]==b'RIFF'
         rows.append(dict(expected=[sku,q,u],actual=s['fields'],heard=data['heard'],sha=sha256(raw).hexdigest(),ticket=s['ticket'],ms=dt*1000,rtf=dt/data['seconds'],exact=data['text']==f'quote {sku} {q} each'))

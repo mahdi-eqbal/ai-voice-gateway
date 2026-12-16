@@ -36,6 +36,7 @@ async function turn(a,text='',blob){
  let extra={}
  el('heard').textContent=''
  if(blob){
+ el('text').value=''
  const d=await call('audio',blob)
  if(epoch!==seq)return
  el('heard').textContent='Heard · '+(d.heard||'no clear speech')
@@ -60,6 +61,9 @@ el('stop').onclick=interrupt
 el('reset').onclick=()=>{if(busy)return;interrupt();current=null;ticket=crypto.randomUUID();el('yes').disabled=true;el('result').textContent='Ready';el('heard').textContent='';el('text').value=''}
 el('file').onchange=run(()=>turn('draft','',el('file').files[0]))
 function wav(samples){
+ // Align the leading quiet region for the grammar decoder. Keep 100ms before threshold.
+ const onset=samples.findIndex(v=>Math.abs(v)>100/32768)
+ if(onset>4000)samples=samples.slice(onset-4000)
  const buf=new ArrayBuffer(44+2*samples.length),v=new DataView(buf)
  for(const [p,str] of [[0,'RIFF'],[8,'WAVEfmt '],[36,'data']])for(let i=0;i<str.length;i++)v.setUint8(p+i,str.charCodeAt(i))
  for(const [p,x] of [[4,buf.byteLength-8],[16,16],[24,16000],[28,32000],[40,buf.byteLength-44]])v.setUint32(p,x,true)
@@ -70,12 +74,18 @@ function wav(samples){
 el('mic').onclick=run(async()=>{
  if(capture)return capture(true)
  if(busy)return
- interrupt()
+ if(el('sound').paused)interrupt();else epoch++
  const seq=epoch
  const stream=await navigator.mediaDevices.getUserMedia({audio:{autoGainControl:false,noiseSuppression:false,echoCancellation:false}})
  if(seq!==epoch){stream.getTracks().forEach(t=>t.stop());return}
  const ctx=new AudioContext({sampleRate:16000})
- const source=ctx.createMediaStreamSource(stream),node=ctx.createScriptProcessor(1024,1,1)
+ let source,node
+ try{
+ await ctx.audioWorklet.addModule('/capture.js')
+ if(epoch!==seq)throw Error('Cancelled')
+ source=ctx.createMediaStreamSource(stream)
+ node=new AudioWorkletNode(ctx,'voice-capture')
+ }catch(e){stream.getTracks().forEach(t=>t.stop());ctx.close();throw e}
  let data=[],quiet=0,started=false
  capture=send=>{
  if(!capture)return
@@ -84,12 +94,12 @@ el('mic').onclick=run(async()=>{
  if(send)run(()=>turn('draft','',wav(data.slice(0,192000))))()
  }
  el('mic').textContent='Finish turn'
- node.onaudioprocess=e=>{
+ node.port.onmessage=e=>{
  if(!capture||seq!==epoch)return
- const x=e.inputBuffer.getChannelData(0)
+ const x=e.data
  data.push(...x)
- if(x.some(v=>Math.abs(v)>.04)){started=true;quiet=0}else quiet++
- if((started&&quiet>=9)||data.length>=192000)capture(true)
+ if(x.some(v=>Math.abs(v)>.04)){if(!started)el('sound').pause();started=true;quiet=0}else quiet+=x.length
+ if((started&&quiet>=6400)||data.length>=192000)capture(true)
  }
  source.connect(node);node.connect(ctx.destination);await ctx.resume()
 })
@@ -116,5 +126,11 @@ el('sync').onclick=run(async()=>{
  interrupt()
  current=await call('status/'+ticket)
  el('result').textContent=describe(current)
+ el('text').value=current.source||''
  el('yes').disabled=current.status!=='validated'
 })
+
+el('key').addEventListener('input',()=>{el('queue').replaceChildren();interrupt()})
+window.addEventListener('pagehide',interrupt)
+
+

@@ -4,14 +4,15 @@ The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bi
  Finish turn Ready for a synthetic enquiry.
 200 http://127.0.0.1:8765/v1/audio
 200 http://127.0.0.1:8765/v1/turn
-200 http://127.0.0.1:8765/v1/reply/0308b3b2-
-Fake device Revision 1 · validated · RFQ F15 × 15 each · Date unspecified NaN
-UI pause event ms 0.5
+200 http://127.0.0.1:8765/v1/reply/33afba1f-
+Fake device Revision 1 · audio_hold · RFQ F15 × 15 each · Date unspecified no end marker
+UI pause event ms 0.6999999992549419
 200 http://127.0.0.1:8765/v1/turn
-200 http://127.0.0.1:8765/v1/reply/0308b3b2-
+200 http://127.0.0.1:8765/v1/reply/33afba1f-
 200 http://127.0.0.1:8765/v1/audio
 200 http://127.0.0.1:8765/v1/turn
-200 http://127.0.0.1:8765/v1/reply/0308b3b2-
+200 http://127.0.0.1:8765/v1/reply/33afba1f-
+200 http://127.0.0.1:8765/v1/status/33afba1f
 200 http://127.0.0.1:8765/v1/turn
-200 http://127.0.0.1:8765/v1/reply/0308b3b2-
+200 http://127.0.0.1:8765/v1/reply/33afba1f-
 PASS clarification WAV read-back and confirmation with playing events

@@ -1,0 +1,22 @@
+{
+  "commit": "80a288a5e15f953ccd671db3d34a168335610a5e",
+  "mode": "LOCAL_LIVE ASGI TestClient, synthetic, DB routing override",
+  "at": "2026-12-16T12:13:53.766969+00:00",
+  "ticket": "c5dfb61a-7d58-41c5-b0fb-07ff0be179f7",
+  "case": "202ccd8d856842ffa03a1cf1751ba89a",
+  "status": "hold",
+  "events": [
+    "intake"
+  ],
+  "classification": "rfq",
+  "counts": {
+    "cases": 1,
+    "sources": 1,
+    "orders": 0,
+    "outbox": 0
+  },
+  "errors": [
+    "ERP unavailable"
+  ],
+  "replay": "same case"
+}

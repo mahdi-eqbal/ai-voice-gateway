@@ -1,6 +1,6 @@
 import io, wave, json, ctypes as c, audioop, sys
 from pathlib import Path
-from pocketsphinx import Decoder
+
 import espeakng_loader as loader
 
 catalog=json.loads(Path('fixtures/catalog.json').read_text())
@@ -34,6 +34,7 @@ def decode(raw):
         if w.getparams()[:3]!=(1,2,16000) or not 3200<=n<=192000: raise ValueError('format')
         pcm=w.readframes(n)
         if len(pcm)!=2*n: raise ValueError('truncated')
+    from pocketsphinx import Decoder
     d=Decoder(fsgusefiller=False,lm=None,loglevel='ERROR')
     d.add_jsgf_string('desk','#JSGF V1.0; grammar desk; public <turn> = human | quote filter | quote valve | quote (filter fifteen | filter fifty | valve twenty) (one | two | fifteen | fifty) each;')
     d.activate_search('desk')
@@ -47,3 +48,4 @@ def decode(raw):
 if __name__=='__main__':
     if sys.argv[1]=='tts': sys.stdout.buffer.write(speak(sys.stdin.read()))
     else: print(json.dumps(decode(sys.stdin.buffer.read(384045))))
+

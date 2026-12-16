@@ -1,0 +1,1 @@
+{"mode": "FIXTURE loopback UDP", "trace": ["INVITE", "200 OK", "ACK", "BYE", "200 OK"], "packets": 137, "codec": "PCMU", "heard": "quote filter fifteen fifteen each", "ticket": "d8d58fec-dea4-459b-8642-10dce74af8e2", "status": "audio_hold"}

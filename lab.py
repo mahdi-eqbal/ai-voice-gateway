@@ -22,6 +22,7 @@ if __name__=='__main__':
             if not key.exists(): key.write_text(secrets.token_urlsafe(32))
             binary('initdb','-D',data,'-U','voice_lab','-A','scram-sha-256','--pwfile',key,'--locale=C','-E','UTF8')
         if not (data/'postmaster.pid').exists():
-            binary('pg_ctl','-D',data,'-l',data.parent/'pg.log','-o',f'-h 127.0.0.1 -p {port} -B 2048 -N 24','start')
+            binary('postgres','-D',data,'-h','127.0.0.1','-p',str(port),'-B','2048','-N','24')
+            sys.exit(0)
         with connect() as db:
             print(db.execute('select version(),inet_server_addr()').fetchone())

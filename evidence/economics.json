@@ -1,0 +1,74 @@
+[
+  {
+    "case": "low",
+    "realization": 1,
+    "extra_minutes": 0,
+    "capacity_gbp": 0.0,
+    "net_gbp": -166.0,
+    "break_even": null
+  },
+  {
+    "case": "low",
+    "realization": 0.5,
+    "extra_minutes": 0,
+    "capacity_gbp": 0.0,
+    "net_gbp": -166.0,
+    "break_even": null
+  },
+  {
+    "case": "low",
+    "realization": 0.5,
+    "extra_minutes": 1,
+    "capacity_gbp": 0.0,
+    "net_gbp": -174.0,
+    "break_even": null
+  },
+  {
+    "case": "base",
+    "realization": 1,
+    "extra_minutes": 0,
+    "capacity_gbp": 855.0,
+    "net_gbp": 339.0,
+    "break_even": 423
+  },
+  {
+    "case": "base",
+    "realization": 0.5,
+    "extra_minutes": 0,
+    "capacity_gbp": 855.0,
+    "net_gbp": -88.5,
+    "break_even": 1277
+  },
+  {
+    "case": "base",
+    "realization": 0.5,
+    "extra_minutes": 1,
+    "capacity_gbp": 855.0,
+    "net_gbp": -160.5,
+    "break_even": 1936
+  },
+  {
+    "case": "high",
+    "realization": 1,
+    "extra_minutes": 0,
+    "capacity_gbp": 5082.0,
+    "net_gbp": 3426.0,
+    "break_even": 328
+  },
+  {
+    "case": "high",
+    "realization": 0.5,
+    "extra_minutes": 0,
+    "capacity_gbp": 5082.0,
+    "net_gbp": 885.0,
+    "break_even": 889
+  },
+  {
+    "case": "high",
+    "realization": 0.5,
+    "extra_minutes": 1,
+    "capacity_gbp": 5082.0,
+    "net_gbp": 621.0,
+    "break_even": 1082
+  }
+]

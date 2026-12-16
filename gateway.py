@@ -27,6 +27,7 @@ async def guard(req,call):
         'transfer-encoding' in req.headers or
         (req.method=='POST' and not req.headers.get('content-length','').isdigit())):
         return Response(status_code=403)
+    if req.method=='POST' and not keys.get(req.headers.get('x-lab-key')):return Response(status_code=403)
     if int(req.headers.get('content-length','0'))>(384044 if req.url.path=='/v1/audio' else 4096):
         return Response(status_code=413)
     out=await call(req)
@@ -35,6 +36,8 @@ async def guard(req,call):
     return out
 @app.get('/')
 def home():return FileResponse('src/index.html')
+@app.get('/capture.js')
+def capture():return FileResponse('src/capture.js',media_type='application/javascript')
 @app.get('/desk.css')
 def css():return FileResponse('src/desk.css',media_type='text/css')
 @app.get('/ui.js')
@@ -65,12 +68,15 @@ def parse(text):
 
 @app.post('/v1/turn')
 def turn(t:Turn,user=Depends(actor)):
+    with lab.connect() as db:return apply_turn(t,user,db)
+
+def apply_turn(t,user,db):
     a=t.action
     allowed={'caller':{'draft','confirm','human'},'desk':{'edit','approve','ack'},'verifier':{'verify'}}
     require(a in allowed[user])
     require(os.getenv('INTAKE' if user=='caller' else 'REVIEW','on')=='on',503)
     fp=digest(t.model_dump_json().encode())
-    with lab.connect() as db:
+    with db.transaction():
         db.execute('select pg_advisory_xact_lock(876501)')
         old=db.execute('select fingerprint,result from events_v1 where actor=%s and event=%s',(user,t.event)).fetchone()
         if old:
@@ -91,12 +97,13 @@ def turn(t:Turn,user=Depends(actor)):
                 text=result[0]['text']
             fields=parse(text) if a!='human' else None
             state.update(fields=fields,source=text,media=str(t.media) if t.media else None,
-                         status='validated' if fields else 'callback',owner='desk')
+                         status=('audio_hold' if t.media else 'validated') if fields else 'callback',owner='desk')
             state['binding']=digest(json.dumps([state['ticket'],state['rev'],fields],sort_keys=True).encode())
         elif a=='ack':
             require(before=='callback',409)
             state.update(status='acknowledged')
         else:
+            require(not state.get('media'),409)
             require(before=={'confirm':'validated','verify':'confirmed','approve':'verified'}[a],409)
             require(t.binding==state['binding'] and parse(state['source'])==state['fields'],409)
             require(not t.media and t.text=={'confirm':'yes','verify':'fixture contact checked','approve':'review only'}[a],422)
@@ -150,7 +157,9 @@ def reply(ticket:UUID,rev:int,user=Depends(actor)):
         require(row and row[0]['rev']==rev,409)
         s=row[0]; f=s['fields']
         message='Please specify product, quantity and unit or ask for a human.'
-        if s['status']=='validated':
+        if s['status']=='audio_hold':
+            message=f"Unverified speech. I heard {catalog[f['sku']]}, quantity {f['quantity']} each. Held for human review."
+        elif s['status']=='validated':
             message=f"Request for quotation. {catalog[f['sku']]}, quantity {f['quantity']} each. Date unspecified. Confirm or correct."
         elif s['status']=='confirmed': message='Queued for review. No order has been placed.'
         elif s['status']=='callback':message='Callback requested. Please clarify the product and quantity.'
@@ -158,6 +167,7 @@ def reply(ticket:UUID,rev:int,user=Depends(actor)):
 if __name__=='__main__':
     import uvicorn
     uvicorn.run(app,host='127.0.0.1',port=8765,access_log=False,limit_concurrency=16,proxy_headers=False)
+
 
 
 

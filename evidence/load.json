@@ -1,0 +1,1 @@
+{"samples": 60, "parallel": 4, "seconds": 1.0987758000001122, "p50": 65.9019999998236, "p95": 120.75749999985419, "max_ms": 159.67559999990044, "duplicate_requests": 12, "ledger_entries": 1, "guard": "PASS host origin size intake switch revision type"}

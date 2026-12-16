@@ -1,0 +1,66 @@
+{
+  "at": "2026-12-16T12:17:00.904Z",
+  "source": "Chrome Web Audio synthetic, estimated active boundaries to DOM events",
+  "rows": [
+    {
+      "speechEndToPlaying": 1489.262499999255,
+      "barge": null,
+      "previous": false,
+      "display": "Revision 1 · audio_hold · RFQ F15 × 15 each · Date unspecified"
+    },
+    {
+      "speechEndToPlaying": 1428.3999999994412,
+      "barge": -587.9375,
+      "previous": true,
+      "display": "Revision 2 · audio_hold · RFQ F50 × 50 each · Date unspecified"
+    },
+    {
+      "speechEndToPlaying": 1429.1500000003725,
+      "barge": -589.0374999996275,
+      "previous": true,
+      "display": "Revision 3 · audio_hold · RFQ V20 × 1 each · Date unspecified"
+    },
+    {
+      "speechEndToPlaying": 1543.1124999998137,
+      "barge": -589.7374999998137,
+      "previous": true,
+      "display": "Revision 4 · audio_hold · RFQ F50 × 2 each · Date unspecified"
+    },
+    {
+      "speechEndToPlaying": 1532.9375,
+      "barge": -588.2374999998137,
+      "previous": true,
+      "display": "Revision 5 · audio_hold · RFQ F15 × 50 each · Date unspecified"
+    },
+    {
+      "speechEndToPlaying": 1579.0499999998137,
+      "barge": -589.3375000003725,
+      "previous": true,
+      "display": "Revision 6 · audio_hold · RFQ F50 × 15 each · Date unspecified"
+    },
+    {
+      "speechEndToPlaying": 1545.6875,
+      "barge": -589.2374999998137,
+      "previous": true,
+      "display": "Revision 7 · audio_hold · RFQ F15 × 2 each · Date unspecified"
+    },
+    {
+      "speechEndToPlaying": 1537.5875000003725,
+      "barge": -568.3374999994412,
+      "previous": true,
+      "display": "Revision 8 · audio_hold · RFQ F50 × 1 each · Date unspecified"
+    },
+    {
+      "speechEndToPlaying": 1531.5999999996275,
+      "barge": -588.2374999998137,
+      "previous": true,
+      "display": "Revision 9 · audio_hold · RFQ V20 × 2 each · Date unspecified"
+    },
+    {
+      "speechEndToPlaying": 1504.6875,
+      "barge": -589.3375000003725,
+      "previous": true,
+      "display": "Revision 10 · audio_hold · RFQ V20 × 1 each · Date unspecified"
+    }
+  ]
+}
