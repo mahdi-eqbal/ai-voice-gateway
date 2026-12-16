@@ -1,66 +1,66 @@
 {
-  "at": "2026-12-16T12:17:52.582Z",
+  "at": "2026-12-16T12:19:42.543Z",
   "source": "Chrome Web Audio synthetic, estimated active boundaries to DOM events",
   "rows": [
     {
-      "speechEndToPlaying": 1332.362500000745,
+      "speechEndToPlaying": 1366.6624999996275,
       "barge": null,
       "previous": false,
       "display": "Revision 1 · audio_hold · RFQ F15 × 15 each · Date unspecified"
     },
     {
-      "speechEndToPlaying": 1290.0999999996275,
-      "barge": 19.66249999962747,
+      "speechEndToPlaying": 1261.7000000001863,
+      "barge": 0.2625000001862645,
       "previous": true,
       "display": "Revision 2 · audio_hold · RFQ F50 × 50 each · Date unspecified"
     },
     {
-      "speechEndToPlaying": 1326.8499999996275,
-      "barge": 14.462500000372529,
+      "speechEndToPlaying": 1290.25,
+      "barge": -5.5375000005587935,
       "previous": true,
       "display": "Revision 3 · audio_hold · RFQ V20 × 1 each · Date unspecified"
     },
     {
-      "speechEndToPlaying": 1270.1124999998137,
-      "barge": 10.162499999627471,
+      "speechEndToPlaying": 1299.2125000003725,
+      "barge": 16.262500000186265,
       "previous": true,
       "display": "Revision 4 · audio_hold · RFQ F50 × 2 each · Date unspecified"
     },
     {
-      "speechEndToPlaying": 1278.4375,
-      "barge": 13.162500000558794,
+      "speechEndToPlaying": 1255.4375,
+      "barge": -5.8374999994412065,
       "previous": true,
       "display": "Revision 5 · audio_hold · RFQ F15 × 50 each · Date unspecified"
     },
     {
-      "speechEndToPlaying": 1261.1499999994412,
-      "barge": 19.16249999962747,
+      "speechEndToPlaying": 1275.1500000003725,
+      "barge": 12.362500000745058,
       "previous": true,
-      "display": "Revision 6 · audio_hold · RFQ F50 × 15 each · Date unspecified"
+      "display": "Revision 6 · audio_hold · RFQ V20 × 15 each · Date unspecified"
     },
     {
-      "speechEndToPlaying": 1282.2874999996275,
-      "barge": -2.1375000001862645,
+      "speechEndToPlaying": 1208.7874999996275,
+      "barge": 17.962499999441206,
       "previous": true,
       "display": "Revision 7 · audio_hold · RFQ F15 × 2 each · Date unspecified"
     },
     {
-      "speechEndToPlaying": 1291.0875000003725,
-      "barge": 15.362499999813735,
+      "speechEndToPlaying": 1292.4874999998137,
+      "barge": 0.6625000005587935,
       "previous": true,
       "display": "Revision 8 · audio_hold · RFQ F50 × 1 each · Date unspecified"
     },
     {
-      "speechEndToPlaying": 1301.199999999255,
-      "barge": 12.762499999254942,
+      "speechEndToPlaying": 1377.300000000745,
+      "barge": 30.162500000558794,
       "previous": true,
-      "display": "Revision 9 · audio_hold · RFQ V20 × 2 each · Date unspecified"
+      "display": "Revision 9 · audio_hold · RFQ V20 × 50 each · Date unspecified"
     },
     {
-      "speechEndToPlaying": 1285.7875000005588,
-      "barge": 15.862499999813735,
+      "speechEndToPlaying": 1276.5875000003725,
+      "barge": 13.462500000372529,
       "previous": true,
-      "display": "Revision 10 · audio_hold · RFQ V20 × 1 each · Date unspecified"
+      "display": "Revision 10 · audio_hold · RFQ V20 × 2 each · Date unspecified"
     }
   ]
 }

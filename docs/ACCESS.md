@@ -1,0 +1,17 @@
+# Technology, risks and cost register
+Direct incremental paid API, phone, SaaS and infrastructure charges initiated by this work = 0. No external accounts, uploads, trial, publication or outreach. Electricity, existing software and assistant time unpriced. Next local regression also planned at zero incremental service cost.
+
+|Component|Exercise|Boundary|
+|---|---|---|
+|Python 3.12, FastAPI, PostgreSQL, psycopg|LOCAL_LIVE run.json, load.json, restore.txt|Loopback. Lab administrator DB login, coarse write lock, no production failover.|
+|Chrome + AudioWorklet + local eSpeak NG + PocketSphinx|LOCAL_LIVE synthetic device and stream, worklet.txt and latency.json|No physical or human benchmark. Grammar bias. Audio always held.|
+|NumPy DTW|LOCAL_LIVE offline dtw.json|Closed phrase set only. No production use.|
+|P02|LOCAL_LIVE E03 via isolated ASGI, browser_p02.json|ERP unavailable by design, no existing runtime calls, accounts simulated.|
+|SIP and RTP|FIXTURE sip.json|Real loopback UDP packets, handcrafted peers. Interoperability and transfers unverified.|
+|Docker Compose|Config only compose.txt|Both named pipes denied even after desktop start. No service changes.|
+|Windows Speech|Attempt failed|Grammar E_ACCESSDENIED and voice unavailable.|
+|Retell, Vapi, Twilio, ElevenLabs, OpenAI Realtime|Not activated|Blocked pending applicable location/entity, terms, regulatory, data, pricing and access review plus approval. Same RFQ scenarios required for comparisons.|
+|LiveKit/WebRTC, n8n, external CRM|Not exercised|Web Audio + local HTTP chosen for isolated loopback. No remote media session. Future notification after committed review only.|
+
+Review versions and vendor advisories before reuse. Pin hashes and transitive dependencies on a clean host. PostgreSQL bundle 16.2 is lab-only. Node Playwright 1.62.1 from desktop, Python Playwright package unused. audioop pins this implementation to Python 3.12. Separate code, acoustic weights, synthesis data and distribution licence review required. No supplier pricing or regional clearance inferred from historic sources.
+Priority issues are grammar substitutions (critical), stale or ambiguous receipts (critical), single shared caller, desk identity and local key files (high), parser subprocess without OS isolation (high), unbounded aggregate storage and no scheduler (high), lack of monitored alerts, old dependencies, gate latency variance and missing independent examiners. Keep loopback, synthetic-only and fail closed. Owner action only for physical tests, protected environments or external approval. Never send secrets in chat.

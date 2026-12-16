@@ -1,0 +1,23 @@
+{
+  "cases": [
+    "f4f5f4d488aa431fb56909bff366730b",
+    "69d2eebc0b674a72b2fbf94b778e330e"
+  ],
+  "events": [
+    "815e3922-e420-4ea2-bfd0-d233858cb6d0",
+    "1c1f853f-b569-46f3-8d72-d6a1c6119092"
+  ],
+  "same_fields": {
+    "sku": "F50",
+    "date": null,
+    "unit": "each",
+    "intent": "RFQ",
+    "catalog": 1,
+    "quantity": 2
+  },
+  "concurrent_same_receipt": true,
+  "changed_payload": "gateway denied",
+  "intake_each": 1,
+  "orders": 0,
+  "outbox": 0
+}

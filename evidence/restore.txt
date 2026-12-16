@@ -1,1 +1,1 @@
-PASS restore into disposable DB, event count and ordered JSON digest (388, '3f0c3699dd8cf2defa7c73344196717f')
+PASS restore into disposable DB, event count and ordered JSON digest (829, 'd389e0176324bc92aa77fa3abe268cf5')

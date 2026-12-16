@@ -103,6 +103,39 @@ with patch.object(core,'_connect',isolated),TestClient(api.app,raise_server_exce
         case=upload()
     assert case['status']=='hold' and not case['order'] and not case['quote']
     if '--browser' not in sys.argv:assert upload()['id']==case['id']
+    if '--race' in sys.argv:
+        from concurrent.futures import ThreadPoolExecutor
+        from src.handoff import submit
+        from check import api as request,evt
+        def approved():
+            state=request('turn',evt(f"quote {f['sku']} {f['quantity']} each"))
+            state=request('turn',evt('yes','confirm',state))
+            state=request('turn',evt('fixture contact checked','verify',state),'verifier')
+            return request('turn',evt('review only','approve',state),'desk')
+        def dispatch(body):
+            res=client.post('/upload/txt',headers=headers,content=body)
+            assert res.status_code==200,res.status_code
+            return res.json()
+        def pair(body):
+            with ThreadPoolExecutor(2) as pool:
+                x,y=pool.map(dispatch,[body,body])
+            assert x['id']==y['id'] and x['status']==y['status']=='hold'
+            return x
+        first=approved()
+        other=approved()
+        one=submit(first,pair)
+        two=submit(other,dispatch)
+        assert one!=two
+        try:submit(dict(first,fields=dict(first['fields'],quantity=99)),dispatch)
+        except ValueError:pass
+        else:raise AssertionError
+        with core.db() as db:
+            for k in (one,two):
+                assert db.execute("select count(*) as n from timeline where case_id=%s and event='intake'",(k,)).fetchone()['n']==1
+            assert db.execute('select count(*) as n from orders').fetchone()['n']==0
+            assert db.execute('select count(*) as n from outbox').fetchone()['n']==0
+        print('PASS concurrent upload, independent IDs, changed payload denied, one intake each')
+        (lab.ROOT/'evidence/p02-race.json').write_text(json.dumps(dict(cases=[one,two],events=[first['ticket'],other['ticket']],same_fields=f,concurrent_same_receipt=True,changed_payload='gateway denied',intake_each=1,orders=0,outbox=0),indent=2))
     detail=client.get('/cases/'+case['id'],headers=headers)
     assert detail.status_code==200,detail.status_code
     d=detail.json()

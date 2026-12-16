@@ -1,0 +1,19 @@
+# Evidence guide
+All inputs synthetic. Local paid API cost zero. Single desktop. No human reviewer study. See README for commands. JSON timings in ms unless noted. Do not equate transcript matches with completed business tasks.
+
+|Evidence|Interpretation|
+|---|---|
+|host.txt, compose.txt|Initial RAM and CPU feature probe. Compose syntax only.|
+|first.json, run.json|tests/check.py initial 5/10 and tuned 10/10 clips. Baseline frozen at 9184968. 12 clear, 18 holds and 20 race pairs. Nearest-rank file p95 includes local HTTP and persistence. RTF is processing time / audio duration.|
+|browser.png, worklet.txt|Chrome fake device, ambiguity, second WAV, desk correction and explicit confirmation. stream.txt is a separate earlier Web Audio injection.|
+|before-interrupt.json, before-normalize.json, latency.json|Click-before-speech error, first VAD run, then leading silence aligned. Final 10 turns p50 1283 ms, p95 1377 ms. Nine DOM pause estimates include two negative values due to approximate clock alignment. Physical barge-in unverified.|
+|eval.json|120 synthetic input scenarios frozen at 5b96d8e. Raw decoder 97/120 correct disposition or exact clear tuple. 49/60 clear. Similar voices and wording overlap tuning. Failure cases include malformed PCM. Not a speaker-disjoint acceptance set.|
+|dtw.json|105 paired synthetic WAVs with same bytes for both engines. Decoder CPU wall time, excludes TTS and DB. PS 50/60 clear and 36/45 correct abstention. DTW 35/60 and 34/45. No unsafe media approval.|
+|sip.json|Handmade SIP dialog and paced RTP over loopback. No trunk.|
+|restart.txt, mail.txt, receipt.txt|Gateway restart replay, lease and callback tests, in-memory receipt fixture.|
+|p02.json, browser_p02.json, p02-race.json|Separate native P02 ASGI tests. E03 without credentials rejected. Intake held. A deliberately lost acknowledgement was reconciled against source hash before receipt caching. Same bytes concurrent, different tickets same fields, changed payload denied at adapter. No ERP calls succeeded.|
+|load.json, restore.txt|60 requests at four workers, separate 12-way replay, negative tests. Disposable DB restore verified ordered result digest for 829 records at drill time. Not a soak or full application recovery.|
+|economics.json|Hypotheses, no buyer outcomes.|
+
+
+Run tests/verify_pack.py to check the linkage between the most recent saved worklet trace and the browser P02 result. Run it before regenerating partial evidence. models.sha256 records the local PocketSphinx model files and synthesis DLL. No vendor calls.
