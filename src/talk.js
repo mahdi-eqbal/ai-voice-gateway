@@ -1,13 +1,64 @@
 const el=id=>document.getElementById(id)
 let token='',epoch=0,stream,ctx,timer,finish,request,expiry
 const mic=el('mic'),statusLine=el('status')
+const synth=window.speechSynthesis,voices=el('voices'),info=el('voiceInfo')
+let speaking=null,watchdog,chosen=false
+function refreshVoices(){
+ const before=voices.value
+ const local=(synth?.getVoices()||[]).filter(v=>v.localService===true&&/^en([-_]|$)/i.test(v.lang))
+ local.sort((a,b)=>Number(/^en-GB/i.test(b.lang))-Number(/^en-GB/i.test(a.lang)))
+ voices.replaceChildren(new Option('eSpeak NG · PC',''))
+ for(const v of local){
+ const opt=new Option(v.name+' · '+v.lang,v.voiceURI||v.name)
+ opt.localVoice=v
+ voices.add(opt)
+ }
+ if(!chosen&&local.length)voices.selectedIndex=1
+ else voices.value=before
+ if(voices.selectedIndex<0)voices.selectedIndex=0
+ updateVoice()
+}
+function updateVoice(){
+ const selected=voices.selectedOptions[0]?.localVoice
+ el('preview').disabled=!selected
+ info.textContent=selected?'صدای محلی گوشی انتخاب شد. برای نمونه نیازی به میکروفون نیست.':voices.length>1?'صدای قبلی کامپیوتر انتخاب شد.':'مرورگر صدای انگلیسی محلی معرفی نکرد. صدای کامپیوتر فعال است.'
+}
+voices.onchange=()=>{chosen=true;updateVoice()}
+synth?.addEventListener('voiceschanged',refreshVoices)
+refreshVoices()
+function stopVoice(){
+ clearTimeout(watchdog)
+ if(speaking){speaking=null;synth.cancel()}
+}
+function localSpeak(text,complete,fallback){
+ const v=voices.selectedOptions[0]?.localVoice
+ if(!v?.localService||!window.SpeechSynthesisUtterance)return fallback()
+ const u=new SpeechSynthesisUtterance(text)
+ speaking=u;u.voice=v;u.lang=v.lang;u.rate=.94
+ const settle=ok=>{
+ if(speaking!==u)return
+ speaking=null;clearTimeout(watchdog)
+ if(ok)complete()
+ else {synth.cancel();info.textContent='صدای گوشی پخش نشد. برای پاسخ از صدای کامپیوتر استفاده می‌شود.';fallback()}
+ }
+ u.onend=()=>settle(true)
+ u.onerror=()=>settle(false)
+ watchdog=setTimeout(()=>settle(false),15000)
+ try{synth.speak(u)}catch{settle(false)}
+}
+el('preview').onclick=()=>{
+ if(mic.disabled||finish||stream||speaking)return
+ mic.disabled=true
+ const ready=()=>{mic.disabled=false}
+ localSpeak('Which product? Filter fifteen, filter fifty, or valve twenty?',ready,ready)
+}
 function release(){
  clearTimeout(timer)
  stream?.getTracks().forEach(t=>t.stop())
  stream=null;finish=null
 }
 function reset(){
- ++epoch;release();clearTimeout(expiry);request?.abort();ctx?.close();ctx=null;token=''
+ ++epoch;stopVoice();release();clearTimeout(expiry);request?.abort();ctx?.close();ctx=null;token=''
  mic.disabled=false;mic.textContent='شروع صحبت'
  el('hint').textContent='Quote filter';el('heard').textContent=el('reply').textContent=''
  statusLine.textContent='آمادهٔ شروع دوباره'
@@ -38,7 +89,7 @@ async function send(samples,id){
  if(id!==epoch)return
  player.connect(ctx.destination)
  statusLine.textContent='پاسخ دستیار'
- player.onended=()=>{
+ const complete=()=>{
  if(id!==epoch)return
  ctx.close();ctx=null
  const done=['callback','review','cancelled'].includes(d.phase)||d.turn>=10
@@ -47,7 +98,8 @@ async function send(samples,id){
  mic.textContent=done?'تمرین تازه':'شروع صحبت';mic.disabled=false
  expiry=setTimeout(reset,150000)
  }
- player.start()
+ player.onended=complete
+ localSpeak(d.prompt,complete,()=>{if(id===epoch)player.start()})
 }
 mic.onclick=async()=>{
  if(finish)return finish()

@@ -1,0 +1,3 @@
+PASS mocked voice selection, cloud filtered, async discovery, preview, error recovery, PC selection
+1 quote filter product Which product? Filter fifteen, filter fifty, or valve twenty?
+PASS one PC voice turn, mic stopped, replies played, reset
