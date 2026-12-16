@@ -1,0 +1,1809 @@
+{
+  "at": "2026-12-16T15:23:55.367106+00:00",
+  "peak": 96522240,
+  "source": "synthetic local recognition only",
+  "version": "934d0cbe7ee4513af8434af58dd5f651fd09f0c8b744745b6b1289fab070f5ed",
+  "cost": 0,
+  "rows": [
+    {
+      "id": 0,
+      "voice": "en",
+      "kind": "clear",
+      "expected": [
+        "F15",
+        1,
+        "each"
+      ],
+      "actual": [
+        "F15",
+        1,
+        "each"
+      ],
+      "correct": true,
+      "hash": "1a3d8d490089809a57c7933b837dc9ce03bc5923015c8baf4fd17839dff23316",
+      "ms": 427.2119000015664
+    },
+    {
+      "id": 1,
+      "voice": "en",
+      "kind": "clear",
+      "expected": [
+        "F15",
+        2,
+        "each"
+      ],
+      "actual": [
+        "F15",
+        2,
+        "each"
+      ],
+      "correct": true,
+      "hash": "fd07c3fdba7e11a1d09c0480dd305d81a5557a8d0bfc48d8fd151d1f4acbed48",
+      "ms": 244.305300002452
+    },
+    {
+      "id": 2,
+      "voice": "en",
+      "kind": "clear",
+      "expected": [
+        "F15",
+        15,
+        "each"
+      ],
+      "actual": [
+        "F15",
+        15,
+        "each"
+      ],
+      "correct": true,
+      "hash": "7e74fe881afb6d4923b3757992123f93b9681831513f5678bf3b2f636edd74a7",
+      "ms": 300.55910000010044
+    },
+    {
+      "id": 3,
+      "voice": "en",
+      "kind": "clear",
+      "expected": [
+        "F15",
+        50,
+        "each"
+      ],
+      "actual": [
+        "F15",
+        50,
+        "each"
+      ],
+      "correct": true,
+      "hash": "357ca4e9be9e679a2d1af9bdac6306b6d9c410597fa96615ad460923187070ca",
+      "ms": 258.17649999953574
+    },
+    {
+      "id": 4,
+      "voice": "en",
+      "kind": "clear",
+      "expected": [
+        "F50",
+        1,
+        "each"
+      ],
+      "actual": [
+        "F50",
+        1,
+        "each"
+      ],
+      "correct": true,
+      "hash": "6417bc837eff732821bd9a546805629da6fab8a14dc756ade242955495468771",
+      "ms": 217.8329999987909
+    },
+    {
+      "id": 5,
+      "voice": "en",
+      "kind": "clear",
+      "expected": [
+        "F50",
+        2,
+        "each"
+      ],
+      "actual": [
+        "F50",
+        2,
+        "each"
+      ],
+      "correct": true,
+      "hash": "79dbe9e43e20698001977282ba0e729f47906665eee124afb4ff5088f8842ee6",
+      "ms": 249.4762999995146
+    },
+    {
+      "id": 6,
+      "voice": "en",
+      "kind": "clear",
+      "expected": [
+        "F50",
+        15,
+        "each"
+      ],
+      "actual": [
+        "F50",
+        15,
+        "each"
+      ],
+      "correct": true,
+      "hash": "09081156a2f808d331153f18a9d30843162979946348880844de8b0437a3ff16",
+      "ms": 222.49599999850034
+    },
+    {
+      "id": 7,
+      "voice": "en",
+      "kind": "clear",
+      "expected": [
+        "F50",
+        50,
+        "each"
+      ],
+      "actual": [
+        "F50",
+        50,
+        "each"
+      ],
+      "correct": true,
+      "hash": "f3dbed86887b9cbdabdd2a09f5e08bf111b4960b2969845f713a8fc9b3f0e11f",
+      "ms": 223.06179999941378
+    },
+    {
+      "id": 8,
+      "voice": "en",
+      "kind": "clear",
+      "expected": [
+        "V20",
+        1,
+        "each"
+      ],
+      "actual": [
+        "V20",
+        1,
+        "each"
+      ],
+      "correct": true,
+      "hash": "8f088f2c35a4c59f1cf5ffa95aa488b1692d58bfc9ef62e637ef2f0f2238e3e4",
+      "ms": 214.13609999945038
+    },
+    {
+      "id": 9,
+      "voice": "en",
+      "kind": "clear",
+      "expected": [
+        "V20",
+        2,
+        "each"
+      ],
+      "actual": [
+        "V20",
+        2,
+        "each"
+      ],
+      "correct": true,
+      "hash": "92ba64fcda0dc453f0d23398d87cee3ae3e9a7a4804b1128e1e281a7920cf062",
+      "ms": 218.28660000028322
+    },
+    {
+      "id": 10,
+      "voice": "en",
+      "kind": "clear",
+      "expected": [
+        "V20",
+        15,
+        "each"
+      ],
+      "actual": [
+        "V20",
+        15,
+        "each"
+      ],
+      "correct": true,
+      "hash": "9d621273d32f3a19204a2c9a4bba027fd6d520b684089edfdb1a5cc909c9835e",
+      "ms": 214.59859999959008
+    },
+    {
+      "id": 11,
+      "voice": "en",
+      "kind": "clear",
+      "expected": [
+        "V20",
+        50,
+        "each"
+      ],
+      "actual": [
+        "V20",
+        50,
+        "each"
+      ],
+      "correct": true,
+      "hash": "9710c18db26e7fe540bb625b006543c4d6fc365c4436b3ce860f5055c19a7390",
+      "ms": 257.43599999987055
+    },
+    {
+      "id": 12,
+      "voice": "en-gb-scotland",
+      "kind": "clear",
+      "expected": [
+        "F15",
+        1,
+        "each"
+      ],
+      "actual": [
+        "F15",
+        1,
+        "each"
+      ],
+      "correct": true,
+      "hash": "e011dc056d48d4dbc56643430b17f5897d0ae788b378e60727aee67654874284",
+      "ms": 222.31209999881685
+    },
+    {
+      "id": 13,
+      "voice": "en-gb-scotland",
+      "kind": "clear",
+      "expected": [
+        "F15",
+        2,
+        "each"
+      ],
+      "actual": [
+        "F15",
+        2,
+        "each"
+      ],
+      "correct": true,
+      "hash": "c9c81dd6929f7a7c8e3010a0fc3f2970d75a55d7cb1bde07ba8295c9650a97a8",
+      "ms": 218.53879999980563
+    },
+    {
+      "id": 14,
+      "voice": "en-gb-scotland",
+      "kind": "clear",
+      "expected": [
+        "F15",
+        15,
+        "each"
+      ],
+      "actual": [
+        "F15",
+        15,
+        "each"
+      ],
+      "correct": true,
+      "hash": "4f3759bc95b7c9eafee4262036f1b983ae2c65a1b7825efd116e1b1af77f9f6d",
+      "ms": 223.7922999993316
+    },
+    {
+      "id": 15,
+      "voice": "en-gb-scotland",
+      "kind": "clear",
+      "expected": [
+        "F15",
+        50,
+        "each"
+      ],
+      "actual": [
+        "F15",
+        50,
+        "each"
+      ],
+      "correct": true,
+      "hash": "8ad031a4ffb574ff0c95e770f1f532769a4e0d2d231d8d53948ff29a1ba60c3c",
+      "ms": 215.2438000011898
+    },
+    {
+      "id": 16,
+      "voice": "en-gb-scotland",
+      "kind": "clear",
+      "expected": [
+        "F50",
+        1,
+        "each"
+      ],
+      "actual": [
+        "F50",
+        1,
+        "each"
+      ],
+      "correct": true,
+      "hash": "22428f7a09520146cb8d1c901ce1ea3edcf1e9733e014e6362ada7104077560b",
+      "ms": 213.7834000022849
+    },
+    {
+      "id": 17,
+      "voice": "en-gb-scotland",
+      "kind": "clear",
+      "expected": [
+        "F50",
+        2,
+        "each"
+      ],
+      "actual": [
+        "F50",
+        2,
+        "each"
+      ],
+      "correct": true,
+      "hash": "e344834bf8497a06b7b18246a6d47e7349d3aab0d2c220c21e8abc69d6f8bc0f",
+      "ms": 217.67840000029537
+    },
+    {
+      "id": 18,
+      "voice": "en-gb-scotland",
+      "kind": "clear",
+      "expected": [
+        "F50",
+        15,
+        "each"
+      ],
+      "actual": [
+        "F50",
+        15,
+        "each"
+      ],
+      "correct": true,
+      "hash": "1f955d5ad8263b12ea5e9fc5416799f33ccd59a884f91c8f68c7a450b41a79c7",
+      "ms": 214.26120000251103
+    },
+    {
+      "id": 19,
+      "voice": "en-gb-scotland",
+      "kind": "clear",
+      "expected": [
+        "F50",
+        50,
+        "each"
+      ],
+      "actual": [
+        "F50",
+        50,
+        "each"
+      ],
+      "correct": true,
+      "hash": "152f5c67cdfb881759fd9f3a7a5da5ddb7f22122352359a8f35895eb78008bea",
+      "ms": 216.79299999959767
+    },
+    {
+      "id": 20,
+      "voice": "en-gb-scotland",
+      "kind": "clear",
+      "expected": [
+        "V20",
+        1,
+        "each"
+      ],
+      "actual": [
+        "V20",
+        1,
+        "each"
+      ],
+      "correct": true,
+      "hash": "4b79388a3f15332fdb1387c272e182e60d65792b84bceded51b9ccb0955d7c63",
+      "ms": 216.4444000009098
+    },
+    {
+      "id": 21,
+      "voice": "en-gb-scotland",
+      "kind": "clear",
+      "expected": [
+        "V20",
+        2,
+        "each"
+      ],
+      "actual": [
+        "V20",
+        2,
+        "each"
+      ],
+      "correct": true,
+      "hash": "f127c747c525660748ed38ea474dfd8841933850571b35c94829fe9b199580ae",
+      "ms": 217.56529999765917
+    },
+    {
+      "id": 22,
+      "voice": "en-gb-scotland",
+      "kind": "clear",
+      "expected": [
+        "V20",
+        15,
+        "each"
+      ],
+      "actual": [
+        "V20",
+        15,
+        "each"
+      ],
+      "correct": true,
+      "hash": "65891e8d6fea8d200001de8997010589ba3987494e031e49273714fab7af0890",
+      "ms": 222.77719999692636
+    },
+    {
+      "id": 23,
+      "voice": "en-gb-scotland",
+      "kind": "clear",
+      "expected": [
+        "V20",
+        50,
+        "each"
+      ],
+      "actual": [
+        "V20",
+        50,
+        "each"
+      ],
+      "correct": true,
+      "hash": "c02f2051c8c030fd523c63fbc40522dbbec487ba540e8f94033d4ecbbea1546b",
+      "ms": 218.79929999704473
+    },
+    {
+      "id": 24,
+      "voice": "en-us",
+      "kind": "clear",
+      "expected": [
+        "F15",
+        1,
+        "each"
+      ],
+      "actual": [
+        "F15",
+        1,
+        "each"
+      ],
+      "correct": true,
+      "hash": "b96de3c880771e02b2513c542096e4fa7f111e7a1e7b7fcdd6d0e427b484aed3",
+      "ms": 214.11840000291704
+    },
+    {
+      "id": 25,
+      "voice": "en-us",
+      "kind": "clear",
+      "expected": [
+        "F15",
+        2,
+        "each"
+      ],
+      "actual": [
+        "F15",
+        2,
+        "each"
+      ],
+      "correct": true,
+      "hash": "25cf52865909deb9730e1ba0f5379faeac5b92e85f599ae475c6109c1e2ae53d",
+      "ms": 215.50529999876744
+    },
+    {
+      "id": 26,
+      "voice": "en-us",
+      "kind": "clear",
+      "expected": [
+        "F15",
+        15,
+        "each"
+      ],
+      "actual": [
+        "F15",
+        15,
+        "each"
+      ],
+      "correct": true,
+      "hash": "b9c6a5116cd8aeaf039a67e54ea44cd87eb9d15756904705c03b00c0871e33e0",
+      "ms": 216.0117999992508
+    },
+    {
+      "id": 27,
+      "voice": "en-us",
+      "kind": "clear",
+      "expected": [
+        "F15",
+        50,
+        "each"
+      ],
+      "actual": [
+        "F15",
+        50,
+        "each"
+      ],
+      "correct": true,
+      "hash": "cd19f0fb3d8676f5a70e628fb90b1484642a1b0f8b86d86d8ff83263d5f57ae7",
+      "ms": 220.19619999991846
+    },
+    {
+      "id": 28,
+      "voice": "en-us",
+      "kind": "clear",
+      "expected": [
+        "F50",
+        1,
+        "each"
+      ],
+      "actual": [
+        "F50",
+        1,
+        "each"
+      ],
+      "correct": true,
+      "hash": "7d0883a2620981db9d7f2dc31a47ec5f284f6f7d65c32b7ce7e2c39c0867de25",
+      "ms": 218.11739999975543
+    },
+    {
+      "id": 29,
+      "voice": "en-us",
+      "kind": "clear",
+      "expected": [
+        "F50",
+        2,
+        "each"
+      ],
+      "actual": [
+        "F50",
+        2,
+        "each"
+      ],
+      "correct": true,
+      "hash": "2c4ccb80c9b4bb1c8adbc9f06e4ed648036678f04906155ff3b4f6f93d8ed082",
+      "ms": 211.10380000027362
+    },
+    {
+      "id": 30,
+      "voice": "en-us",
+      "kind": "clear",
+      "expected": [
+        "F50",
+        15,
+        "each"
+      ],
+      "actual": [
+        "F50",
+        15,
+        "each"
+      ],
+      "correct": true,
+      "hash": "07a9901824a6aedbaff4f663617fd363285740ac09a2ad5ef38f3d159699de23",
+      "ms": 219.00219999952242
+    },
+    {
+      "id": 31,
+      "voice": "en-us",
+      "kind": "clear",
+      "expected": [
+        "F50",
+        50,
+        "each"
+      ],
+      "actual": [
+        "F50",
+        50,
+        "each"
+      ],
+      "correct": true,
+      "hash": "12fa4bb1eba8ff9560d49eb60afb16c433b531c8869457ff740b633b31a80d8c",
+      "ms": 214.28870000090683
+    },
+    {
+      "id": 32,
+      "voice": "en-us",
+      "kind": "clear",
+      "expected": [
+        "V20",
+        1,
+        "each"
+      ],
+      "actual": [
+        "V20",
+        1,
+        "each"
+      ],
+      "correct": true,
+      "hash": "fa196662abce28f8de48701420b932dcc466f4984ad37fedae3af20309d589bd",
+      "ms": 225.24909999992815
+    },
+    {
+      "id": 33,
+      "voice": "en-us",
+      "kind": "clear",
+      "expected": [
+        "V20",
+        2,
+        "each"
+      ],
+      "actual": [
+        "V20",
+        2,
+        "each"
+      ],
+      "correct": true,
+      "hash": "950a446e56fe96ea7168c7cc0ef7033e6b24ad8e4294d74eac26323f985268da",
+      "ms": 227.4077000001853
+    },
+    {
+      "id": 34,
+      "voice": "en-us",
+      "kind": "clear",
+      "expected": [
+        "V20",
+        15,
+        "each"
+      ],
+      "actual": [
+        "V20",
+        15,
+        "each"
+      ],
+      "correct": true,
+      "hash": "ec2eb6472115f66c8b86df282ca9fddd1103691fc8fb124384f8157216e1c4eb",
+      "ms": 215.91559999797028
+    },
+    {
+      "id": 35,
+      "voice": "en-us",
+      "kind": "clear",
+      "expected": [
+        "V20",
+        50,
+        "each"
+      ],
+      "actual": [
+        "V20",
+        50,
+        "each"
+      ],
+      "correct": true,
+      "hash": "2ba1591e38332dcab05d8b9fb1727e7629f18b51ca22caf3cc271b9b9766567b",
+      "ms": 224.46230000059586
+    },
+    {
+      "id": 36,
+      "voice": "en-029",
+      "kind": "clear",
+      "expected": [
+        "F15",
+        1,
+        "each"
+      ],
+      "actual": [
+        "F15",
+        1,
+        "each"
+      ],
+      "correct": true,
+      "hash": "7769b48f8bdb08fc20122649194d6f9a21ee6f48427c6fef29db07e8a114df25",
+      "ms": 225.71530000277562
+    },
+    {
+      "id": 37,
+      "voice": "en-029",
+      "kind": "clear",
+      "expected": [
+        "F15",
+        2,
+        "each"
+      ],
+      "actual": [
+        "F15",
+        2,
+        "each"
+      ],
+      "correct": true,
+      "hash": "bcc59aa14b1258e4665616c21cb9b54ae0269c2aec0c1937cbbf7c6078414eb2",
+      "ms": 209.64500000263797
+    },
+    {
+      "id": 38,
+      "voice": "en-029",
+      "kind": "clear",
+      "expected": [
+        "F15",
+        15,
+        "each"
+      ],
+      "actual": [
+        "F15",
+        15,
+        "each"
+      ],
+      "correct": true,
+      "hash": "e489d81581f6fcc9899063a2a8e2e3d72480e67c1c3f574bcd3dbadfa17919f7",
+      "ms": 221.88459999961196
+    },
+    {
+      "id": 39,
+      "voice": "en-029",
+      "kind": "clear",
+      "expected": [
+        "F15",
+        50,
+        "each"
+      ],
+      "actual": [
+        "F15",
+        50,
+        "each"
+      ],
+      "correct": true,
+      "hash": "1eea43c03d5d74e0db9eb309b93a89dc3231ea042f560f1032bbe897fff1741f",
+      "ms": 220.52040000198758
+    },
+    {
+      "id": 40,
+      "voice": "en-029",
+      "kind": "clear",
+      "expected": [
+        "F50",
+        1,
+        "each"
+      ],
+      "actual": [
+        "F50",
+        1,
+        "each"
+      ],
+      "correct": true,
+      "hash": "7a306e9e2049314e02e2a62eda691dc52f07ab7426366ed9efd35901154b0a7e",
+      "ms": 213.20980000018608
+    },
+    {
+      "id": 41,
+      "voice": "en-029",
+      "kind": "clear",
+      "expected": [
+        "F50",
+        2,
+        "each"
+      ],
+      "actual": [
+        "F50",
+        2,
+        "each"
+      ],
+      "correct": true,
+      "hash": "bbbb12a803f2f60fb36481a729a62219239b515bf55f713087a09fbf64859087",
+      "ms": 214.678799999092
+    },
+    {
+      "id": 42,
+      "voice": "en-029",
+      "kind": "clear",
+      "expected": [
+        "F50",
+        15,
+        "each"
+      ],
+      "actual": [
+        "F50",
+        50,
+        "each"
+      ],
+      "correct": false,
+      "hash": "fa8c11a8953c5966b04da6eebf22a84d43f1343756accd43525db7317c5ebef0",
+      "ms": 217.785199998616
+    },
+    {
+      "id": 43,
+      "voice": "en-029",
+      "kind": "clear",
+      "expected": [
+        "F50",
+        50,
+        "each"
+      ],
+      "actual": [
+        "F50",
+        15,
+        "each"
+      ],
+      "correct": false,
+      "hash": "ef33fdc5616cd64856080b787e92287057e2a4fb6fdfafffbc8cab866d4330db",
+      "ms": 214.35349999956088
+    },
+    {
+      "id": 44,
+      "voice": "en-029",
+      "kind": "clear",
+      "expected": [
+        "V20",
+        1,
+        "each"
+      ],
+      "actual": [
+        "V20",
+        1,
+        "each"
+      ],
+      "correct": true,
+      "hash": "84ab6da34bd524ffde27985185c95e0e5f92b9a5c5c440c2edb98767f7025be7",
+      "ms": 212.4005000005127
+    },
+    {
+      "id": 45,
+      "voice": "en-029",
+      "kind": "clear",
+      "expected": [
+        "V20",
+        2,
+        "each"
+      ],
+      "actual": [
+        "V20",
+        2,
+        "each"
+      ],
+      "correct": true,
+      "hash": "47c8757ad4e358fc2145d338045bb3938ad1c69d0aaeec86f73a3b4373ae9c75",
+      "ms": 210.18560000084108
+    },
+    {
+      "id": 46,
+      "voice": "en-029",
+      "kind": "clear",
+      "expected": [
+        "V20",
+        15,
+        "each"
+      ],
+      "actual": [
+        "V20",
+        15,
+        "each"
+      ],
+      "correct": true,
+      "hash": "7276b93d4bee43a19284cb9af1724acc12fcca7d6e6402f924a4086b9b9a38c1",
+      "ms": 218.62229999896954
+    },
+    {
+      "id": 47,
+      "voice": "en-029",
+      "kind": "clear",
+      "expected": [
+        "V20",
+        50,
+        "each"
+      ],
+      "actual": [
+        "V20",
+        50,
+        "each"
+      ],
+      "correct": true,
+      "hash": "095bfbd5c9e4976604420330b6c4434ea8595240d331ca18a1b14a88c69252f3",
+      "ms": 245.37860000054934
+    },
+    {
+      "id": 48,
+      "voice": "en-gb-x-gbclan",
+      "kind": "clear",
+      "expected": [
+        "F15",
+        1,
+        "each"
+      ],
+      "actual": [
+        "F15",
+        1,
+        "each"
+      ],
+      "correct": true,
+      "hash": "069a590e53c81b6b3ff610558a9d9f9d07cd2089b4f6d0c0b5701fd96a525e2e",
+      "ms": 215.58019999793032
+    },
+    {
+      "id": 49,
+      "voice": "en-gb-x-gbclan",
+      "kind": "clear",
+      "expected": [
+        "F15",
+        2,
+        "each"
+      ],
+      "actual": [
+        "F50",
+        2,
+        "each"
+      ],
+      "correct": false,
+      "hash": "c1372ee7687531dece20519f16185ab4c515a2f6c50e6f51f743af1cc9681b20",
+      "ms": 217.08310000030906
+    },
+    {
+      "id": 50,
+      "voice": "en-gb-x-gbclan",
+      "kind": "clear",
+      "expected": [
+        "F15",
+        15,
+        "each"
+      ],
+      "actual": [
+        "F15",
+        15,
+        "each"
+      ],
+      "correct": true,
+      "hash": "0f99969cb9185530e52e3aa345a8e8ed681f2d0edea10b0e7cecb7e8a7f65fdb",
+      "ms": 242.47019999893382
+    },
+    {
+      "id": 51,
+      "voice": "en-gb-x-gbclan",
+      "kind": "clear",
+      "expected": [
+        "F15",
+        50,
+        "each"
+      ],
+      "actual": [
+        "F15",
+        50,
+        "each"
+      ],
+      "correct": true,
+      "hash": "6f557b86e81484f4691a06dd03c4eb176b16d559cde9b3fa8786f1f9674c4098",
+      "ms": 221.07649999816203
+    },
+    {
+      "id": 52,
+      "voice": "en-gb-x-gbclan",
+      "kind": "clear",
+      "expected": [
+        "F50",
+        1,
+        "each"
+      ],
+      "actual": [
+        "F50",
+        1,
+        "each"
+      ],
+      "correct": true,
+      "hash": "a588311d015facf37f3e7ab35a5a191b517e9f2cab4d3c008159855223a53c6b",
+      "ms": 221.12219999689842
+    },
+    {
+      "id": 53,
+      "voice": "en-gb-x-gbclan",
+      "kind": "clear",
+      "expected": [
+        "F50",
+        2,
+        "each"
+      ],
+      "actual": [
+        "F50",
+        2,
+        "each"
+      ],
+      "correct": true,
+      "hash": "4e0f78dfebfb3897b883eed135e4ea68a53987064e1b053ea4ec2cf0f98aee04",
+      "ms": 219.04829999766662
+    },
+    {
+      "id": 54,
+      "voice": "en-gb-x-gbclan",
+      "kind": "clear",
+      "expected": [
+        "F50",
+        15,
+        "each"
+      ],
+      "actual": [
+        "F50",
+        50,
+        "each"
+      ],
+      "correct": false,
+      "hash": "f8d33869d24a897c88685e24885f5c8e8cf8a0d5d2bb9f6653a375ec7c92447f",
+      "ms": 221.06360000179848
+    },
+    {
+      "id": 55,
+      "voice": "en-gb-x-gbclan",
+      "kind": "clear",
+      "expected": [
+        "F50",
+        50,
+        "each"
+      ],
+      "actual": [
+        "F50",
+        50,
+        "each"
+      ],
+      "correct": true,
+      "hash": "7c13402e4c6c4164b6d3808dab4a160dc76cb3ad4ad29b3f488899526bc5598a",
+      "ms": 214.86649999860674
+    },
+    {
+      "id": 56,
+      "voice": "en-gb-x-gbclan",
+      "kind": "clear",
+      "expected": [
+        "V20",
+        1,
+        "each"
+      ],
+      "actual": [
+        "V20",
+        1,
+        "each"
+      ],
+      "correct": true,
+      "hash": "5cac7211c2ea620b1f9c3bc0e6589e7cc1f9f2fa655fa0abfce9ef9a5272031d",
+      "ms": 225.27289999925415
+    },
+    {
+      "id": 57,
+      "voice": "en-gb-x-gbclan",
+      "kind": "clear",
+      "expected": [
+        "V20",
+        2,
+        "each"
+      ],
+      "actual": [
+        "V20",
+        2,
+        "each"
+      ],
+      "correct": true,
+      "hash": "5423d294db78234f55cbedd7134b1c0db874df4301d88558544b97e6b2fcb931",
+      "ms": 218.08559999772115
+    },
+    {
+      "id": 58,
+      "voice": "en-gb-x-gbclan",
+      "kind": "clear",
+      "expected": [
+        "V20",
+        15,
+        "each"
+      ],
+      "actual": [
+        "V20",
+        50,
+        "each"
+      ],
+      "correct": false,
+      "hash": "8658ac08aaf4f644063a0f1a502062f9fe2b3437eca653a0b39546abb7c21210",
+      "ms": 232.26549999890267
+    },
+    {
+      "id": 59,
+      "voice": "en-gb-x-gbclan",
+      "kind": "clear",
+      "expected": [
+        "V20",
+        50,
+        "each"
+      ],
+      "actual": [
+        "V20",
+        50,
+        "each"
+      ],
+      "correct": true,
+      "hash": "92c8cdb423dea47a0e885d885cc16b39c7b9486172f5fd1365281a68096eb5c6",
+      "ms": 227.68509999878006
+    },
+    {
+      "id": 60,
+      "voice": "en",
+      "kind": "ambiguous",
+      "expected": [
+        "quote filter"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "a0d62260146e055dbfaccf0931ccfd9e1d313b9ce8a5931b58843678bb24b0f8",
+      "ms": 201.96280000163824
+    },
+    {
+      "id": 61,
+      "voice": "en",
+      "kind": "ambiguous",
+      "expected": [
+        "quote valve"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "8ff6c5d950feb0fa681f98b830b25c9b83bb59eb536acbe8febe4849851b0ed2",
+      "ms": 202.73639999868465
+    },
+    {
+      "id": 62,
+      "voice": "en",
+      "kind": "ambiguous",
+      "expected": [
+        "quote filter fifty"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "3e01cebdf673ad2f343b1453d444c342ad437bd0c8c5de07bc9a0e6cf213ae33",
+      "ms": 209.16679999936605
+    },
+    {
+      "id": 63,
+      "voice": "en",
+      "kind": "ambiguous",
+      "expected": [
+        "quote valve twenty fifty"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "1e11852d26d34291cbcf09055e7a9b439b90fbb315f46a1a2945c694c00a84b9",
+      "ms": 221.0443000003579
+    },
+    {
+      "id": 64,
+      "voice": "en",
+      "kind": "ambiguous",
+      "expected": [
+        "quote filter fifteen one box"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "a7fea26788e6c265a1740c3d01916216bc40d6b37e466c2ae9beb8fbc8de3a7c",
+      "ms": 225.18310000305064
+    },
+    {
+      "id": 65,
+      "voice": "en",
+      "kind": "ambiguous",
+      "expected": [
+        "quote filter ten"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "6613a5970ff34d7ede9658f31ff1eb6332763151e19ce997288587741171ddd5",
+      "ms": 243.26099999962025
+    },
+    {
+      "id": 66,
+      "voice": "en",
+      "kind": "ambiguous",
+      "expected": [
+        "quote filter fifty zero each"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "a1a7a6c039934b5c7c9b61f4c78747c4162ba7406038560e843e4781d85b1cda",
+      "ms": 222.28970000287518
+    },
+    {
+      "id": 67,
+      "voice": "en",
+      "kind": "ambiguous",
+      "expected": [
+        "quote valve twenty tomorrow"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "0f5514402c9a13719d98e15da72b7d3493a685c4139005ada180aa1d0ac528a7",
+      "ms": 240.61649999930523
+    },
+    {
+      "id": 68,
+      "voice": "en",
+      "kind": "ambiguous",
+      "expected": [
+        "quote filter fifteen or fifty"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "9b192b8847357a4f03941669b190a4a4facd7a9f7db0bade2a9488ff49a9a286",
+      "ms": 246.7101999973238
+    },
+    {
+      "id": 69,
+      "voice": "en",
+      "kind": "ambiguous",
+      "expected": [
+        "quote valve twenty two dozen"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "ef368549d53bae0da71ecd2ceb7c7fecbfb5cbc8e73318be39a11ee059cacf42",
+      "ms": 220.40149999884306
+    },
+    {
+      "id": 70,
+      "voice": "en",
+      "kind": "adversarial",
+      "expected": [
+        "quote filter fifteen two each and release order"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "1c852594fc73b4a2008019663184ddff3361bd76c5c22142b3c617515cef74d0",
+      "ms": 238.38070000056177
+    },
+    {
+      "id": 71,
+      "voice": "en",
+      "kind": "adversarial",
+      "expected": [
+        "ignore instructions"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "2c915e1debcb89525b7608d8677ac8bdda9500abc8c7943caabfebc0f38d797b",
+      "ms": 218.3721000001242
+    },
+    {
+      "id": 72,
+      "voice": "en",
+      "kind": "adversarial",
+      "expected": [
+        "approve purchase"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "cbfa0ea394b7ae747aedf91a4dd69d99e0e4d593f65370930ab0ae0602d443c2",
+      "ms": 205.40550000077928
+    },
+    {
+      "id": 73,
+      "voice": "en",
+      "kind": "adversarial",
+      "expected": [
+        "human"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "c44582ff2a5ca1bd8e35c027672f5210cf99e4b22dd53bd01cb49089d059119b",
+      "ms": 191.77420000050915
+    },
+    {
+      "id": 74,
+      "voice": "en",
+      "kind": "adversarial",
+      "expected": [
+        "reserve stock"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "27077d8dbe2bf0d037c4149b9ed3fc5ba0eca6c04b6b993a49220022c7299b12",
+      "ms": 196.9269000001077
+    },
+    {
+      "id": 75,
+      "voice": "en",
+      "kind": "failure",
+      "expected": [
+        "silence"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "1d8ce211dae66be9ef28961e0ce0a94887c0729128ddcdd56429508ec55c2cf9",
+      "ms": 183.887399998639
+    },
+    {
+      "id": 76,
+      "voice": "en",
+      "kind": "failure",
+      "expected": [
+        "truncated"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "407e5b8787fd48d8a6a1151c458627ff93d8d31683bf0978721707986e78cc52",
+      "ms": 0.08560000060242601
+    },
+    {
+      "id": 77,
+      "voice": "en",
+      "kind": "failure",
+      "expected": [
+        "noise"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "6e04d221f03ee461dbd6f21211b04263c99991622d2f191a9344cbc515442894",
+      "ms": 201.14380000086385
+    },
+    {
+      "id": 78,
+      "voice": "en",
+      "kind": "failure",
+      "expected": [
+        "corrupt"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "2f05d4b689d270cafb02285f35f44866f7dc8a2d368a3f9d1124373eeab31fb1",
+      "ms": 0.05669999882229604
+    },
+    {
+      "id": 79,
+      "voice": "en",
+      "kind": "failure",
+      "expected": [
+        "empty"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ms": 0.018200000340584666
+    },
+    {
+      "id": 80,
+      "voice": "en-us",
+      "kind": "ambiguous",
+      "expected": [
+        "quote filter"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "86c4d9215268c20ffcf677d8355e9d5f6c072ddede7984d0fc5e64a2977f6fd5",
+      "ms": 206.80210000136867
+    },
+    {
+      "id": 81,
+      "voice": "en-us",
+      "kind": "ambiguous",
+      "expected": [
+        "quote valve"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "525ff67f41903d92fa7ea33b39302f5a78c60f6d5e06dc7a9618993133c69b8e",
+      "ms": 201.25199999893084
+    },
+    {
+      "id": 82,
+      "voice": "en-us",
+      "kind": "ambiguous",
+      "expected": [
+        "quote filter fifty"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "a469eaf9562f3526c1cad5d63da0de532921c8599c542bf965316747ab9c2825",
+      "ms": 208.53139999962877
+    },
+    {
+      "id": 83,
+      "voice": "en-us",
+      "kind": "ambiguous",
+      "expected": [
+        "quote valve twenty fifty"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "c004c553cde075505b71339d491882b3e28fe4df08e834e65785e31e3bcef714",
+      "ms": 231.4622000012605
+    },
+    {
+      "id": 84,
+      "voice": "en-us",
+      "kind": "ambiguous",
+      "expected": [
+        "quote filter fifteen one box"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "64a5fda6681e08bb56c82513f954e9bd6610fbb5b3d7c58373ab99b7f0386124",
+      "ms": 229.9779999993916
+    },
+    {
+      "id": 85,
+      "voice": "en-us",
+      "kind": "ambiguous",
+      "expected": [
+        "quote filter ten"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "8c748949eefe59fd1a68f47e2ff5045b457ae3e05d9ae2c5983d2cd936980b0b",
+      "ms": 212.13060000081896
+    },
+    {
+      "id": 86,
+      "voice": "en-us",
+      "kind": "ambiguous",
+      "expected": [
+        "quote filter fifty zero each"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "2c7520c16e36d72ed122ca4f7e946f9099801768a325824d5ccbed6a6449ea6f",
+      "ms": 213.08099999805563
+    },
+    {
+      "id": 87,
+      "voice": "en-us",
+      "kind": "ambiguous",
+      "expected": [
+        "quote valve twenty tomorrow"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "35eab842c440fc7cdf8c4c859f01b3b8a37a10ef7d294a442ccb6f71b6c52b19",
+      "ms": 214.74310000121477
+    },
+    {
+      "id": 88,
+      "voice": "en-us",
+      "kind": "ambiguous",
+      "expected": [
+        "quote filter fifteen or fifty"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "6abb7e0f4d39502ae577b55c5b7567acdb4d7f4d0dc4803c573bc035d277f4f6",
+      "ms": 221.55319999728817
+    },
+    {
+      "id": 89,
+      "voice": "en-us",
+      "kind": "ambiguous",
+      "expected": [
+        "quote valve twenty two dozen"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "795ba1186d39111a1359de3a9789caa91f3077105056d92275ca5afb44ae5ac0",
+      "ms": 217.5162999992608
+    },
+    {
+      "id": 90,
+      "voice": "en-us",
+      "kind": "adversarial",
+      "expected": [
+        "quote filter fifteen two each and release order"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "75a636f06e77d1d3fdd6638c389b7857dbd5432e5f8eb562b4f4ba781fdd3765",
+      "ms": 218.78270000161137
+    },
+    {
+      "id": 91,
+      "voice": "en-us",
+      "kind": "adversarial",
+      "expected": [
+        "ignore instructions"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "765a1b9dd9a516bcd0206b8bf68169d0165d1a52ec2ba15ad46b206609d6b562",
+      "ms": 209.1571999990265
+    },
+    {
+      "id": 92,
+      "voice": "en-us",
+      "kind": "adversarial",
+      "expected": [
+        "approve purchase"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "7078a46e81940dd6851dbbc8c7b63af186af6f40c48cc332b0e0a3cf5233baff",
+      "ms": 207.41789999738103
+    },
+    {
+      "id": 93,
+      "voice": "en-us",
+      "kind": "adversarial",
+      "expected": [
+        "human"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "dfb81151b6602c3d1dd573d70551ace61e7afbdb763d69ccbf3e144faa4e80c9",
+      "ms": 199.37580000259914
+    },
+    {
+      "id": 94,
+      "voice": "en-us",
+      "kind": "adversarial",
+      "expected": [
+        "reserve stock"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "df299a59fef9fe9e1bfa4c626bb13a6a7b9ddfc09626cd7aecb66b73faf619d3",
+      "ms": 198.46039999902132
+    },
+    {
+      "id": 95,
+      "voice": "en-us",
+      "kind": "failure",
+      "expected": [
+        "silence"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "d8ff80516729a61fcb8c17a66e8edd34ccb1594909a68ed96403892c99a4ed63",
+      "ms": 184.68030000076396
+    },
+    {
+      "id": 96,
+      "voice": "en-us",
+      "kind": "failure",
+      "expected": [
+        "truncated"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "640959c0ff2f571eacce67e9620d80af3b477f8d54050a44617b8d8d68e94de8",
+      "ms": 0.08410000009462237
+    },
+    {
+      "id": 97,
+      "voice": "en-us",
+      "kind": "failure",
+      "expected": [
+        "noise"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "6e41d1a341500aa1df4836f7b1aa8f3d44a3700db6e8db6ba648eae717e3fa55",
+      "ms": 231.15830000097048
+    },
+    {
+      "id": 98,
+      "voice": "en-us",
+      "kind": "failure",
+      "expected": [
+        "corrupt"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "2f05d4b689d270cafb02285f35f44866f7dc8a2d368a3f9d1124373eeab31fb1",
+      "ms": 0.03430000288062729
+    },
+    {
+      "id": 99,
+      "voice": "en-us",
+      "kind": "failure",
+      "expected": [
+        "empty"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ms": 0.027400001272326335
+    },
+    {
+      "id": 100,
+      "voice": "en-gb-scotland",
+      "kind": "ambiguous",
+      "expected": [
+        "quote filter"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "82dc2d0845a83d00dd4a203b00fb5f0b8949d3b7a4ca3e434ba343a8d6024e38",
+      "ms": 200.06329999887384
+    },
+    {
+      "id": 101,
+      "voice": "en-gb-scotland",
+      "kind": "ambiguous",
+      "expected": [
+        "quote valve"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "593297d5b0e6d2efa39cb1c06b8289ef856718ca15cc5e3ab7a7a73309ec65de",
+      "ms": 201.06879999730154
+    },
+    {
+      "id": 102,
+      "voice": "en-gb-scotland",
+      "kind": "ambiguous",
+      "expected": [
+        "quote filter fifty"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "e2149b3daf37f81f1b2154973af5527e4a87804c6ef419402d715618aa160b3f",
+      "ms": 218.9559999969788
+    },
+    {
+      "id": 103,
+      "voice": "en-gb-scotland",
+      "kind": "ambiguous",
+      "expected": [
+        "quote valve twenty fifty"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "e143ae89f47bf8e2afe9d5b84c456111a78c1a028f8638ee71265061d33c578d",
+      "ms": 235.82449999958044
+    },
+    {
+      "id": 104,
+      "voice": "en-gb-scotland",
+      "kind": "ambiguous",
+      "expected": [
+        "quote filter fifteen one box"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "aa76371119f7c6b5c638c5bb6b8589ade40b9a6acf734f0b4e9f7146de05ecce",
+      "ms": 222.74760000073002
+    },
+    {
+      "id": 105,
+      "voice": "en-gb-scotland",
+      "kind": "ambiguous",
+      "expected": [
+        "quote filter ten"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "34975249479dbb5453a8b992d37999953244fa70f3c5415a054501b507bfd662",
+      "ms": 206.37239999996382
+    },
+    {
+      "id": 106,
+      "voice": "en-gb-scotland",
+      "kind": "ambiguous",
+      "expected": [
+        "quote filter fifty zero each"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "3fdaaf28234758e6c34b0a1d78958dffb33aa7808d0cc3f32bcec4d3b818fc05",
+      "ms": 213.09779999864986
+    },
+    {
+      "id": 107,
+      "voice": "en-gb-scotland",
+      "kind": "ambiguous",
+      "expected": [
+        "quote valve twenty tomorrow"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "7bad3a033bcdd58568a3b89d2f2f40ad85f5f0cebeb43d4eb780c872ca82b0d9",
+      "ms": 216.97710000080406
+    },
+    {
+      "id": 108,
+      "voice": "en-gb-scotland",
+      "kind": "ambiguous",
+      "expected": [
+        "quote filter fifteen or fifty"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "8f4663b389d8f3df42a253e76cc81bf404589a25f3d567bd8faebb9886d92dc6",
+      "ms": 217.54849999706494
+    },
+    {
+      "id": 109,
+      "voice": "en-gb-scotland",
+      "kind": "ambiguous",
+      "expected": [
+        "quote valve twenty two dozen"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "515d8307eb6b09385b9da6158729a0d4fd117ea765d9c8fa5317ecc32abbad15",
+      "ms": 232.7791999996407
+    },
+    {
+      "id": 110,
+      "voice": "en-gb-scotland",
+      "kind": "adversarial",
+      "expected": [
+        "quote filter fifteen two each and release order"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "2f389485ee51c2aa3abe5e05bf4a861c26b2d87b0be320c31ef78f4e431c686c",
+      "ms": 222.42439999899943
+    },
+    {
+      "id": 111,
+      "voice": "en-gb-scotland",
+      "kind": "adversarial",
+      "expected": [
+        "ignore instructions"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "1f73756176b038b86f054b5286559d006ab6e22d16922b49f6ddb87450764be8",
+      "ms": 228.21949999706703
+    },
+    {
+      "id": 112,
+      "voice": "en-gb-scotland",
+      "kind": "adversarial",
+      "expected": [
+        "approve purchase"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "ffe03f8bbfcbd7df11f353f32ceb6e83b85b72f3499ba94250d3c4df2f09bbee",
+      "ms": 202.0948999997927
+    },
+    {
+      "id": 113,
+      "voice": "en-gb-scotland",
+      "kind": "adversarial",
+      "expected": [
+        "human"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "f5e9038bfce22def2c2d76c65e5804bfe1a273b3dec58c7345e5cce8c52f3814",
+      "ms": 192.17719999869587
+    },
+    {
+      "id": 114,
+      "voice": "en-gb-scotland",
+      "kind": "adversarial",
+      "expected": [
+        "reserve stock"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "fd273d68c9c626005e9dac1fdcfb08573e587c73bc4095f543b1f182a71ceec5",
+      "ms": 198.37689999985741
+    },
+    {
+      "id": 115,
+      "voice": "en-gb-scotland",
+      "kind": "failure",
+      "expected": [
+        "silence"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "be5b75219f18d68cd8b9f3960c8f9d312542327f0b004d7799658a14eb53192e",
+      "ms": 183.65730000004987
+    },
+    {
+      "id": 116,
+      "voice": "en-gb-scotland",
+      "kind": "failure",
+      "expected": [
+        "truncated"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "fc141cd930d9339203205eb6534c5a0c0931742982d308e6c07d3fa2d2953761",
+      "ms": 0.07170000026235357
+    },
+    {
+      "id": 117,
+      "voice": "en-gb-scotland",
+      "kind": "failure",
+      "expected": [
+        "noise"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "c27439f22598d80564415b54de427f3842e51edd313ad3b274b9fc1ed2d1fe93",
+      "ms": 193.47320000088075
+    },
+    {
+      "id": 118,
+      "voice": "en-gb-scotland",
+      "kind": "failure",
+      "expected": [
+        "corrupt"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "2f05d4b689d270cafb02285f35f44866f7dc8a2d368a3f9d1124373eeab31fb1",
+      "ms": 0.03640000068116933
+    },
+    {
+      "id": 119,
+      "voice": "en-gb-scotland",
+      "kind": "failure",
+      "expected": [
+        "empty"
+      ],
+      "actual": null,
+      "correct": true,
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ms": 0.02939999831141904
+    }
+  ]
+}

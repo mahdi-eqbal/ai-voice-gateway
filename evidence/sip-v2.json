@@ -1,0 +1,1 @@
+{"mode": "FIXTURE loopback UDP", "trace": ["INVITE", "200 OK", "ACK", "BYE", "200 OK"], "packets": 137, "codec": "PCMU", "fields": {"sku": "F15", "quantity": 15, "unit": "each", "date": null, "intent": "RFQ", "catalog": 1}, "heard": "quote filter fifteen fifteen each", "ticket": "177d4980-3fc7-4538-8cee-ca606ff6ba42", "status": "audio_hold"}

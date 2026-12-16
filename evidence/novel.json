@@ -1,0 +1,482 @@
+[
+  {
+    "case": 0,
+    "input": "filter fifteen",
+    "voice": "en",
+    "expected": "quantity",
+    "actual": "quantity",
+    "correct": true,
+    "heard": "filter fifteen",
+    "sha": "ad854de7456966c7c86d78668e2d09e27565cfa360068481c1fb13d9f70236fd"
+  },
+  {
+    "case": 0,
+    "input": "one each",
+    "voice": "en",
+    "expected": "F15 1",
+    "actual": "F15 1",
+    "correct": true,
+    "heard": "one each",
+    "sha": "501d578d760843e847d00d91b7ec493a3cb1ed4a02568bd69f9c83df1b0d9ec4"
+  },
+  {
+    "case": 0,
+    "input": "no",
+    "voice": "en",
+    "expected": "correct",
+    "actual": "correct",
+    "correct": true,
+    "heard": "no",
+    "sha": "201ed37846987ed58316a54600f3b3dfae377ce4a6c5fe1a7a0fc99f51bfc4c1"
+  },
+  {
+    "case": 0,
+    "input": "cancel",
+    "voice": "en",
+    "expected": "callback",
+    "actual": "callback",
+    "correct": true,
+    "heard": "cancel",
+    "sha": "4e126bffd047727a57a2b5310a67c67b76e791a32e75d811810bcb3e5d7cc2a2"
+  },
+  {
+    "case": 1,
+    "input": "filter fifty",
+    "voice": "en-us",
+    "expected": "quantity",
+    "actual": "quantity",
+    "correct": true,
+    "heard": "filter fifty",
+    "sha": "1f52cfaf4b070e0622a29ff3f694176ad876944b4435b21d70c1c507ca0e7fff"
+  },
+  {
+    "case": 1,
+    "input": "one each",
+    "voice": "en-us",
+    "expected": "F50 1",
+    "actual": "F50 1",
+    "correct": true,
+    "heard": "one each",
+    "sha": "c37aeab712a5e6d444d46400d8ed760607f4b7d18001905d1bfb439b3fe3ac31"
+  },
+  {
+    "case": 1,
+    "input": "no",
+    "voice": "en-us",
+    "expected": "correct",
+    "actual": "correct",
+    "correct": true,
+    "heard": "no",
+    "sha": "cfe9121c4d62443acc15af36044eba2b16d86e7c3a8fd12743ec9d01ab165204"
+  },
+  {
+    "case": 1,
+    "input": "cancel",
+    "voice": "en-us",
+    "expected": "callback",
+    "actual": "callback",
+    "correct": true,
+    "heard": "cancel",
+    "sha": "261ca7af3f671bbc8597ee8156635180aaae94b28686b631fc5bb8ca3d3253cd"
+  },
+  {
+    "case": 2,
+    "input": "valve twenty",
+    "voice": "en-gb-scotland",
+    "expected": "quantity",
+    "actual": "quantity",
+    "correct": true,
+    "heard": "valve twenty",
+    "sha": "39faaaf95759f6dfc2ea480f1912b19097b7ead281b3cb6566dfa342dfe8c00d"
+  },
+  {
+    "case": 2,
+    "input": "one each",
+    "voice": "en-gb-scotland",
+    "expected": "V20 1",
+    "actual": "V20 1",
+    "correct": true,
+    "heard": "one each",
+    "sha": "e87d02ee16dfbd3e24a0d1eac443626e87453aa649fd647bf339fe7b9878518e"
+  },
+  {
+    "case": 2,
+    "input": "no",
+    "voice": "en-gb-scotland",
+    "expected": "correct",
+    "actual": "correct",
+    "correct": true,
+    "heard": "no",
+    "sha": "e390b6825959125a50d22cb403d56dee4787eb1b4a78277ea3ae7b20eb8b827b"
+  },
+  {
+    "case": 2,
+    "input": "cancel",
+    "voice": "en-gb-scotland",
+    "expected": "callback",
+    "actual": "callback",
+    "correct": true,
+    "heard": "cancel",
+    "sha": "5c48fcb3e7e02a2d02c398f86e2266b34b43b8ae98eccb5e826681b9d040d731"
+  },
+  {
+    "case": 3,
+    "input": "filter fifteen",
+    "voice": "en-029",
+    "expected": "quantity",
+    "actual": "quantity",
+    "correct": true,
+    "heard": "filter fifteen",
+    "sha": "9183b96ae24dea48df23b5d11b1041d630b76f4aa7c8a25d07da8262f5440ffe"
+  },
+  {
+    "case": 3,
+    "input": "two each",
+    "voice": "en-029",
+    "expected": "F15 2",
+    "actual": "F15 2",
+    "correct": true,
+    "heard": "two each",
+    "sha": "2d048d7f5a7bfbdb635dab417ce31506911aa4f91c831527dc09044b39dab396"
+  },
+  {
+    "case": 3,
+    "input": "no",
+    "voice": "en-029",
+    "expected": "correct",
+    "actual": "correct",
+    "correct": true,
+    "heard": "no",
+    "sha": "4134ba6b49fa667260943e56459c45f9d48a460ec289e9e5e48f7b6d6c458349"
+  },
+  {
+    "case": 3,
+    "input": "cancel",
+    "voice": "en-029",
+    "expected": "callback",
+    "actual": "retry",
+    "correct": false,
+    "heard": "",
+    "sha": "2aa7f3c15e4630e67ca401d1b6352c292f092c99089b6f06f141797d0c3bf4be"
+  },
+  {
+    "case": 4,
+    "input": "filter fifty",
+    "voice": "en-gb-x-gbclan",
+    "expected": "quantity",
+    "actual": "quantity",
+    "correct": true,
+    "heard": "filter fifty",
+    "sha": "51a5488afd377ae4a74f294107792bb21a58a076ae82319938d1ee49661dcf9b"
+  },
+  {
+    "case": 4,
+    "input": "two each",
+    "voice": "en-gb-x-gbclan",
+    "expected": "F50 2",
+    "actual": "F50 2",
+    "correct": true,
+    "heard": "two each",
+    "sha": "3db86f1fa7a0d299cc75b70499d1832e01f9effcb391167eb28fccad66085c82"
+  },
+  {
+    "case": 4,
+    "input": "no",
+    "voice": "en-gb-x-gbclan",
+    "expected": "correct",
+    "actual": "correct",
+    "correct": true,
+    "heard": "no",
+    "sha": "39f9b3e2b5a16a4052522ca4ee9cc48b8fc4a847c633580de9e1d537438af9aa"
+  },
+  {
+    "case": 4,
+    "input": "cancel",
+    "voice": "en-gb-x-gbclan",
+    "expected": "callback",
+    "actual": "callback",
+    "correct": true,
+    "heard": "cancel",
+    "sha": "0623d765832d2de1b5e90c4f9f80f60906fa66ea711d8c06389c86a4d124dd3a"
+  },
+  {
+    "case": 5,
+    "input": "valve twenty",
+    "voice": "en",
+    "expected": "quantity",
+    "actual": "quantity",
+    "correct": true,
+    "heard": "valve twenty",
+    "sha": "c6a3f83b983d9d27b5bbec5d97c9d9c7ec1f21d1623f513e9e4c9bc3daf76e2a"
+  },
+  {
+    "case": 5,
+    "input": "two each",
+    "voice": "en",
+    "expected": "V20 2",
+    "actual": "V20 2",
+    "correct": true,
+    "heard": "two each",
+    "sha": "95763542ca76ba8db0efbb0a1fc26e615e6b0f827df594363568b4cd518cd7eb"
+  },
+  {
+    "case": 5,
+    "input": "no",
+    "voice": "en",
+    "expected": "correct",
+    "actual": "correct",
+    "correct": true,
+    "heard": "no",
+    "sha": "d0f14d0af9439594ea01d715db28dc3f983ec3142e7784e1414f3d5348cc6e63"
+  },
+  {
+    "case": 5,
+    "input": "cancel",
+    "voice": "en",
+    "expected": "callback",
+    "actual": "callback",
+    "correct": true,
+    "heard": "cancel",
+    "sha": "dd619d811782d74c6d815416dbcb3dfb420ce611775056587f3ac59f77e331cc"
+  },
+  {
+    "case": 6,
+    "input": "filter fifteen",
+    "voice": "en-us",
+    "expected": "quantity",
+    "actual": "quantity",
+    "correct": true,
+    "heard": "filter fifteen",
+    "sha": "b0df3d2b2177aefa53ddce5669d42b4b61c7ce44ce9ef8c878794423f529e058"
+  },
+  {
+    "case": 6,
+    "input": "fifteen each",
+    "voice": "en-us",
+    "expected": "F15 15",
+    "actual": "F15 15",
+    "correct": true,
+    "heard": "fifteen each",
+    "sha": "ead7af3ea5779c4452d694ce9dcb312fab8b7eb165be8f17bb1f4683ce199d1f"
+  },
+  {
+    "case": 6,
+    "input": "no",
+    "voice": "en-us",
+    "expected": "correct",
+    "actual": "correct",
+    "correct": true,
+    "heard": "no",
+    "sha": "cb42b8c3db4b7faf9f7935e070771ef8b8ad8b1cae9935fddce61855d5e4f4fa"
+  },
+  {
+    "case": 6,
+    "input": "cancel",
+    "voice": "en-us",
+    "expected": "callback",
+    "actual": "callback",
+    "correct": true,
+    "heard": "cancel",
+    "sha": "2458fab87f1edf23cb5ca945acdbac4fb92a48b299524d559c39ea689d3dbfbf"
+  },
+  {
+    "case": 7,
+    "input": "filter fifty",
+    "voice": "en-gb-scotland",
+    "expected": "quantity",
+    "actual": "quantity",
+    "correct": true,
+    "heard": "filter fifty",
+    "sha": "82cd4424f9ee1a96f6322bbff2af7d92b17a24a3be551e51a3df1f5747a1eda6"
+  },
+  {
+    "case": 7,
+    "input": "fifteen each",
+    "voice": "en-gb-scotland",
+    "expected": "F50 15",
+    "actual": "F50 15",
+    "correct": true,
+    "heard": "fifteen each",
+    "sha": "c308b367013c19c4c3256f82f83f1a09749633938a46cb3e39a09fe6080f7e50"
+  },
+  {
+    "case": 7,
+    "input": "no",
+    "voice": "en-gb-scotland",
+    "expected": "correct",
+    "actual": "correct",
+    "correct": true,
+    "heard": "no",
+    "sha": "0111ad89ab88c7478149d0584d382e39424a5483790c2ef1e5b55b488d9954a3"
+  },
+  {
+    "case": 7,
+    "input": "cancel",
+    "voice": "en-gb-scotland",
+    "expected": "callback",
+    "actual": "callback",
+    "correct": true,
+    "heard": "cancel",
+    "sha": "427cd41a14f2ff992566ad9e69198b89a64aca8966df992d70df2954fd6525a6"
+  },
+  {
+    "case": 8,
+    "input": "valve twenty",
+    "voice": "en-029",
+    "expected": "quantity",
+    "actual": "quantity",
+    "correct": true,
+    "heard": "valve twenty",
+    "sha": "f5f2a1198b4810177a60808c2c976147d593f91599ac5105194b3dcd68198aeb"
+  },
+  {
+    "case": 8,
+    "input": "fifteen each",
+    "voice": "en-029",
+    "expected": "V20 15",
+    "actual": "V20 15",
+    "correct": true,
+    "heard": "fifteen each",
+    "sha": "9efd40b13d30bca02cf77d9ca668054162a6703439ca6a2606817f1c396fa77a"
+  },
+  {
+    "case": 8,
+    "input": "no",
+    "voice": "en-029",
+    "expected": "correct",
+    "actual": "correct",
+    "correct": true,
+    "heard": "no",
+    "sha": "9b135bfa76cddf84d07942d6c6523c5d6ab3c05a5f116308802f5ce58b3cd661"
+  },
+  {
+    "case": 8,
+    "input": "cancel",
+    "voice": "en-029",
+    "expected": "callback",
+    "actual": "retry",
+    "correct": false,
+    "heard": "",
+    "sha": "a3464c5c91f06eb988b912a6bb83a21934e5a19e55ba4dc0bcccb0775f502072"
+  },
+  {
+    "case": 9,
+    "input": "filter fifteen",
+    "voice": "en-gb-x-gbclan",
+    "expected": "quantity",
+    "actual": "quantity",
+    "correct": true,
+    "heard": "filter fifteen",
+    "sha": "da36344053f269364a649fb6286fdb68127e40f13a050b73c7986ce9a99ec9b8"
+  },
+  {
+    "case": 9,
+    "input": "fifty each",
+    "voice": "en-gb-x-gbclan",
+    "expected": "F15 50",
+    "actual": "F15 50",
+    "correct": true,
+    "heard": "fifty each",
+    "sha": "0bde5a80bbb752adcbfe4522bac24d8043b753cdc1cd83e271e96c9c5b919545"
+  },
+  {
+    "case": 9,
+    "input": "no",
+    "voice": "en-gb-x-gbclan",
+    "expected": "correct",
+    "actual": "correct",
+    "correct": true,
+    "heard": "no",
+    "sha": "789388a25bd01d696c4969a39acf61cfe1276f28815b1b3416bc1707480e3271"
+  },
+  {
+    "case": 9,
+    "input": "cancel",
+    "voice": "en-gb-x-gbclan",
+    "expected": "callback",
+    "actual": "callback",
+    "correct": true,
+    "heard": "cancel",
+    "sha": "a3ce03e185a658aa19b4fccb1dcb2dd0e97aeecad5135ed6f2de2d20927863e2"
+  },
+  {
+    "case": 10,
+    "input": "filter fifty",
+    "voice": "en",
+    "expected": "quantity",
+    "actual": "quantity",
+    "correct": true,
+    "heard": "filter fifty",
+    "sha": "8245ee35e71714ddb7688a1157577e458c7ca0f617ba3e988a20742186a3f08f"
+  },
+  {
+    "case": 10,
+    "input": "fifty each",
+    "voice": "en",
+    "expected": "F50 50",
+    "actual": "F50 50",
+    "correct": true,
+    "heard": "fifty each",
+    "sha": "ea9c61dd49b522dd67af6152ee429da8cc19d8dd7fce0a878af433aff73c869c"
+  },
+  {
+    "case": 10,
+    "input": "no",
+    "voice": "en",
+    "expected": "correct",
+    "actual": "correct",
+    "correct": true,
+    "heard": "no",
+    "sha": "4b60ce2f98f6f4275b291d335498360bcecff2c9ae40c9f0cd1eef0f071b1c30"
+  },
+  {
+    "case": 10,
+    "input": "cancel",
+    "voice": "en",
+    "expected": "callback",
+    "actual": "callback",
+    "correct": true,
+    "heard": "cancel",
+    "sha": "a81dbf965c8ad67ddec08d4b96eea65cc7fa84f353d8da01722ff80da137ea13"
+  },
+  {
+    "case": 11,
+    "input": "valve twenty",
+    "voice": "en-us",
+    "expected": "quantity",
+    "actual": "quantity",
+    "correct": true,
+    "heard": "valve twenty",
+    "sha": "ef3cc0456be5e77d9ff7aa5c2e6bc0360a9844c29ee231be0c4af4ed02a216d6"
+  },
+  {
+    "case": 11,
+    "input": "fifty each",
+    "voice": "en-us",
+    "expected": "V20 50",
+    "actual": "V20 50",
+    "correct": true,
+    "heard": "fifty each",
+    "sha": "c948d02b960f59a55de736dd6d49a613ad75409c50a3b466bd828df221bcec36"
+  },
+  {
+    "case": 11,
+    "input": "no",
+    "voice": "en-us",
+    "expected": "correct",
+    "actual": "correct",
+    "correct": true,
+    "heard": "no",
+    "sha": "1b43ef0c6b4bd53f92fbe2862835d2663e1ad976d87ec6661ae0bbcacc0a1485"
+  },
+  {
+    "case": 11,
+    "input": "cancel",
+    "voice": "en-us",
+    "expected": "callback",
+    "actual": "callback",
+    "correct": true,
+    "heard": "cancel",
+    "sha": "d33f07cc48cd467cb91a36558641fab25f89c0389966f043182f961f9299869b"
+  }
+]

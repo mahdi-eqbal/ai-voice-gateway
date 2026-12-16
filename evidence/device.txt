@@ -1,0 +1,2 @@
+پایان آزمون • 4 از ۴ بوق در میکروفون شناسایی شد. مسیر صوتی پاسخ داد.
+PASS synthetic loopback, microphone stopped, static assets only

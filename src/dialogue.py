@@ -6,7 +6,9 @@ quantity={v:k for k,v in numbers.items()}
 def advance(old,heard):
     slots=dict(old.get('slots',{}))
     intent='collect'
-    if heard in ('human','cancel'):
+    if heard=='cancel':
+        return {},'cancelled','Request cancelled. No callback or order will be created.'
+    if heard=='human':
         return {},'callback','I will stop here. A desk callback is requested.'
     if heard in ('quote filter','quote valve','start again'):
         slots={}

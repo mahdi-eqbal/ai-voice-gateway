@@ -46,3 +46,24 @@ The runner snapshots selected tracked files via git show, checks the exact clean
 
 ## Scope
 See docs/requirements.md for API and safety. Server and UI are prototype code. Pinned dependencies reflect this host, not a vulnerability assessment. Do not redistribute speech binaries, models or recordings before licence review.
+
+## Guided voice update
+Before using a fresh runtime, build synthetic references from this project root after creating runtime with lab.py. Use the same Python environment as above.
+~~~powershell
+& $p -m src.acoustic
+& $p tests/dialog.py
+node tests/dialog.cjs
+node tests/handsfree.cjs --regression
+& $p tests/cancel.py
+& $p tests/turn_safety.py
+& $p tests/voices.py
+& $p tests/novel.py
+& $p tests/paired.py rerun
+& $p tests/shift.py
+node tests/device.cjs
+~~~
+The generated bank, noisy, phone and dialog NPZs stay in runtime. No template bank means grammar-only fallback with materially weaker recognition. Run the builder as a standalone process. Its input is locally generated speech, no microphone or existing customer data. Tests write local evidence.
+
+The main lab retains synthetic media. Use the caller key and Guided conversation with synthetic inputs only. Start guided call begins a new ticket, listens after each completed prompt and stops on review, callback, cancel, silence, page hiding, interruption or the 8-turn limit. Push-to-talk also works with the context checkbox. Example sequence is quote filter → filter fifteen → fifteen each → change quantity to fifty each → change product to valve twenty → yes. Use human for a callback or cancel to close. Voice yes has no commercial authority. Desk users can review each turn under Turn history before entering the full correction.
+
+For hardware only, visit http://127.0.0.1:8765/device in a private quiet room with speaker output low. This separate diagnostic does not use a lab key, upload or persist sound. Click once and grant microphone access. Listen for four tones. Report the audible count and displayed count separately. It cannot certify speech accuracy, echo handling or latency.

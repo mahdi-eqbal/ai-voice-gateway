@@ -1,0 +1,139 @@
+[
+  {
+    "ticket": "001cc103-ec04-4fef-8272-80b38148cb75",
+    "rev": 1,
+    "status": "clarifying",
+    "slots": {},
+    "phase": "product",
+    "prompt": "Which product? Filter fifteen, filter fifty, or valve twenty?",
+    "fields": null,
+    "source": "",
+    "media": "55edc137-077f-4baa-a085-b05ed3df5c4d",
+    "owner": "desk",
+    "binding": "a4419a7dc84532eb505ae65790d8ebd13c30d37315435266a6881eaeb3578200"
+  },
+  {
+    "rev": 2,
+    "media": "8cdce99a-53a0-4713-bac9-e08c70ed3ecc",
+    "owner": "desk",
+    "phase": "quantity",
+    "slots": {
+      "sku": "F15"
+    },
+    "fields": null,
+    "prompt": "How many filter fifteen units? Say the number followed by each.",
+    "source": "",
+    "status": "clarifying",
+    "ticket": "001cc103-ec04-4fef-8272-80b38148cb75",
+    "binding": "0b6276728a1111c7a208122a2b3b92e3c5c545655c450922df27fa174f3d9f56"
+  },
+  {
+    "rev": 3,
+    "media": "4dc60318-2586-4708-8b1c-335392dc5ad0",
+    "owner": "desk",
+    "phase": "readback",
+    "slots": {
+      "sku": "F15",
+      "quantity": 15,
+      "unit": "each"
+    },
+    "fields": {
+      "sku": "F15",
+      "quantity": 15,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "prompt": "Quotation request for filter fifteen. Quantity 15 each. No date specified. Say yes for desk review or correct a field.",
+    "source": "quote F15 15 each",
+    "status": "audio_hold",
+    "ticket": "001cc103-ec04-4fef-8272-80b38148cb75",
+    "binding": "0afe6d17ee3376c45ad22bbeab2d92d06e862c9a7e8998614dc34764f9fc002c"
+  },
+  {
+    "rev": 4,
+    "media": "8f6721b2-1443-4e0e-95b6-7382e68bbc70",
+    "owner": "desk",
+    "phase": "readback",
+    "slots": {
+      "sku": "F15",
+      "unit": "each",
+      "quantity": 50
+    },
+    "fields": {
+      "sku": "F15",
+      "quantity": 50,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "prompt": "Quotation request for filter fifteen. Quantity 50 each. No date specified. Say yes for desk review or correct a field.",
+    "source": "quote F15 50 each",
+    "status": "audio_hold",
+    "ticket": "001cc103-ec04-4fef-8272-80b38148cb75",
+    "binding": "68fc8d3e3a2a4b609051ded8375ad2df5f0b154ca8f897e4f36675c9e15af308"
+  },
+  {
+    "rev": 5,
+    "media": "8ff89f8a-a1bd-4a6f-89c9-62732412c058",
+    "owner": "desk",
+    "phase": "readback",
+    "slots": {
+      "sku": "V20",
+      "unit": "each",
+      "quantity": 50
+    },
+    "fields": {
+      "sku": "V20",
+      "quantity": 50,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "prompt": "Quotation request for valve twenty. Quantity 50 each. No date specified. Say yes for desk review or correct a field.",
+    "source": "quote V20 50 each",
+    "status": "audio_hold",
+    "ticket": "001cc103-ec04-4fef-8272-80b38148cb75",
+    "binding": "f511b68e5bf3eabd3245e5284a571f0ce290a0b0870b5eb1d835d5ae79756def"
+  },
+  {
+    "rev": 6,
+    "media": "0f3a2a89-1295-43e9-b553-5888a205069a",
+    "owner": "desk",
+    "phase": "review",
+    "slots": {
+      "sku": "V20",
+      "unit": "each",
+      "quantity": 50
+    },
+    "fields": {
+      "sku": "V20",
+      "quantity": 50,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "prompt": "Thank you. A person must review this request. No order has been placed.",
+    "source": "quote V20 50 each",
+    "status": "audio_hold",
+    "ticket": "001cc103-ec04-4fef-8272-80b38148cb75",
+    "binding": "be9c5951ba4b547bab89bdccb7ee15b6588bc9502bd547e283cabe3dd2a76c82"
+  },
+  {
+    "rev": 7,
+    "media": "76ca60a5-fe20-4883-b8ad-cd57834cb947",
+    "owner": "desk",
+    "phase": "callback",
+    "slots": {},
+    "fields": null,
+    "prompt": "I will stop here. A desk callback is requested.",
+    "source": "",
+    "status": "callback",
+    "ticket": "001cc103-ec04-4fef-8272-80b38148cb75",
+    "binding": "bb050b8ce6bf50d62024c798277017664eb7af579e2f80bcf88ce1b03d593376"
+  }
+]

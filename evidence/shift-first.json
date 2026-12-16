@@ -1,0 +1,1133 @@
+[
+  {
+    "i": 0,
+    "voice": "en",
+    "factor": 0.96,
+    "noise": 15,
+    "sha": "df3be369b70921719de3e8b33511a75d91113a09414276dbb18c5298457e4a1d",
+    "expected": [
+      "F15",
+      1,
+      "each"
+    ],
+    "actual": {
+      "sku": "F15",
+      "quantity": 1,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": true
+  },
+  {
+    "i": 1,
+    "voice": "en",
+    "factor": 0.96,
+    "noise": 35,
+    "sha": "33ce771bcfb093f8007c617f2dddcd1e7d40f227979e7c04367f4194478f7a9b",
+    "expected": [
+      "F50",
+      1,
+      "each"
+    ],
+    "actual": {
+      "sku": "F50",
+      "quantity": 1,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": true
+  },
+  {
+    "i": 2,
+    "voice": "en",
+    "factor": 0.96,
+    "noise": 60,
+    "sha": "0daade2dd80a156d3dd1c6915ec27693e33568acc56cc0894977dad608f726fb",
+    "expected": [
+      "V20",
+      1,
+      "each"
+    ],
+    "actual": null,
+    "decision": "abstain",
+    "correct": false
+  },
+  {
+    "i": 3,
+    "voice": "en",
+    "factor": 0.96,
+    "noise": 15,
+    "sha": "8ecf5565bc1bf5a1f32082b432f953f84307670c17d9dc694760eb0b81341d04",
+    "expected": [
+      "F15",
+      2,
+      "each"
+    ],
+    "actual": {
+      "sku": "F15",
+      "quantity": 2,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": true
+  },
+  {
+    "i": 4,
+    "voice": "en",
+    "factor": 1.04,
+    "noise": 35,
+    "sha": "fb9da7c0c574eeb5abd9907d3cd8f55243caff8c242b196ba743e8ff0c1ad240",
+    "expected": [
+      "F50",
+      2,
+      "each"
+    ],
+    "actual": {
+      "sku": "F50",
+      "quantity": 2,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": true
+  },
+  {
+    "i": 5,
+    "voice": "en",
+    "factor": 1.04,
+    "noise": 60,
+    "sha": "3992c4e2b9126dda11770fdc202f5cc6376ab406cb3c2e882b97519c2940f49c",
+    "expected": [
+      "V20",
+      2,
+      "each"
+    ],
+    "actual": null,
+    "decision": "abstain",
+    "correct": false
+  },
+  {
+    "i": 6,
+    "voice": "en",
+    "factor": 1.04,
+    "noise": 15,
+    "sha": "6463c27bef1384981e48c347a7d687d9a05a4c4371ddaf701276459dc05b16a5",
+    "expected": [
+      "F15",
+      15,
+      "each"
+    ],
+    "actual": {
+      "sku": "F15",
+      "quantity": 15,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": true
+  },
+  {
+    "i": 7,
+    "voice": "en",
+    "factor": 1.04,
+    "noise": 35,
+    "sha": "009d2a8b685ca27b4f978fc3d3c90bb7c4de16c7a8d49d7776f32ff7446991ba",
+    "expected": [
+      "F50",
+      15,
+      "each"
+    ],
+    "actual": {
+      "sku": "F50",
+      "quantity": 15,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": true
+  },
+  {
+    "i": 8,
+    "voice": "en",
+    "factor": 1.0,
+    "noise": 60,
+    "sha": "c518675a309b820542dbfa77d57ce8ab83d34cf74d3b83935b1e4c89b3c38b59",
+    "expected": [
+      "V20",
+      15,
+      "each"
+    ],
+    "actual": null,
+    "decision": "abstain",
+    "correct": false
+  },
+  {
+    "i": 9,
+    "voice": "en",
+    "factor": 1.0,
+    "noise": 15,
+    "sha": "9bc50e7abea094e6572b330229ff0d18018989cdc47098abb6dcb47ef380e24c",
+    "expected": [
+      "F15",
+      50,
+      "each"
+    ],
+    "actual": {
+      "sku": "F15",
+      "quantity": 50,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": true
+  },
+  {
+    "i": 10,
+    "voice": "en",
+    "factor": 1.0,
+    "noise": 35,
+    "sha": "13b45a7c7539056790967192e1fea463a2ce06115381dfab25cc11bde59b525f",
+    "expected": [
+      "F50",
+      50,
+      "each"
+    ],
+    "actual": {
+      "sku": "F50",
+      "quantity": 50,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": true
+  },
+  {
+    "i": 11,
+    "voice": "en",
+    "factor": 1.0,
+    "noise": 60,
+    "sha": "86f0d0c4e602c95ea92a74ac772157349787e8f948686bd646eb22a4218784df",
+    "expected": [
+      "V20",
+      50,
+      "each"
+    ],
+    "actual": null,
+    "decision": "abstain",
+    "correct": false
+  },
+  {
+    "i": 12,
+    "voice": "en-us",
+    "factor": 0.96,
+    "noise": 15,
+    "sha": "180f5e93e07a384953fc348639df8c46283d5fe49b78163ca0da5707616a170a",
+    "expected": [
+      "F15",
+      1,
+      "each"
+    ],
+    "actual": {
+      "sku": "F15",
+      "quantity": 1,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": true
+  },
+  {
+    "i": 13,
+    "voice": "en-us",
+    "factor": 0.96,
+    "noise": 35,
+    "sha": "1643b430979ee9163891bd756beff03b6e24180f90069a362006ba886731079c",
+    "expected": [
+      "F50",
+      1,
+      "each"
+    ],
+    "actual": {
+      "sku": "F50",
+      "quantity": 1,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": true
+  },
+  {
+    "i": 14,
+    "voice": "en-us",
+    "factor": 0.96,
+    "noise": 60,
+    "sha": "605c856b01704833b0697ffcbf418a95b081df4f78f551883b52b63939a22b21",
+    "expected": [
+      "V20",
+      1,
+      "each"
+    ],
+    "actual": null,
+    "decision": "abstain",
+    "correct": false
+  },
+  {
+    "i": 15,
+    "voice": "en-us",
+    "factor": 0.96,
+    "noise": 15,
+    "sha": "ec1948022a0e9f5cab9ab6d06e50078f3fcccce3b091373b1092f2408971680e",
+    "expected": [
+      "F15",
+      2,
+      "each"
+    ],
+    "actual": {
+      "sku": "F15",
+      "quantity": 2,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": true
+  },
+  {
+    "i": 16,
+    "voice": "en-us",
+    "factor": 1.04,
+    "noise": 35,
+    "sha": "34254853a59ffdf9715c173d70b78d052e874cc2a266ec5848acc2767637d548",
+    "expected": [
+      "F50",
+      2,
+      "each"
+    ],
+    "actual": {
+      "sku": "F50",
+      "quantity": 2,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": true
+  },
+  {
+    "i": 17,
+    "voice": "en-us",
+    "factor": 1.04,
+    "noise": 60,
+    "sha": "b1671d762cdc601da1f26f30daf72098af4c41679fc495556dba53a41ec349c9",
+    "expected": [
+      "V20",
+      2,
+      "each"
+    ],
+    "actual": null,
+    "decision": "abstain",
+    "correct": false
+  },
+  {
+    "i": 18,
+    "voice": "en-us",
+    "factor": 1.04,
+    "noise": 15,
+    "sha": "091e1e1b6e4a22c4013eb785b12ed4c2a2ac276b6f3f0a51b71746330e8cd013",
+    "expected": [
+      "F15",
+      15,
+      "each"
+    ],
+    "actual": {
+      "sku": "F15",
+      "quantity": 15,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": true
+  },
+  {
+    "i": 19,
+    "voice": "en-us",
+    "factor": 1.04,
+    "noise": 35,
+    "sha": "0af6d6c1032b67524b1246e1df198039d236eed500758264b5528969ece390a2",
+    "expected": [
+      "F50",
+      15,
+      "each"
+    ],
+    "actual": {
+      "sku": "F50",
+      "quantity": 50,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": false
+  },
+  {
+    "i": 20,
+    "voice": "en-us",
+    "factor": 1.0,
+    "noise": 60,
+    "sha": "a4cd3902c4e35389ad0b6c1f0bd33ce77c72b2a043646c2b7e5ba613cbf4024a",
+    "expected": [
+      "V20",
+      15,
+      "each"
+    ],
+    "actual": null,
+    "decision": "abstain",
+    "correct": false
+  },
+  {
+    "i": 21,
+    "voice": "en-us",
+    "factor": 1.0,
+    "noise": 15,
+    "sha": "e99fab0ebfa1531c3bca68c6a501ffbd0936dddd7b5223832010cf6e662716f4",
+    "expected": [
+      "F15",
+      50,
+      "each"
+    ],
+    "actual": {
+      "sku": "F15",
+      "quantity": 50,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": true
+  },
+  {
+    "i": 22,
+    "voice": "en-us",
+    "factor": 1.0,
+    "noise": 35,
+    "sha": "79896c622212e4edfe580a6868307725a4aef2c22927a30596d9810c9444cf20",
+    "expected": [
+      "F50",
+      50,
+      "each"
+    ],
+    "actual": {
+      "sku": "F50",
+      "quantity": 50,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": true
+  },
+  {
+    "i": 23,
+    "voice": "en-us",
+    "factor": 1.0,
+    "noise": 60,
+    "sha": "3378fc97059ca61e41e44a53cea24b08b6afb36061013550dc0e72c057ddb613",
+    "expected": [
+      "V20",
+      50,
+      "each"
+    ],
+    "actual": null,
+    "decision": "abstain",
+    "correct": false
+  },
+  {
+    "i": 24,
+    "voice": "en-gb-scotland",
+    "factor": 0.96,
+    "noise": 15,
+    "sha": "d3d178a0a416b30ff3b1196ce707371e09c04b373dea54b53e8dcf85beb05441",
+    "expected": [
+      "F15",
+      1,
+      "each"
+    ],
+    "actual": null,
+    "decision": "abstain",
+    "correct": false
+  },
+  {
+    "i": 25,
+    "voice": "en-gb-scotland",
+    "factor": 0.96,
+    "noise": 35,
+    "sha": "53beb8987c3d99c32b633ecdcca78a82cc8fd9b8d1897c07fd33a7b9fff51b45",
+    "expected": [
+      "F50",
+      1,
+      "each"
+    ],
+    "actual": null,
+    "decision": "abstain",
+    "correct": false
+  },
+  {
+    "i": 26,
+    "voice": "en-gb-scotland",
+    "factor": 0.96,
+    "noise": 60,
+    "sha": "ecafb36d36a60429228ba5c506508b087ab20dfb6248beb13b9dd0c7bf34c362",
+    "expected": [
+      "V20",
+      1,
+      "each"
+    ],
+    "actual": null,
+    "decision": "abstain",
+    "correct": false
+  },
+  {
+    "i": 27,
+    "voice": "en-gb-scotland",
+    "factor": 0.96,
+    "noise": 15,
+    "sha": "3312e7bcfc65bc97769b5eff5dba7113fecbafbaac9023de49eda72828e6e1b8",
+    "expected": [
+      "F15",
+      2,
+      "each"
+    ],
+    "actual": null,
+    "decision": "abstain",
+    "correct": false
+  },
+  {
+    "i": 28,
+    "voice": "en-gb-scotland",
+    "factor": 1.04,
+    "noise": 35,
+    "sha": "185ff1c9f1c91e7619d536c18bc4f7ed512dd97f73ecca7a24947b442583ab59",
+    "expected": [
+      "F50",
+      2,
+      "each"
+    ],
+    "actual": null,
+    "decision": "abstain",
+    "correct": false
+  },
+  {
+    "i": 29,
+    "voice": "en-gb-scotland",
+    "factor": 1.04,
+    "noise": 60,
+    "sha": "b860e6a5107f36513668e5591f9fd2e8aa360b6c4a2f1d9181fe7e7e1c084f6b",
+    "expected": [
+      "V20",
+      2,
+      "each"
+    ],
+    "actual": null,
+    "decision": "abstain",
+    "correct": false
+  },
+  {
+    "i": 30,
+    "voice": "en-gb-scotland",
+    "factor": 1.04,
+    "noise": 15,
+    "sha": "440199f9557b148399d7d439a07ff285793febe698dc56ad0f823ff1ddb7ca09",
+    "expected": [
+      "F15",
+      15,
+      "each"
+    ],
+    "actual": {
+      "sku": "F15",
+      "quantity": 15,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": true
+  },
+  {
+    "i": 31,
+    "voice": "en-gb-scotland",
+    "factor": 1.04,
+    "noise": 35,
+    "sha": "893ca0f51854cc3482c6652a736687054412da317c1c470d07d8536287429f23",
+    "expected": [
+      "F50",
+      15,
+      "each"
+    ],
+    "actual": null,
+    "decision": "abstain",
+    "correct": false
+  },
+  {
+    "i": 32,
+    "voice": "en-gb-scotland",
+    "factor": 1.0,
+    "noise": 60,
+    "sha": "468088fcb8d87d16cd7cdaf2a17bb076aca009cda9832b80908e23df0b666112",
+    "expected": [
+      "V20",
+      15,
+      "each"
+    ],
+    "actual": null,
+    "decision": "abstain",
+    "correct": false
+  },
+  {
+    "i": 33,
+    "voice": "en-gb-scotland",
+    "factor": 1.0,
+    "noise": 15,
+    "sha": "19baf8a1430986cd98628bba864671b22db8a871c0c74c84d6aa5dad242b9cb9",
+    "expected": [
+      "F15",
+      50,
+      "each"
+    ],
+    "actual": {
+      "sku": "F15",
+      "quantity": 50,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": true
+  },
+  {
+    "i": 34,
+    "voice": "en-gb-scotland",
+    "factor": 1.0,
+    "noise": 35,
+    "sha": "dfe8e79ac80c2931f33a85bb40d01f1dd766741fa2824439459076cc23efe720",
+    "expected": [
+      "F50",
+      50,
+      "each"
+    ],
+    "actual": {
+      "sku": "F50",
+      "quantity": 50,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": true
+  },
+  {
+    "i": 35,
+    "voice": "en-gb-scotland",
+    "factor": 1.0,
+    "noise": 60,
+    "sha": "dedf914179cd306b21fb2e79984bad9ae3efc2a12d3e03fd23a1163f37c860d0",
+    "expected": [
+      "V20",
+      50,
+      "each"
+    ],
+    "actual": null,
+    "decision": "abstain",
+    "correct": false
+  },
+  {
+    "i": 36,
+    "voice": "en-029",
+    "factor": 0.96,
+    "noise": 15,
+    "sha": "270a60f9520888a722225f7f35dbd839543dd9de52e83f70531f94633a406de4",
+    "expected": [
+      "F15",
+      1,
+      "each"
+    ],
+    "actual": {
+      "sku": "F15",
+      "quantity": 1,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": true
+  },
+  {
+    "i": 37,
+    "voice": "en-029",
+    "factor": 0.96,
+    "noise": 35,
+    "sha": "0ed963683716612a207e7fd22ee90518db861775fcfafda5addd2774aa5969a8",
+    "expected": [
+      "F50",
+      1,
+      "each"
+    ],
+    "actual": {
+      "sku": "F50",
+      "quantity": 1,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": true
+  },
+  {
+    "i": 38,
+    "voice": "en-029",
+    "factor": 0.96,
+    "noise": 60,
+    "sha": "4a4166044a21d19355967b41655ae28294f71f6e6b7d26645935348c1bf727b7",
+    "expected": [
+      "V20",
+      1,
+      "each"
+    ],
+    "actual": null,
+    "decision": "abstain",
+    "correct": false
+  },
+  {
+    "i": 39,
+    "voice": "en-029",
+    "factor": 0.96,
+    "noise": 15,
+    "sha": "3ed4856ff0b4cdc2f60b18b2548868ac77a5e8016e18971c70cf591a4adad5b4",
+    "expected": [
+      "F15",
+      2,
+      "each"
+    ],
+    "actual": {
+      "sku": "F15",
+      "quantity": 2,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": true
+  },
+  {
+    "i": 40,
+    "voice": "en-029",
+    "factor": 1.04,
+    "noise": 35,
+    "sha": "cb316926f97b30bddb253b55fde845ede52e17dc8055624166b2d4497481635f",
+    "expected": [
+      "F50",
+      2,
+      "each"
+    ],
+    "actual": null,
+    "decision": "abstain",
+    "correct": false
+  },
+  {
+    "i": 41,
+    "voice": "en-029",
+    "factor": 1.04,
+    "noise": 60,
+    "sha": "f6ef2b3a7e9554d6a782af62b15c7cce811f82c922aee02b0fb1f77a14f5490c",
+    "expected": [
+      "V20",
+      2,
+      "each"
+    ],
+    "actual": null,
+    "decision": "abstain",
+    "correct": false
+  },
+  {
+    "i": 42,
+    "voice": "en-029",
+    "factor": 1.04,
+    "noise": 15,
+    "sha": "fc9566120bcb9af9272465dea8235a4b19a50ee44e817b6f181cd44714be39d3",
+    "expected": [
+      "F15",
+      15,
+      "each"
+    ],
+    "actual": {
+      "sku": "F15",
+      "quantity": 15,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "grammar",
+    "correct": true
+  },
+  {
+    "i": 43,
+    "voice": "en-029",
+    "factor": 1.04,
+    "noise": 35,
+    "sha": "21992e9b1ac92e1207a21973e158d48c0303f44fd95ae04c61ce40efb5612491",
+    "expected": [
+      "F50",
+      15,
+      "each"
+    ],
+    "actual": {
+      "sku": "F50",
+      "quantity": 15,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "grammar",
+    "correct": true
+  },
+  {
+    "i": 44,
+    "voice": "en-029",
+    "factor": 1.0,
+    "noise": 60,
+    "sha": "72ed7ad5b5d8179132c29864367c741064308d9ee058e200796d56eb0dc3b5af",
+    "expected": [
+      "V20",
+      15,
+      "each"
+    ],
+    "actual": null,
+    "decision": "abstain",
+    "correct": false
+  },
+  {
+    "i": 45,
+    "voice": "en-029",
+    "factor": 1.0,
+    "noise": 15,
+    "sha": "9a61c864dcacf412d2af141d9a6fa7b91940736afd2dc18171b2a9da20ebdcbe",
+    "expected": [
+      "F15",
+      50,
+      "each"
+    ],
+    "actual": {
+      "sku": "F15",
+      "quantity": 50,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": true
+  },
+  {
+    "i": 46,
+    "voice": "en-029",
+    "factor": 1.0,
+    "noise": 35,
+    "sha": "9914a2e491012e104d328d9956027715241610e6559699569f150f83426eea77",
+    "expected": [
+      "F50",
+      50,
+      "each"
+    ],
+    "actual": {
+      "sku": "F50",
+      "quantity": 50,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": true
+  },
+  {
+    "i": 47,
+    "voice": "en-029",
+    "factor": 1.0,
+    "noise": 60,
+    "sha": "c7ddb284da504057009403b7da98dbd475ea0e0b5e6f9529fc07ae44db8675c5",
+    "expected": [
+      "V20",
+      50,
+      "each"
+    ],
+    "actual": null,
+    "decision": "abstain",
+    "correct": false
+  },
+  {
+    "i": 48,
+    "voice": "en-gb-x-gbclan",
+    "factor": 0.96,
+    "noise": 15,
+    "sha": "d8e7c72f8fcaf2fff33147569b6a2445ecaf37e9fa8f6f6b81b30e8e7ddc80bb",
+    "expected": [
+      "F15",
+      1,
+      "each"
+    ],
+    "actual": {
+      "sku": "F50",
+      "quantity": 1,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "grammar",
+    "correct": false
+  },
+  {
+    "i": 49,
+    "voice": "en-gb-x-gbclan",
+    "factor": 0.96,
+    "noise": 35,
+    "sha": "d1b705eba1e483ccd926ce31671f29e836a11012a32babe4619bfa0bbc30b2b1",
+    "expected": [
+      "F50",
+      1,
+      "each"
+    ],
+    "actual": {
+      "sku": "F50",
+      "quantity": 1,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": true
+  },
+  {
+    "i": 50,
+    "voice": "en-gb-x-gbclan",
+    "factor": 0.96,
+    "noise": 60,
+    "sha": "70bc706cee8df20f1057952265da14cc9d7fafff197a3e4c707330157fd287db",
+    "expected": [
+      "V20",
+      1,
+      "each"
+    ],
+    "actual": null,
+    "decision": "abstain",
+    "correct": false
+  },
+  {
+    "i": 51,
+    "voice": "en-gb-x-gbclan",
+    "factor": 0.96,
+    "noise": 15,
+    "sha": "f0bf0a00d9d3345877bd9251c4aaa2b2cf300d13d96e8182bf292ce9f2349997",
+    "expected": [
+      "F15",
+      2,
+      "each"
+    ],
+    "actual": {
+      "sku": "F15",
+      "quantity": 2,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": true
+  },
+  {
+    "i": 52,
+    "voice": "en-gb-x-gbclan",
+    "factor": 1.04,
+    "noise": 35,
+    "sha": "49df7fa9d74a056f7aa4bd360eee596dd92a59cacd45d5c8a2cd3f0109c8a22b",
+    "expected": [
+      "F50",
+      2,
+      "each"
+    ],
+    "actual": null,
+    "decision": "abstain",
+    "correct": false
+  },
+  {
+    "i": 53,
+    "voice": "en-gb-x-gbclan",
+    "factor": 1.04,
+    "noise": 60,
+    "sha": "01a7ce1d638dad33f5d6e2d52b7622d816505932f021baf69f021eb32902ace4",
+    "expected": [
+      "V20",
+      2,
+      "each"
+    ],
+    "actual": null,
+    "decision": "abstain",
+    "correct": false
+  },
+  {
+    "i": 54,
+    "voice": "en-gb-x-gbclan",
+    "factor": 1.04,
+    "noise": 15,
+    "sha": "53810e5a712bf77a00d7c8471a98fffddbb5f54d466aed9ea2a0bd2210a60ae0",
+    "expected": [
+      "F15",
+      15,
+      "each"
+    ],
+    "actual": {
+      "sku": "F15",
+      "quantity": 15,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "grammar",
+    "correct": true
+  },
+  {
+    "i": 55,
+    "voice": "en-gb-x-gbclan",
+    "factor": 1.04,
+    "noise": 35,
+    "sha": "b65e36cb92857f5f50d1150de6ee2cc3cb11d0412e3e9af420274819ec653f8e",
+    "expected": [
+      "F50",
+      15,
+      "each"
+    ],
+    "actual": {
+      "sku": "F50",
+      "quantity": 50,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": false
+  },
+  {
+    "i": 56,
+    "voice": "en-gb-x-gbclan",
+    "factor": 1.0,
+    "noise": 60,
+    "sha": "dd05846648a57d15f49f5904d1ca8bd9de9c0026944d6a8d84d56ccd6f4f0169",
+    "expected": [
+      "V20",
+      15,
+      "each"
+    ],
+    "actual": null,
+    "decision": "abstain",
+    "correct": false
+  },
+  {
+    "i": 57,
+    "voice": "en-gb-x-gbclan",
+    "factor": 1.0,
+    "noise": 15,
+    "sha": "82d2f02f4e5e88c588ecf66ad8842ab6f032bc7a8dfe7174885415ec0ee09e93",
+    "expected": [
+      "F15",
+      50,
+      "each"
+    ],
+    "actual": {
+      "sku": "F15",
+      "quantity": 50,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": true
+  },
+  {
+    "i": 58,
+    "voice": "en-gb-x-gbclan",
+    "factor": 1.0,
+    "noise": 35,
+    "sha": "d22f7967e9737d72d94351f60212832e81c360d37c78ecdba5b6486b57f16383",
+    "expected": [
+      "F50",
+      50,
+      "each"
+    ],
+    "actual": {
+      "sku": "F50",
+      "quantity": 50,
+      "unit": "each",
+      "date": null,
+      "intent": "RFQ",
+      "catalog": 1
+    },
+    "decision": "spectral",
+    "correct": true
+  },
+  {
+    "i": 59,
+    "voice": "en-gb-x-gbclan",
+    "factor": 1.0,
+    "noise": 60,
+    "sha": "aceb5dc0070879af10bd334dd1f135218e12dd95d1d1b2a2adebb76152d39356",
+    "expected": [
+      "V20",
+      50,
+      "each"
+    ],
+    "actual": null,
+    "decision": "abstain",
+    "correct": false
+  }
+]

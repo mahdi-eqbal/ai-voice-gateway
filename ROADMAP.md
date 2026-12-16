@@ -15,3 +15,6 @@ Remaining hands-on ranges assume one engineer, existing lab and synthetic testin
 |9|CONDITIONAL|Runbook and pilot draft. No public release. Require independent UAT and buyer evidence.|18–35|
 
 Critical path is independent speech accuracy and safe review, then known-channel identity and compatible downstream receipt, then staffed tests. Keep current holds in place. Do not mix P03 order-to-cash foundations with this effort.
+
+## Guided voice checkpoint
+Gate 3 now includes an opt-in six-turn hands-free browser path with two corrections and voice review intent. Gate 2 exercised this ticket through isolated E03 and native parsing. Gate 5 gained normalized spectral reranking. Gate 6 regained the loopback PCMU tuple. Gates 7 and 8 still require independent physical input, noisy accuracy, full latency and security. No gate promoted to pilot-ready.

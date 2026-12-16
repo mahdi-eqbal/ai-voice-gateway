@@ -1,0 +1,133 @@
+{
+  "summary": {
+    "opens": 6,
+    "played": 6,
+    "error": ""
+  },
+  "states": [
+    {
+      "ticket": "71b79b69-6021-4c69-ae26-de55906e4981",
+      "rev": 1,
+      "status": "clarifying",
+      "slots": {},
+      "phase": "product",
+      "prompt": "Which product? Filter fifteen, filter fifty, or valve twenty?",
+      "fields": null,
+      "source": "",
+      "media": "090d0d81-a1e4-4d6c-9b14-4e4ef54c93ab",
+      "owner": "desk",
+      "binding": "881cb007ae19358c4813ddf1658ff059aa597e9eda8fe4de4ef4f78effbc73d8"
+    },
+    {
+      "rev": 2,
+      "media": "609bb0f9-e8e7-4a37-ba29-4c4fa83682f9",
+      "owner": "desk",
+      "phase": "quantity",
+      "slots": {
+        "sku": "F15"
+      },
+      "fields": null,
+      "prompt": "How many filter fifteen units? Say the number followed by each.",
+      "source": "",
+      "status": "clarifying",
+      "ticket": "71b79b69-6021-4c69-ae26-de55906e4981",
+      "binding": "12150df6d4a24083ca547c48fe261c5e526ac4f91350a29d3740672389b911f9"
+    },
+    {
+      "rev": 3,
+      "media": "471d3ace-23f6-4ef6-97e4-8e1210cc34fe",
+      "owner": "desk",
+      "phase": "readback",
+      "slots": {
+        "sku": "F15",
+        "quantity": 15,
+        "unit": "each"
+      },
+      "fields": {
+        "sku": "F15",
+        "quantity": 15,
+        "unit": "each",
+        "date": null,
+        "intent": "RFQ",
+        "catalog": 1
+      },
+      "prompt": "Quotation request for filter fifteen. Quantity 15 each. No date specified. Say yes for desk review or correct a field.",
+      "source": "quote F15 15 each",
+      "status": "audio_hold",
+      "ticket": "71b79b69-6021-4c69-ae26-de55906e4981",
+      "binding": "c2f2452d47d69a38db9c6561a3db75c86bc0f97585044f936021cb4cd408877f"
+    },
+    {
+      "rev": 4,
+      "media": "39e9a52e-bf36-4076-8a24-e83ea5f41e48",
+      "owner": "desk",
+      "phase": "readback",
+      "slots": {
+        "sku": "F15",
+        "unit": "each",
+        "quantity": 50
+      },
+      "fields": {
+        "sku": "F15",
+        "quantity": 50,
+        "unit": "each",
+        "date": null,
+        "intent": "RFQ",
+        "catalog": 1
+      },
+      "prompt": "Quotation request for filter fifteen. Quantity 50 each. No date specified. Say yes for desk review or correct a field.",
+      "source": "quote F15 50 each",
+      "status": "audio_hold",
+      "ticket": "71b79b69-6021-4c69-ae26-de55906e4981",
+      "binding": "4c61b5c3050ca09efbf62c41d3f5c0f094e3be97b601e53420addbd19ff517bb"
+    },
+    {
+      "rev": 5,
+      "media": "89e2b465-2895-4b50-a7cc-3fd19c7b8c8a",
+      "owner": "desk",
+      "phase": "readback",
+      "slots": {
+        "sku": "V20",
+        "unit": "each",
+        "quantity": 50
+      },
+      "fields": {
+        "sku": "V20",
+        "quantity": 50,
+        "unit": "each",
+        "date": null,
+        "intent": "RFQ",
+        "catalog": 1
+      },
+      "prompt": "Quotation request for valve twenty. Quantity 50 each. No date specified. Say yes for desk review or correct a field.",
+      "source": "quote V20 50 each",
+      "status": "audio_hold",
+      "ticket": "71b79b69-6021-4c69-ae26-de55906e4981",
+      "binding": "ebd9ef36d547bbbe57e5ca24a76ff76420be54711d5653d9f93d2fb3a5227d4e"
+    },
+    {
+      "rev": 6,
+      "media": "c18be0f9-1478-4d19-bfe2-aacc0520605d",
+      "owner": "desk",
+      "phase": "review",
+      "slots": {
+        "sku": "V20",
+        "unit": "each",
+        "quantity": 50
+      },
+      "fields": {
+        "sku": "V20",
+        "quantity": 50,
+        "unit": "each",
+        "date": null,
+        "intent": "RFQ",
+        "catalog": 1
+      },
+      "prompt": "Thank you. A person must review this request. No order has been placed.",
+      "source": "quote V20 50 each",
+      "status": "audio_hold",
+      "ticket": "71b79b69-6021-4c69-ae26-de55906e4981",
+      "binding": "3271f8b6e1f7a6f167d3001b29e259ccc1639db2a037b4f6728310af91026314"
+    }
+  ]
+}

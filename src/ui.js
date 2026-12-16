@@ -32,6 +32,8 @@ function action(a,text,s,extra={}){
  return call('turn',{event:crypto.randomUUID(),ticket:s?.ticket||ticket,previous:s?.rev||0,action:a,text,binding:s?.binding||'',...extra})
 }
 function describe(s){
+ if(s.status==='cancelled')return 'Cancelled · No callback or order'
+ if(s.status==='clarifying')return 'Revision '+s.rev+' · '+s.prompt
  const f=s.fields
  return 'Revision '+s.rev+' · '+s.status+' · '+(f?'RFQ '+f.sku+' × '+f.quantity+' each · Date unspecified':'Clarify product, quantity and unit with the desk')
 }
@@ -68,7 +70,7 @@ async function turn(a,text='',blob){
  if(live){
  el('sound').onended=()=>{
  if(!live||epoch!==seq)return
- if(['review','callback'].includes(s.phase)||!remaining)return endCall()
+ if(['review','callback','cancelled'].includes(s.phase)||!remaining)return endCall()
  listenNext()
  }
  }
@@ -180,7 +182,7 @@ async function refresh(){
  for(const [state,a,t] of [['callback','ack',''],['confirmed','verify','fixture contact checked'],['verified','approve','review only']]){
  if(s.status===state)button(a+' (fixture)',async()=>{await action(a,t,s);await refresh()})
  }
- if(s.status!=='approved_fixture')button('Correct',async()=>{const t=prompt('Correct full RFQ',s.source);if(t){await action('edit',t,s);await refresh()}})
+ if(!['approved_fixture','cancelled'].includes(s.status))button('Correct',async()=>{const t=prompt('Correct full RFQ',s.source);if(t){await action('edit',t,s);await refresh()}})
  el('queue').append(card)
  }
 }

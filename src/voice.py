@@ -85,7 +85,10 @@ def decode(raw,dialog=False):
         candidate,similarity,gap=score(pcm,'dialog')
         # A template alone cannot assert assent. Avoid flipping a close SKU pair.
         close_sku=original.startswith('filter ') and candidate.startswith('filter ') and gap<.03
-        if original=='yes' and (candidate!='yes' or similarity<.85):
+        if candidate=='cancel' and similarity>=.74 and gap>.07:
+            text=heard='cancel'
+            decision='cancel-template'
+        elif original=='yes' and (candidate!='yes' or similarity<.85):
             text=heard=''
             decision='abstain'
         elif not close_sku and candidate and candidate!='yes' and similarity>=.83 and gap>.008:

@@ -26,7 +26,8 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:ass
  assert.equal(states[5].fields.sku,'V20');assert.equal(states[5].fields.quantity,50)
  assert(await p.isDisabled('#yes'))
  await p.evaluate(()=>document.querySelector('#key').value='')
- await p.screenshot({path:'evidence/guided.png',fullPage:true})
- fs.writeFileSync('evidence/handsfree.json',JSON.stringify({summary,states},null,2))
+ await p.screenshot({path:process.argv.includes('--regression')?'evidence/guided-latest.png':'evidence/guided.png',fullPage:true})
+ fs.writeFileSync(process.argv.includes('--regression')?'evidence/live-regression.json':'evidence/handsfree.json',JSON.stringify({summary,states},null,2))
  }finally{await b.close()}
 })().catch(e=>{console.error(e.message);process.exitCode=1})
+

@@ -90,7 +90,7 @@ def apply_turn(t,user,db):
             return old[1]
         row=db.execute('select result from events_v1 where ticket=%s order by rev desc limit 1',(t.ticket,)).fetchone()
         state=row[0] if row else dict(ticket=str(t.ticket),rev=0,status='new')
-        require(t.previous==state['rev'] and state['status']!='approved_fixture',409)
+        require(t.previous==state['rev'] and state['status'] not in ('approved_fixture','cancelled'),409)
         before=state['status']
         state['rev']+=1
         if a in ('draft','edit','human'):
@@ -112,6 +112,8 @@ def apply_turn(t,user,db):
             fields=parse(text) if a!='human' else None
             state.update(fields=fields,source=text,media=str(t.media) if t.media else None,
                          status=('audio_hold' if t.media else 'validated') if fields else 'callback',owner='desk')
+            if interactive and state['phase']=='cancelled':
+                state.update(status='cancelled',owner=None)
             if interactive and state['phase'] in ('quantity','product','correct','retry'):
                 state['status']='clarifying'
             state['binding']=digest(json.dumps([state['ticket'],state['rev'],fields],sort_keys=True).encode())

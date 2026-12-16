@@ -17,3 +17,11 @@ All inputs synthetic. Local paid API cost zero. Single desktop. No human reviewe
 
 
 Run tests/verify_pack.py to check the linkage between the most recent saved worklet trace and the browser P02 result. Run it before regenerating partial evidence. models.sha256 records the local PocketSphinx model files and synthesis DLL. No vendor calls.
+
+## Guided voice follow-up
+Run tests/verify_voice.py to compare SHA-linked inputs and the native receipt. No human recordings. Later clean files are tuning results. Disposition counts below are exact tuples on clear phrases plus abstentions on the rest.
+- control → final-audio 97/120 → 116/120. Clear 49 → 56 of 60. All 60 remaining held. variant, expanded, acoustic, adaptive and channels record experiments, including failures.
+- shift-first → shift-adaptive → shift 30 → 43 → 46 correct of 60 speed/noise trials. Eight final abstentions and six wrong proposals.
+- voices-first → voices 16 → 35 correct dialogue states of 35 across five eSpeak variants. novel → cancel 46 → 48 of 48, with the expected terminal cancellation changed from callback to cancelled. These are development results. No general speaker accuracy inferred.
+- handsfree and live-regression each show one click and six media inputs with six completed playbacks. guided.png and guided-latest.png are Chrome captures. browser-dialog and conversation.png cover manual per-turn start with synthetic stream. dialog.json is the HTTP test. guided-p02 links the first browser ticket through scripted review to a held native case. history.txt and cancel.txt verify access and terminal semantics.
+- device.txt is a synthetic Web Audio loop. Physical devices pending. synth.txt covers repeated synthesis. sip-final is a single loopback smoke test. Latest run.json includes competing browser work. Earlier latency.json predates the new decoder.
