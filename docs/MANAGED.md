@@ -33,3 +33,9 @@ The draft still has no external tool. tests/retell_review.py uses a manual proje
 Proposed future exposure requires explicit owner approval, an eligible HTTPS host, protected signing key injection and a dedicated test agent. Expose only POST /retell/v1/review with edge rate and size limits, no request body logs, strict agent binding and a time-limited test window. No direct access to Gateway, P02, PostgreSQL or operator routes. Keep all unconfirmed items on the desk. Use a single final review request per call. No automatic retries after uncertain writes. Verify payload compatibility and disable the endpoint immediately after the test. Only synthetic content may be used. No tunnel is configured.
 
 Protocol references [custom functions](https://docs.retellai.com/build/single-multi-prompt/custom-function) and [raw signature verification](https://docs.retellai.com/features/secure-webhook).
+
+## Temporary tunnel rehearsal
+
+Retell-Webhook.cmd starts a single-use review receiver in the user desktop session. The user enters the Webhook-badged key into a masked prompt. The launcher verifies the Cloudflared binary and tests the HTTPS route before reporting it. The URL exists for the process lifetime, at most ten minutes. The test form uses the wrapped POST request from Retell with the name, call and args fields. The schema is in fixtures/retell-review-tool.json. Keep Payload args only off. The receiver accepts one distinct review per run. It forwards a review-only event using the existing caller identity on loopback. P02 receives only an independently approved synthetic record through the separate handoff.
+
+Local tests passed. Cloudflared could not initialize its DNS resolver in the Codex session, so live delivery is pending desktop verification. See [Quick Tunnels](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) and [Retell signature verification](https://docs.retellai.com/features/secure-webhook).

@@ -1,0 +1,34 @@
+{
+  "name": "request_rfq_review",
+  "description": "Send one complete synthetic RFQ for operator review after reading back the final item and receiving explicit caller confirmation. A successful response means queued for review only. Never call on ambiguity, silence, cancellation or partial data.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "sku": {
+        "type": "string",
+        "enum": [
+          "F15",
+          "F50",
+          "V20"
+        ]
+      },
+      "quantity": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 99
+      },
+      "unit": {
+        "type": "string",
+        "enum": [
+          "each"
+        ]
+      }
+    },
+    "required": [
+      "sku",
+      "quantity",
+      "unit"
+    ],
+    "additionalProperties": false
+  }
+}
