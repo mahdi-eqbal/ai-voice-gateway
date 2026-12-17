@@ -34,4 +34,3 @@ real=TestClient(build(key,'agent_test'))
 assert real.get('/v1/queue').status_code==404
 assert real.post(PATH,headers={'cf-connecting-ip':RETELL_IP,'content-type':'application/json'},content=b'{}').status_code==403
 print('PASS: isolated route, source, signature, TTL, rate, one review, real catalog')
-

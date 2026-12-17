@@ -80,4 +80,3 @@ def build(key,agent):
         return request('POST','turn',json=event)
     if lookup('F15')['unit']!='each':raise RuntimeError('catalog unavailable')
     return Edge(receiver(key,agent,lookup,OneReview(push)))
-
