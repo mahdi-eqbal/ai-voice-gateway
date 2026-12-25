@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-17",
+  "environment": "synthetic_only",
+  "agent_state": "draft_v0_unpublished",
+  "quick_tunnel": {
+    "owner_verified_https": true,
+    "ttl_minutes": 10,
+    "currently_running": false,
+    "url_recorded": false
+  },
+  "retell_custom_function_panel_test": {
+    "http_status": 422,
+    "response_class": "invalid review request",
+    "request_body_logged": false,
+    "gateway_enqueue": false,
+    "voice_call_proof": false
+  },
+  "queue_snapshot": {
+    "before_count": 100,
+    "after_count": 100,
+    "new_ticket_count": 0
+  },
+  "network_diagnostics": {
+    "cloudflared_prechecks": {
+      "dns": "passed",
+      "cloudflare_api_443": "passed",
+      "tunnel_tcp_7844": "passed",
+      "tunnel_udp_7844": "passed"
+    },
+    "temporary_stub_tunnel": "created_and_stopped",
+    "https_probe_observations": ["404_expected", "connect_error"],
+    "windows_system_proxy_enabled": false,
+    "hiddify_running": true,
+    "hiddify_ui_inspection": "not_granted_by_computer_use",
+    "proxy_settings_changed": false
+  },
+  "local_verification": {
+    "retell_ingress": "passed",
+    "retell_edge": "passed",
+    "retell_desktop_dependency_preflight": "passed",
+    "review_audio_hash_check": "passed",
+    "playwright_signal_capture": "blocked_module_unavailable"
+  },
+  "review_audio": {
+    "path": "runtime/rfq-review.wav",
+    "duration_seconds": 65,
+    "sha256": "297361c16d0fe928e14cea3050aa31a40333a927c7f324af906034042e222689",
+    "final_synthetic_confirmation_and_review_request_at_second": 48
+  },
+  "p02_requests": 0,
+  "orders_created": 0,
+  "published": false,
+  "webhook_key_or_url_saved": false
+}

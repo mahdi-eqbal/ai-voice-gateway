@@ -1,0 +1,4 @@
+# اجرای خصوصی Fenmere
+پس از ورود به ویندوز Start-Fenmere.cmd را اجرا کنید. در نخستین شروع با تونل خاموش فرمان اتصال را در اعلان مخفی وارد کنید. توکن در LocalAppData با DPAPI کاربر ویندوز ذخیره می‌شود. برای حذف ذخیره، پس از بستن تونل فایل FenmereTunnel.dpapi را از LocalAppData حذف کنید. پنجره‌ها را باز نگه دارید.
+برای مهمان، ایمیل دقیق را در Cloudflare Access فقط روی برنامه دمو با Allow و Emails مجاز کنید. سپس New-CustomerInvite.cmd را با همان ایمیل اجرا کنید. QR اختصاصی ۳۰ دقیقه معتبر است. در صورت نیاز Revoke-Customer.cmd را با همان ایمیل اجرا کنید و مجوز مهمان را از Access بردارید. برای مالک از New-VoiceInvite.cmd استفاده کنید.
+برای ارائه با داده ساختگی، Guided voice conversation را انتخاب کنید. Filter fifteen سپس Fifty each و پس از تطبیق Yes بگویید. Send to desk for review را بزنید. اپراتور خط را بررسی کند، مشتری Refresh status و Confirm this line را بزند. پس از بررسی نهایی Refresh status نسخه جدید را نشان می‌دهد.

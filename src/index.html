@@ -4,6 +4,29 @@
 <h1>Voice enquiries</h1>
 <p>Automated speech assistant · Synthetic tests only · No orders or stock promises. Callback queue is simulated. Audio proposals require desk review.</p>
 <label>Lab key <input id="key" type="password" autocomplete="off"></label> <button id="refresh">Review queue</button>
+<aside id="deadlines" hidden><strong>Follow-ups</strong>
+<button id="late"></button><button id="soon"></button><small id="checked" role="status"></small></aside>
+<details id="management"><summary>Management dashboard</summary>
+<p>Local demo · All enquiries by latest status</p>
+<button id="metrics">Refresh dashboard</button> <button id="export" disabled>Download summary CSV</button>
+<div id="totals" aria-live="polite"></div><div id="distribution"></div>
+<div id="mailbox" aria-live="polite"></div><small id="updated"></small>
+<div id="estimates"></div></details>
+<section aria-labelledby="queue-title"><h2 id="queue-title">Operator review</h2>
+<button id="invite">Create local guest demo</button>
+<a id="guestLink" hidden target="_blank" rel="noopener noreferrer">Open guest view · 30 minutes</a>
+<a id="portalLink" hidden target="_blank" rel="noopener noreferrer">Open isolated guest portal · This PC only</a>
+<button id="revoke" hidden>End guest access</button>
+<small id="inviteStatus" role="status"></small>
+<details id="access"><summary>Active guest invitations</summary>
+<button id="listInvites">Refresh invitations</button><div id="inviteRows"></div></details>
+<p id="summary"></p>
+<label>Find request <input id="queueSearch" type="search" placeholder="Tracking code, product, or status"></label>
+<label>Follow-up <select id="taskFilter"><option value="">All requests</option><option>Overdue</option><option>Unassigned</option><option>Sales</option><option>Technical</option><option>Service</option></select></label>
+<label>Gateway receipt <select id="receiptFilter"><option value="">All requests</option><option value="received">Saved P02 case</option><option value="local">Gateway only</option><option value="reconcile">Needs reconciliation</option></select></label>
+<label><input id="unverified" type="checkbox"> Unverified products or quantities only</label>
+<label>Status <select id="queueStatus"><option value="">All statuses</option><option value="callback">Needs human review</option><option value="audio_hold">Audio hold</option><option value="clarifying">Clarifying</option><option value="validated">Ready for caller confirmation</option><option value="confirmed">Caller confirmed</option><option value="verified">Desk verified</option><option value="approved_fixture">Fixture review complete</option><option value="cancelled">Cancelled</option></select></label>
+<p id="queueCount" aria-live="polite">Queue not loaded.</p><nav id="queuePages" aria-label="Request pages"></nav><div id="queue"></div></section>
 <section><h2>Request a quotation</h2>
 <p>Say “quote filter fifteen two each”. Choose filter fifteen, filter fifty or valve twenty. Quantities one, two, fifteen or fifty. WAV mono 16 kHz PCM16, max 12 seconds.</p>
 <fieldset><legend>Guided conversation</legend>
@@ -14,10 +37,12 @@
 </fieldset>
 <button id="mic">Start speaking</button> <button id="stop">Interrupt</button> <input type="file" id="file" accept=".wav">
 <p><input id="text" placeholder="quote F15 2 each"> <button id="draft">Read back</button> <button id="human">Human callback</button></p>
+<button id="cancelRequest" disabled>Cancel current request</button>
 <strong id="heard"></strong><p id="result" aria-live="polite">Ready for a synthetic enquiry.</p>
 <button id="sync">Check corrections</button> <button id="yes" disabled>Confirm displayed RFQ</button> <button id="reset">New enquiry</button>
 <audio id="sound" controls></audio></section>
-<div id="error" role="alert"></div><div id="queue"></div></main><script src="/ui.js"></script></html>
+<div id="error" role="alert"></div></main><script src="/wav.js"></script><script src="/ui.js"></script></html>
+
 
 
 

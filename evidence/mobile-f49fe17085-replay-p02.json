@@ -1,0 +1,47 @@
+{
+  "commit": "80a288a5e15f953ccd671db3d34a168335610a5e",
+  "mode": "LOCAL_LIVE isolated P02 ASGI E03",
+  "at": "2026-12-17T16:37:55.927745+00:00",
+  "ticket": "f49fe170-852e-5a49-a620-1931697d2f78",
+  "case": "ea7262bc26fa4aaf8495d8377d46852a",
+  "status": "hold",
+  "events": [
+    "intake"
+  ],
+  "classification": "rfq",
+  "counts": {
+    "cases": 13,
+    "sources": 13,
+    "orders": 0,
+    "outbox": 0
+  },
+  "errors": [
+    "ERP unavailable"
+  ],
+  "replay": "receipt cached",
+  "origin": "Synthetic mobile fixture, no hosted call, scripted sandbox roles",
+  "parsed_line": {
+    "part": "V20",
+    "qty": 2,
+    "unit": "each"
+  },
+  "events_gateway": [
+    "human",
+    "edit",
+    "confirm",
+    "verify",
+    "approve"
+  ],
+  "fields": {
+    "sku": "V20",
+    "date": null,
+    "unit": "each",
+    "intent": "RFQ",
+    "catalog": 1,
+    "quantity": 2
+  },
+  "before": 13,
+  "order": false,
+  "quote": false,
+  "cached_before": true
+}

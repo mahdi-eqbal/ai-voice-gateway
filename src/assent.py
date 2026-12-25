@@ -11,7 +11,9 @@ def build():
     np.savez('runtime/assent.npz',labels=[t for t,_ in pairs],frames=[f for _,f in pairs])
 
 def check(pcm):
-    from pocketsphinx import Decoder
+    if __package__:from .checked_speech import checked_decoder
+    else:from checked_speech import checked_decoder
+    Decoder=checked_decoder()
     d=Decoder(lm=None,fsgusefiller=True,bestpath=False,loglevel='ERROR')
     d.add_jsgf_string('answer','#JSGF V1.0; grammar answer; public <answer> = yes [correct] | no [incorrect] | not correct | incorrect | cancel | yesterday | do not confirm | please repeat | human;')
     d.activate_search('answer')

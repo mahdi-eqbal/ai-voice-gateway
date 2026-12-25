@@ -2,9 +2,13 @@
 import asyncio, io, json, time, wave, fractions
 from pathlib import Path
 from unittest.mock import patch
+import sys
+if __name__ == '__main__' and sys.argv[1:] == ['--isolated']:
+    if not (sys.flags.isolated and sys.flags.no_site):
+        raise SystemExit('Use python -I -S -B tests/rtc.py --isolated from outputs')
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'runtime/rtc-isolated/lib'))
 import aioice.ice, av, webrtcvad
 from aiortc import AudioStreamTrack, RTCConfiguration, RTCPeerConnection
-from check import api, evt
 
 def pcm(raw):
     with wave.open(io.BytesIO(raw)) as w:
@@ -61,7 +65,7 @@ async def segments(track, queue, outgoing):
                 voiced = quiet = 0
                 data = data[-6400:]
 
-async def run():
+async def run(isolated=False):
     left, right = [RTCPeerConnection(RTCConfiguration(iceServers=[])) for _ in range(2)]
     caller, agent = Line(), Line()
     left.addTrack(caller)
@@ -84,6 +88,22 @@ async def run():
         assert left.connectionState == right.connectionState == 'connected'
         await asyncio.sleep(.5)
         assert inbound.empty() and replies.empty()
+        if isolated:
+            sample=pcm(Path('runtime/dialog0.wav').read_bytes())
+            caller.pending.extend(sample)
+            first=await asyncio.wait_for(inbound.get(),8)
+            assert len(pcm(first))>3200
+            agent.pending.extend(sample)
+            response=await asyncio.wait_for(replies.get(),8)
+            assert len(pcm(response))>3200
+            agent.pending.extend(sample*3)
+            await asyncio.sleep(.4)
+            caller.pending.extend(sample)
+            await asyncio.wait_for(inbound.get(),8)
+            assert agent.interruptions==1 and not agent.pending
+            print('PASS loopback only, two-way synthetic audio, VAD and interruption')
+            return
+        from check import api, evt
         state = None
         for i,(_,expected) in enumerate(json.loads(Path('fixtures/dialog.json').read_text())[:4]):
             if i == 3:
@@ -131,4 +151,6 @@ if __name__ == '__main__':
     def read_flight(connection, size):
         return original(connection, max(size, 65535))
     with patch.object(SSL.Connection,'bio_read',read_flight), patch.object(aioice.ice,'get_host_addresses',return_value=['127.0.0.1']):
-        asyncio.run(run(),loop_factory=asyncio.SelectorEventLoop)
+        if not __debug__ or sys.argv[1:] not in ([],['--isolated']):
+            raise SystemExit('Use normal Python with optional --isolated')
+        asyncio.run(run(bool(sys.argv[1:])),loop_factory=asyncio.SelectorEventLoop)

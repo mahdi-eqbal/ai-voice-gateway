@@ -1,7 +1,6 @@
 import io, wave, json, ctypes as c, audioop, sys
 from pathlib import Path
 
-import espeakng_loader as loader
 
 catalog=json.loads(Path('fixtures/catalog.json').read_text())
 numbers={1:'one',2:'two',15:'fifteen',50:'fifty'}
@@ -21,6 +20,7 @@ def speak(text,voice=b'en-us'):
     global _engine
     with _synth_lock:
         if _engine is None:
+            import espeakng_loader as loader
             lib=loader.load_library()
             lib.espeak_Initialize.argtypes=[c.c_int,c.c_int,c.c_char_p,c.c_int]
             lib.espeak_SetVoiceByName.argtypes=[c.c_char_p]
@@ -59,8 +59,41 @@ grammar conversation;
 <num> = one | two | fifteen | fifty;
 public <turn> = human | yes | no | cancel | start again | quote filter | quote valve
  | [quote | change product to] <sku> [<num> each]
- | [change quantity to] <num> each | <num> (box | boxes | dozen) | zero each;
+ | [change quantity to] (<num> | zero | three | five | sixteen | sixty | ten | fourteen) each
+ | <num> (box | boxes | dozen);
 """
+def guarded_grammar(grammar):
+    # Competing rejection paths let the decoder hear common near misses.
+    return grammar.rstrip()[:-1]+""" | [quote | change product to]
+        (filter (ten | sixteen | sixty | fourteen | twenty) | valve (fifteen | fifty | twelve)
+        | (pump | fan | motor) [fifteen | fifty | twenty])
+        [(one | two | fifteen | fifty) each];"""
+
+def quantity_hint(raw, guided=False):
+    """Untrusted suggestion for explicit manual selection only."""
+    with wave.open(io.BytesIO(raw)) as w:
+        if w.getparams()[:3]!=(1,2,16000) or not 3200<=w.getnframes()<=128000:
+            return None
+        pcm=w.readframes(w.getnframes())
+        if len(pcm)!=2*w.getnframes() or audioop.rms(pcm,2)<100:
+            return None
+    if __package__:from .checked_speech import checked_decoder
+    else:from checked_speech import checked_decoder
+    Decoder=checked_decoder()
+    decoder=Decoder(lm=None,loglevel='ERROR')
+    decoder.add_jsgf_string('units',guarded_grammar(DIALOG))
+    decoder.activate_search('units')
+    decoder.start_utt()
+    decoder.process_raw(pcm,False,True)
+    decoder.end_utt()
+    hyp=decoder.hyp()
+    if not hyp:
+        return None
+    phrase=hyp.hypstr.removeprefix('change quantity to ')
+    if guided:
+        return hyp.hypstr
+    return next((n for n,word in numbers.items() if phrase in (word,word+' each')),None)
+
 def decode(raw,dialog=False,readback=False):
     if len(raw)>384044: raise ValueError('limit')
     with wave.open(io.BytesIO(raw)) as w:
@@ -68,9 +101,11 @@ def decode(raw,dialog=False,readback=False):
         if w.getparams()[:3]!=(1,2,16000) or not 3200<=n<=192000: raise ValueError('format')
         pcm=w.readframes(n)
         if len(pcm)!=2*n: raise ValueError('truncated')
-    from pocketsphinx import Decoder
+    if __package__:from .checked_speech import checked_decoder
+    else:from checked_speech import checked_decoder
+    Decoder=checked_decoder()
     d=Decoder(fsgusefiller=dialog,bestpath=not dialog,lm=None,loglevel='ERROR')
-    d.add_jsgf_string('desk',DIALOG if dialog else BASE)
+    d.add_jsgf_string('desk',guarded_grammar(DIALOG) if dialog else BASE)
     d.activate_search('desk')
     d.start_utt()
     d.process_raw(pcm,False,True)
@@ -79,10 +114,15 @@ def decode(raw,dialog=False,readback=False):
     text=phrases.get(heard,heard)
     decision='grammar'
     original=heard
+    evidence=False
+    candidate=''
+    similarity=gap=0
     if dialog and Path('runtime/dialog.npz').exists():
         if __package__:from .acoustic import score
         else:from acoustic import score
         candidate,similarity,gap=score(pcm,'dialog')
+        evidence=similarity>=.89 and (original==candidate or (
+            {original,candidate}=={'filter fifteen','filter fifty'} and gap<.03))
         # A template alone cannot assert assent. Avoid flipping a close SKU pair.
         close_sku=original.startswith('filter ') and candidate.startswith('filter ') and gap<.03
         if candidate=='cancel' and similarity>=.74 and gap>.07:
@@ -98,12 +138,29 @@ def decode(raw,dialog=False,readback=False):
         if __package__:from .acoustic import score
         else:from acoustic import score
         candidate,similarity,gap=score(pcm)
+        evidence=bool(candidate and similarity>=.89 and phrases.get(original)==candidate)
         if not candidate or similarity<.84:
             text=''
             decision='abstain'
         elif gap>=.002:
             text=candidate
             decision='spectral'
+    product_words={'filter','valve','pump','fan','motor','product'}
+    product=bool(product_words.intersection((original+' '+heard+' '+text).split()))
+    if dialog and original in ('quote filter','quote valve') and heard==original:
+        product=False
+    if product and not evidence and heard!='cancel':
+        return dict(reason='catalog_unverified',heard='',grammar='',text='',
+                    decision='operator',seconds=n/16000,words=[])
+    if dialog and heard!='cancel' and not product:
+        # A constrained recognizer can substitute an allowed number for an unknown one.
+        def amount(t):
+            return t.startswith('change quantity') or t.endswith((' each',' box',' boxes',' dozen'))
+        if amount(original) or amount(heard):
+            valid={prefix+w+' each' for w in numbers.values() for prefix in ('','change quantity to ')}
+            if original not in valid or original!=candidate or similarity<.89 or gap<.008:
+                return dict(reason='quantity_unverified',heard='',grammar='',text='',
+                            decision='operator',seconds=n/16000,words=[])
     reason=''
     if readback and Path('runtime/assent.npz').exists() and heard!='cancel':
         if __package__:from .assent import check
@@ -130,7 +187,9 @@ def decode(raw,dialog=False,readback=False):
                 words=[[s.word,s.start_frame,s.end_frame] for s in (d.seg() or [])] if original and heard==original else [])
 
 if __name__=='__main__':
-    if sys.argv[1]=='tts': sys.stdout.buffer.write(speak(sys.stdin.read()))
+    if sys.argv[1]=='guided': print(json.dumps(quantity_hint(sys.stdin.buffer.read(256045),True)))
+    elif sys.argv[1]=='units': print(json.dumps(quantity_hint(sys.stdin.buffer.read(256045))))
+    elif sys.argv[1]=='tts': sys.stdout.buffer.write(speak(sys.stdin.read()))
     else: print(json.dumps(decode(sys.stdin.buffer.read(384045),sys.argv[1] in ('dialog','readback'),sys.argv[1]=='readback')))
 
 

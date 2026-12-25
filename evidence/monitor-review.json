@@ -1,0 +1,9 @@
+{
+  "input": "synthetic monitor events",
+  "remote_call": false,
+  "negative_cases": 9,
+  "gateway": "local FIXTURE",
+  "replay_revision": 1,
+  "status": "callback",
+  "p02_sent": false
+}

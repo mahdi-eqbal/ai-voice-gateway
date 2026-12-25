@@ -1,0 +1,101 @@
+{
+  "non_silent_bytes": 393600,
+  "turns": 12,
+  "mismatches": [
+    "user_count_6"
+  ],
+  "markers": [
+    {
+      "role": "user",
+      "words": 7,
+      "catalog_terms": [
+        "quote",
+        "filter"
+      ]
+    },
+    {
+      "role": "agent",
+      "words": 8,
+      "catalog_terms": [
+        "filter",
+        "15",
+        "50"
+      ]
+    },
+    {
+      "role": "user",
+      "words": 5,
+      "catalog_terms": [
+        "filter",
+        "15"
+      ]
+    },
+    {
+      "role": "agent",
+      "words": 9,
+      "catalog_terms": [
+        "units",
+        "filter",
+        "15"
+      ]
+    },
+    {
+      "role": "user",
+      "words": 4,
+      "catalog_terms": [
+        "15",
+        "units"
+      ]
+    },
+    {
+      "role": "agent",
+      "words": 10,
+      "catalog_terms": [
+        "15",
+        "units",
+        "filter",
+        "15"
+      ]
+    },
+    {
+      "role": "user",
+      "words": 7,
+      "catalog_terms": [
+        "quantity",
+        "50",
+        "units"
+      ]
+    },
+    {
+      "role": "agent",
+      "words": 8,
+      "catalog_terms": [
+        "50",
+        "units",
+        "filter",
+        "15"
+      ]
+    },
+    {
+      "role": "user",
+      "words": 4,
+      "catalog_terms": []
+    },
+    {
+      "role": "agent",
+      "words": 1,
+      "catalog_terms": []
+    },
+    {
+      "role": "user",
+      "words": 6,
+      "catalog_terms": []
+    },
+    {
+      "role": "agent",
+      "words": 4,
+      "catalog_terms": []
+    }
+  ],
+  "gateway": "blocked"
+}

@@ -1,0 +1,90 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Fenmere · Voice desk</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:3vw 6vw 40px;max-width:1240px;background:#f6f5ef;color:#103d37;font:16px/1.5 system-ui}
+header,nav,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:18px;border-bottom:1px solid #bed1c9}header b{font: bold 27px Georgia;letter-spacing:-1px}
+small,dt{font:600 12px system-ui;letter-spacing:1.4px;text-transform:uppercase}
+h1{font:normal clamp(34px,5vw,64px)/1.1 Georgia;margin:36px 0 12px;letter-spacing:-1px}
+p{margin:10px 0 20px}button,a{font:600 15px system-ui;color:inherit;cursor:pointer}
+button{border:1px solid #a4bab2;background:transparent;border-radius:10px;padding:12px 16px}
+button:hover{background:#e3ede6}button[aria-pressed=true],#next{background:#124d43;color:white;border-color:#124d43}
+button:focus-visible,a:focus-visible{outline:3px solid #d68824;outline-offset:3px}
+nav{justify-content:flex-start;margin:26px 0 16px}
+main{display:grid;grid-template-columns:1.6fr 1fr;border-radius:21px;overflow:hidden;background:white;box-shadow:0 12px 40px #113f3410}
+article,aside{padding:clamp(18px,3vw,40px);min-width:0}
+aside{background:#103e39;color:white}aside small,dt{color:#b6daca}
+progress{accent-color:#257968;width:100px;height:9px}
+blockquote{font:normal 27px/1.3 Georgia;margin:20px 0 14px}
+audio{width:100%;height:44px}h2{font-size:21px;line-height:1.3;margin:26px 0 10px}
+dl{margin:15px 0}dt{padding-top:15px;border-top:1px solid #ffffff36}dd{margin:4px 0 17px;font-size:20px}
+#status{color:#f9da95}#note{font-size:14px;color:#d6e9e0}footer{font-size:14px;margin-top:24px}
+@media(max-width:750px){main{grid-template-columns:1fr}nav{gap:6px}button{padding:10px;font-size:14px}body{padding:16px}}
+</style>
+<header><b>Fenmere</b><small>HVAC / Quote desk</small><span>Offline demonstration</span></header>
+<h1>From a call to a clear request</h1>
+<p>Play the sample enquiry. Listen for the change from 15 to 50 units and check that the filter stays F15.</p>
+<details><summary>How to present this demo · 3 minutes</summary>
+<p><b>Quantity correction</b> · Play each clip and advance. Check the revised quantity, then see why the desk holds the request when the business system is unavailable.</p>
+<p><b>Unknown product</b> · Listen for the item outside the catalogue. The desk asks for help instead of guessing.</p>
+<p><b>Missed transfer</b> · Assign the follow-up, inspect the activity and cancel the enquiry. Use Start over to reset.</p>
+<p>Private mobile trial · With a separate invitation, say “Filter fifteen”, then “Fifty each”. Check the read-back before saying “Yes”. Tap to send for operator review. This offline playback uses fictional data and needs no microphone.</p>
+</details>
+<nav aria-label="Scenario"><button id="normal">Quantity correction</button><button id="unknown">Unknown product</button><button id="phone">Missed transfer</button><button id="reset">Start over</button></nav>
+<main><article>
+<div class="bar"><small id="step"></small><progress id="progress" max="5" aria-label="Call progress"></progress></div>
+<div id="voice"><blockquote id="quote"></blockquote><audio id="audio" controls preload="metadata" aria-label="Synthetic caller"></audio></div>
+<div aria-live="polite"><h2 id="heading"></h2><p id="message"></p></div>
+<div class="bar"><button id="next"></button><button id="cancel">Cancel enquiry</button></div></article>
+<aside aria-live="polite"><small>Request summary</small><dl><dt>Catalogue item</dt><dd id="product"></dd><dt>Quantity</dt><dd id="qty"></dd><dt>Desk status</dt><dd id="status"></dd></dl><div id="note"></div></aside></main>
+<footer><span>Scripted playback · No live pricing, stock or submission</span><a href="Fenmere-brief.pdf" target="_blank" rel="noopener">Open the sample results PDF ↗</a></footer>
+<script>
+const clips=__AUDIO__
+const stages=[
+['Quote filter.','Which filter do you need?','Two filters match. The desk waits for the model before asking for a quantity.','Not selected','Not specified','Clarify product','Hear the model'],
+['Filter fifteen.','How many units?','F15 identifies the filter. The number in the model name does not set the quantity.','F15 · Filter fifteen','Not specified','Clarify quantity','Hear the quantity'],
+['Fifteen each.','15 units of filter F15. Is that correct?','The caller can still change the request before review.','F15 · Filter fifteen','15 units','Awaiting confirmation','Hear the correction'],
+['Change quantity to fifty each.','50 units of filter F15. Is that correct?','Only the quantity changed. The earlier read-back is no longer valid.','F15 · Filter fifteen','50 units','New confirmation needed','Hear confirmation'],
+['Yes.','Ready for operator review','The caller confirmed the revised line. An operator must review it before any further action.','F15 · Filter fifteen','50 units','Awaiting review','Show sample outcome'],
+['','Held for review','In the recorded sandbox example, P02 held one intake because ERP was unavailable. No order was created.','F15 · Filter fifteen','50 units','HOLD · 0 orders',''],
+['Pump twenty.','A person needs to check this item','The product is outside the sample catalogue. The desk asks for clarification and leaves the line unverified.','No verified match','Not verified','Operator callback needed',''],
+['','Enquiry cancelled','Review stops. No further action is scheduled for this example.','No active request','—','Cancelled',''],
+['','The transfer did not connect','The caller could not reach a specialist. The desk keeps the enquiry open without guessing a product or quantity.','No verified match','Not verified','Callback needed','Assign to Technical'],
+['','Technical owns the follow-up','The operator sets a reminder for 15 minutes from now. The team needs to verify the item before preparing a quote.','No verified match','Not verified','Technical · Due in 15 min','View activity'],
+['','Follow-up activity','Transfer failed → Callback requested → Technical assigned. Cancelling the enquiry removes the active reminder.','No verified match','Not verified','Technical · Due in 15 min','']]
+const el=id=>document.getElementById(id)
+let index=0,branch=0
+function show(i){
+ index=i
+ const a=el('audio');a.pause();a.removeAttribute('src')
+ if(clips[i])a.src=clips[i]
+ a.load();el('voice').hidden=!clips[i]
+ for(const [n,id] of ['quote','heading','message','product','qty','status','next'].entries())el(id).textContent=stages[i][n]
+ el('next').hidden=!stages[i][6]
+ el('cancel').hidden=i===5||i===7
+ el('note').textContent=i===5?'Historical example · 18 Dec 2026 · f0fceabd8a':i===7?'No order placed.':'Sample catalogue · Stock and price unavailable.'
+ el('step').textContent=i<5?'Caller · '+(i+1)+' of 5':i===6?'Caller · Unknown item':i===7?'Stopped':'Sample result'
+ el('progress').value=i<5?i+1:5
+ el('normal').setAttribute('aria-pressed',branch===0)
+ el('unknown').setAttribute('aria-pressed',branch===6)
+ el('phone').setAttribute('aria-pressed',branch===8)
+ if(branch===8){
+   el('note').textContent='Phone simulation · No calls or messages sent.'
+   if(i===7){
+     el('message').textContent='The reminder is cleared. The activity history ends with cancellation.'
+   }else{
+     el('step').textContent='Operator · '+(i-7)+' of 3'
+     el('progress').value=(i-7)*5/3
+   }
+ }
+}
+el('phone').onclick=()=>show(branch=8)
+el('normal').onclick=()=>show(branch=0)
+el('unknown').onclick=()=>show(branch=6)
+el('reset').onclick=()=>show(branch=0)
+el('cancel').onclick=()=>show(7)
+el('next').onclick=()=>{if(index<5||index===8||index===9)show(index+1)}
+show(0)
+</script></html>

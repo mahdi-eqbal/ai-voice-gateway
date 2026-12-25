@@ -1,0 +1,10 @@
+{
+  "attempts": 17,
+  "verified_hold": 17,
+  "orders": 0,
+  "outbox": 0,
+  "issues": [],
+  "passed": true,
+  "at": "2026-12-20T09:00:49.316440+00:00",
+  "scope": "Gateway ledger to isolated P02, read only"
+}

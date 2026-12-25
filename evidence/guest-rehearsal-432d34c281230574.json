@@ -1,0 +1,18 @@
+{
+  "build": "fenmere-432d34c281230574",
+  "utc": "2026-12-20T16:06:47.9872264Z",
+  "mode": "FIXTURE",
+  "observer": "automated",
+  "test": "tests/guest_demo.cjs --rehearsal",
+  "passed": [
+    "guest mobile sample",
+    "desk correction F15 15 to 50",
+    "stale confirmation rejected",
+    "fresh confirmation",
+    "cancelled before verification",
+    "closed on desk",
+    "invitation revoked"
+  ],
+  "operator_seconds": null,
+  "authorises_release": false
+}

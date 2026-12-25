@@ -32,3 +32,4 @@ retell-input.json records local synthetic Chrome input energy windows only. No v
 retell-input-default.json uses Chrome default audio constraints. Reproduce with node tests/retell_input.cjs --defaults. Measures activity only.
 retell-first.json is the first hosted call observation. tests/retell_correction.py checks local logic independently.
 retell-comparison.json covers hosted calls 2 and 3. retell-review.json manual projection. retell-ingress.json signed local ASGI replay. rfq-fixture-p02.json independent scripted approval, isolated P02 hold.
+retell-webhook-rehearsal.json records the 422 panel probe, zero queue delta, expired temporary tunnel, local test status and review-only synthetic audio digest. It does not show a live voice-to-Gateway success.

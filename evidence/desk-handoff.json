@@ -1,0 +1,39 @@
+{
+  "ticket": "1ef2cf46-f316-4081-af88-8107e3e524f1",
+  "mode": "synthetic browser",
+  "events": [
+    [
+      "caller",
+      "draft",
+      "callback",
+      "2026-12-20 13:57:51.362531+00:00"
+    ],
+    [
+      "desk",
+      "ack",
+      "acknowledged",
+      "2026-12-20 13:57:51.644586+00:00"
+    ],
+    [
+      "desk",
+      "edit",
+      "validated",
+      "2026-12-20 13:57:51.858923+00:00"
+    ],
+    [
+      "caller",
+      "cancel",
+      "cancelled",
+      "2026-12-20 13:57:52.200758+00:00"
+    ]
+  ],
+  "p02_attempts_for_ticket": 0,
+  "prior_receipts": {
+    "attempts": 17,
+    "verified_hold": 17,
+    "orders": 0,
+    "outbox": 0,
+    "issues": [],
+    "passed": true
+  }
+}

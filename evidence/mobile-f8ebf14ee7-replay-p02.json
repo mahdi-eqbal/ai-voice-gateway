@@ -1,0 +1,47 @@
+{
+  "commit": "80a288a5e15f953ccd671db3d34a168335610a5e",
+  "mode": "LOCAL_LIVE isolated P02 ASGI E03",
+  "at": "2026-12-17T13:27:12.338305+00:00",
+  "ticket": "f8ebf14e-e7f0-55ef-b7f9-67ddc4c49505",
+  "case": "b849835c32614f048a56bd253b955f3f",
+  "status": "hold",
+  "events": [
+    "intake"
+  ],
+  "classification": "rfq",
+  "counts": {
+    "cases": 12,
+    "sources": 12,
+    "orders": 0,
+    "outbox": 0
+  },
+  "errors": [
+    "ERP unavailable"
+  ],
+  "replay": "receipt cached",
+  "origin": "Vapi mobile voice, owner-confirmed practice data, scripted sandbox roles",
+  "parsed_line": {
+    "part": "F15",
+    "qty": 50,
+    "unit": "each"
+  },
+  "events_gateway": [
+    "human",
+    "edit",
+    "confirm",
+    "verify",
+    "approve"
+  ],
+  "fields": {
+    "sku": "F15",
+    "date": null,
+    "unit": "each",
+    "intent": "RFQ",
+    "catalog": 1,
+    "quantity": 50
+  },
+  "before": 12,
+  "order": false,
+  "quote": false,
+  "cached_before": true
+}

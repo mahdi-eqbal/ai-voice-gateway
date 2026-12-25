@@ -1,0 +1,44 @@
+{
+  "commit": "80a288a5e15f953ccd671db3d34a168335610a5e",
+  "mode": "LOCAL_LIVE ASGI TestClient, synthetic, DB routing override",
+  "at": "2026-12-18T07:58:48.137802+00:00",
+  "ticket": "69c171f0-7a83-53e3-af96-de2ba0840fe6",
+  "case": "90b744b86866462b914551f823f68e74",
+  "status": "hold",
+  "events": [
+    "intake"
+  ],
+  "classification": "rfq",
+  "counts": {
+    "cases": 16,
+    "sources": 16,
+    "orders": 0,
+    "outbox": 0
+  },
+  "errors": [
+    "ERP unavailable"
+  ],
+  "replay": "receipt cached",
+  "origin": "Retell Monitor synthetic voice, automated sandbox roles only",
+  "parsed_line": {
+    "part": "F15",
+    "qty": 50,
+    "unit": "each"
+  },
+  "events_gateway": [
+    "human",
+    "edit",
+    "confirm",
+    "verify",
+    "approve"
+  ],
+  "fields": {
+    "sku": "F15",
+    "date": null,
+    "unit": "each",
+    "intent": "RFQ",
+    "catalog": 1,
+    "quantity": 50
+  },
+  "cached_before": false
+}

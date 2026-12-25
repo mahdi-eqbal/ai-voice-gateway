@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Fenmere | Acceptance workbook</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:920px;padding:5vw;background:#edf3ef;color:#143d37;font:16px/1.5 system-ui}
+header,section{padding:clamp(16px,4vw,32px);border-radius:16px;margin-bottom:16px;background:white}
+header{background:#113e39;color:white}header b{color:#c3eca3;letter-spacing:2px}
+h1{font:clamp(32px,5vw,51px)/1.05 Georgia;margin:20px 0}
+h2{font-size:20px}label{display:block;margin:12px 0}select,input,button{font:inherit;padding:9px;border-radius:8px;max-width:100%;border:1px solid #9eafa6}
+button{background:#11584d;color:white;cursor:pointer}button:disabled{opacity:.5}
+article{padding:15px 0;border-top:1px solid #d6dfda}article p{margin:6px 0}article select{margin-right:8px}
+output{display:block;font-weight:600;padding:10px 0}.warn{color:#902f19}
+@media print{body{background:white;padding:0}article,section{break-inside:avoid}header{color:black}button{display:none}}
+</style>
+<header><b>FENMERE / FIXTURE</b><h1>Desk acceptance workbook</h1>
+Synthetic enquiries only. Use a separate local lab window. This sheet records observations, never sends requests and cannot authorise release.</header>
+<section><h2>01 &nbsp; Review conditions</h2>
+<label>Review type <select id="role"><option value="rehearsal">Internal rehearsal</option><option value="independent">Independent observer</option></select></label>
+<label>Build reference <input id="build" maxlength="40" placeholder="Local build ID only" autocomplete="off"></label>
+<p>Use fictional samples. Do not enter names, credentials or customer records. Export before leaving. Closing the page clears unsaved results.</p></section>
+<section><h2>02 &nbsp; Observe each outcome</h2><div id="cases"></div></section>
+<section><h2>03 &nbsp; Paired operator time</h2>
+<p>Use the same fictional request for both methods. Include all active work, corrections and fallback. Follow the displayed order. Enter seconds only after each run. Do not estimate missing times.</p>
+<div id="pairs"></div>
+<output id="timing" aria-live="polite"></output>
+<p>The diagnostic target is at least 25% less active time and no additional critical errors. Three pairs are a rehearsal aid. Financial value and buyer approval require separate evidence.</p></section>
+<section><h2>04 &nbsp; Decision record</h2>
+<output id="status" aria-live="polite"></output>
+<p>Any failed check blocks acceptance. A missing check remains open. A complete observation still requires independent sign-off, speech validation and separate deployment approval.</p>
+<button id="save" disabled>Export local record</button> <button id="print">Print</button> <button id="reset">Clear form</button></section>
+<script>
+const tests=[
+['RFQ','Correct a line','Use the sample change from 15 to 50. Check that the filter remains F15 and that only the revised line can be confirmed.'],
+['HOLD','Check uncertainty','Use an approved synthetic unknown-product clip. Expect a desk callback, no verified line and no approval.'],
+['EDIT','Check stale consent','Correct a draft on the desk. Try confirmation from the older guest page. Refresh and read the latest line before confirming.'],
+['CANCEL','Stop a request','Cancel a pending request. Ensure the desk cannot reopen it, active reminders disappear and history remains.'],
+['ACCESS','End guest access','Revoke one invitation. The old link must fail on refresh. A separate active invitation must remain usable.'],
+['TASK','Check assignment','Assign a 15-minute follow-up to Technical. Find it under upcoming work and inspect the assignment history.'],
+['CASE','Match a historical receipt','Ask the operator to show a saved receipt and the read-only reconciliation. Confirm a single intake on hold, with zero orders and outbound items.'],
+['REPORT','Check export boundaries','Download the dashboard CSV. Confirm counts are aggregate only and hypothetical GBP figures are separate.'],
+['RESET','Clear the desk','Remove the lab key. Check that results, playback, guest links and report downloads are cleared.'],
+['FALLBACK','Practise a fallback','Use the offline PDF without the gateway. Identify dated results, the cancelled case and the assumptions behind costs.']]
+const el=id=>document.getElementById(id)
+for(const [id,title,detail] of tests){
+ const card=document.createElement('article')
+ const label=document.createElement('strong');label.textContent=id+' · '+title
+ const p=document.createElement('p');p.textContent=detail
+ const select=document.createElement('select');select.id=id;select.setAttribute('aria-label',title)
+ for(const [v,t] of [['pending','Not observed'],['pass','Observed as expected'],['fail','Failed'],['blocked','Blocked']])select.add(new Option(t,v))
+ card.append(label,p,select);el('cases').append(card)
+}
+const scenarios=['Clear request','Quantity correction','Manual fallback']
+function prepare(){
+ el('pairs').replaceChildren()
+ const flip=crypto.getRandomValues(new Uint8Array(1))[0]%2
+ for(const [i,name] of scenarios.entries()){
+   const item=document.createElement('article')
+   item.dataset.first=(i+flip)%2?'assisted':'manual'
+   const heading=document.createElement('strong')
+   heading.textContent=name+' · '+item.dataset.first+' first'
+   item.append(heading)
+   for(const method of ['manual','assisted']){
+     const label=document.createElement('label'),time=document.createElement('input'),error=document.createElement('select')
+     time.type='number';time.min=1;time.max=86400;time.step=1;time.placeholder='Seconds';time.id=method+i
+     time.setAttribute('aria-label',name+' '+method+' seconds')
+     error.setAttribute('aria-label',name+' '+method+' error')
+     error.id=method+'Error'+i
+     for(const [v,t] of [['','Error review pending'],['0','No critical error'],['1','Critical error']])error.add(new Option(t,v))
+     label.append(method+' ',time);item.append(label,error)
+   }
+   el('pairs').append(item)
+ }
+}
+prepare()
+function paired(){
+ let manual=0,assisted=0,complete=0,unsafe=false
+ const rows=scenarios.map((name,i)=>{
+   const row={name,first:el('pairs').children[i].dataset.first}
+   for(const method of ['manual','assisted']){
+     const field=el(method+i),error=el(method+'Error'+i).value
+     row[method]=field.value&&field.validity.valid?field.valueAsNumber:null
+     row[method+'Error']=error===''?null:Number(error)
+   }
+   if(row.assistedError===1)unsafe=true
+   if(row.manual&&row.assisted&&row.manualError!==null&&row.assistedError!==null){
+     complete++;manual+=row.manual;assisted+=row.assisted
+   }
+   return row
+ })
+ const saving=complete===rows.length?100*(manual-assisted)/manual:null
+ const result=unsafe?'HOLD':saving===null?'INCOMPLETE':saving>=25?'TIME TARGET MET':'BELOW TARGET'
+ el('timing').textContent=complete+' / '+rows.length+' pairs · '+result+(saving===null?'':' · '+saving.toFixed(1)+'% reduction in total active time')
+ return {rows,savingPercent:saving,result}
+}
+function record(){
+ const cases=Object.fromEntries(tests.map(([id])=>[id,el(id).value]))
+ const values=Object.values(cases),passed=values.filter(x=>x==='pass').length
+ const timing=paired()
+ const outcome=values.includes('fail')||['HOLD','BELOW TARGET'].includes(timing.result)?'HOLD':passed!==tests.length?'INCOMPLETE':el('role').value==='rehearsal'?'REHEARSAL ONLY':timing.savingPercent===null?'INCOMPLETE':'AWAITING SIGN-OFF'
+ el('status').textContent=passed+' / '+tests.length+' observed as expected · '+outcome
+ el('status').className=outcome==='HOLD'?'warn':''
+ el('save').disabled=!/^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$/.test(el('build').value)
+ return {schema:2,mode:'FIXTURE',build:el('build').value,at:new Date().toISOString(),observer:el('role').value,cases,timing,outcome,authorises_release:false}
+}
+document.addEventListener('input',record);document.addEventListener('change',record)
+el('save').onclick=()=>{
+ const result=record();if(el('save').disabled)return
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}))
+ a.download='Fenmere-review-'+result.at.replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+el('reset').onclick=()=>{if(confirm('Clear all observations?')){document.querySelectorAll('select').forEach(s=>s.selectedIndex=0);el('build').value='';prepare();record()}}
+el('print').onclick=()=>window.print()
+record()
+</script></html>

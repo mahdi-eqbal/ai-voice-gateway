@@ -1,0 +1,20 @@
+{
+  "mode": "LOCAL_LIVE Chrome synthetic microphone only",
+  "activeSeconds": [
+    4,
+    5,
+    14,
+    15,
+    23,
+    24,
+    33,
+    34,
+    35,
+    48,
+    49,
+    50,
+    51
+  ],
+  "ended": true,
+  "sha256": "297361c16d0fe928e14cea3050aa31a40333a927c7f324af906034042e222689"
+}

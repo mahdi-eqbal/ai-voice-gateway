@@ -1,0 +1,662 @@
+{
+  "packages": [
+    {
+      "folder": ".deps",
+      "folder_version": "0.8.0",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "0.8.0",
+      "name": "annotated-types"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "4.16.0",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "4.16.0",
+      "name": "anyio"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "2026.11.20",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "2026.11.20",
+      "name": "certifi"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "2.1.1",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "2.1.1",
+      "name": "cffi"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "8.5.1",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "8.5.1",
+      "name": "click"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "0.7.1",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "0.7.1",
+      "name": "defusedxml"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "0.2.4",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "0.2.4",
+      "name": "espeakng-loader"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "0.115.12",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "0.115.12",
+      "name": "fastapi"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "0.20",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "0.20",
+      "name": "fasteners"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "3.5.6",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "3.5.6",
+      "name": "greenlet"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "0.16.0",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "0.16.0",
+      "name": "h11"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "1.0.9",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "1.0.9",
+      "name": "httpcore"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "0.28.1",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "0.28.1",
+      "name": "httpx"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "3.22",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "3.22",
+      "name": "idna"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "0.1.4",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "0.1.4",
+      "name": "pgserver"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "4.15.1",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "4.15.1",
+      "name": "platformdirs"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "1.51.0",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "1.51.0",
+      "name": "playwright"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "5.0.4",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "5.0.4",
+      "name": "pocketsphinx"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "7.2.2",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "7.2.2",
+      "name": "psutil"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "3.2.9",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "3.2.9",
+      "name": "psycopg"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "3.2.9",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "3.2.9",
+      "name": "psycopg-binary"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "3.12",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "3.12",
+      "name": "pycparser"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "2.14.4",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "2.14.4",
+      "name": "pydantic"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "2.50.5",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "2.50.5",
+      "name": "pydantic-core"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "12.1.1",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "12.1.1",
+      "name": "pyee"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "0.5.2",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "0.5.2",
+      "name": "sounddevice"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "0.46.2",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "0.46.2",
+      "name": "starlette"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "4.16.0",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "4.16.0",
+      "name": "typing-extensions"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "0.4.5",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "0.4.5",
+      "name": "typing-inspection"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "2026.6",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "2026.6",
+      "name": "tzdata"
+    },
+    {
+      "folder": ".deps",
+      "folder_version": "0.34.2",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "0.34.2",
+      "name": "uvicorn"
+    },
+    {
+      "folder": "bundled-python",
+      "installed": "0.8.0",
+      "license_metadata": "MIT",
+      "lock": "0.8.0",
+      "name": "annotated-types"
+    },
+    {
+      "folder": "bundled-python",
+      "installed": "2026.10.19",
+      "license_metadata": "MPL-2.0",
+      "lock": "2026.11.20",
+      "name": "certifi"
+    },
+    {
+      "folder": "bundled-python",
+      "installed": "2.1.1",
+      "license_metadata": "MIT-0",
+      "lock": "2.1.1",
+      "name": "cffi"
+    },
+    {
+      "folder": "bundled-python",
+      "installed": "2.3.5",
+      "license_metadata": "See package licence file",
+      "lock": "2.3.5",
+      "name": "numpy"
+    },
+    {
+      "folder": "bundled-python",
+      "installed": "3.1.5",
+      "license_metadata": "MIT",
+      "lock": "3.1.5",
+      "name": "openpyxl"
+    },
+    {
+      "folder": "bundled-python",
+      "installed": "13.0.0",
+      "license_metadata": "MIT-CMU",
+      "lock": "13.0.0",
+      "name": "pillow"
+    },
+    {
+      "folder": "bundled-python",
+      "installed": "3.12",
+      "license_metadata": "BSD-3-Clause",
+      "lock": "3.12",
+      "name": "pycparser"
+    },
+    {
+      "folder": "bundled-python",
+      "installed": "2.14.3",
+      "license_metadata": "MIT",
+      "lock": "2.14.4",
+      "name": "pydantic"
+    },
+    {
+      "folder": "bundled-python",
+      "installed": "2.50.4",
+      "license_metadata": "MIT",
+      "lock": "2.50.5",
+      "name": "pydantic-core"
+    },
+    {
+      "folder": "bundled-python",
+      "installed": "6.21.4",
+      "license_metadata": "BSD-3-Clause",
+      "lock": "6.21.4",
+      "name": "pypdf"
+    },
+    {
+      "folder": "bundled-python",
+      "installed": "4.4.10",
+      "license_metadata": "BSD license (see license.txt for details), Copyright (c) 2000-2025, ReportLab Inc.",
+      "lock": "4.4.10",
+      "name": "reportlab"
+    },
+    {
+      "folder": "bundled-python",
+      "installed": "4.16.0",
+      "license_metadata": "PSF-2.0",
+      "lock": "4.16.0",
+      "name": "typing-extensions"
+    },
+    {
+      "folder": "bundled-python",
+      "installed": "0.4.5",
+      "license_metadata": "MIT",
+      "lock": "0.4.5",
+      "name": "typing-inspection"
+    },
+    {
+      "folder": "bundled-python",
+      "installed": "2026.6",
+      "license_metadata": "Apache-2.0",
+      "lock": "2026.6",
+      "name": "tzdata"
+    },
+    {
+      "folder": "runtime/monitor-deps",
+      "installed": "15.0.1",
+      "license_metadata": "BSD-3-Clause",
+      "lock": null,
+      "name": "websockets"
+    },
+    {
+      "folder": "runtime/p02-deps",
+      "installed": "0.7.1",
+      "license_metadata": "PSFL",
+      "lock": "0.7.1",
+      "name": "defusedxml"
+    },
+    {
+      "folder": "runtime/p02-deps",
+      "installed": "0.2.4",
+      "license_metadata": null,
+      "lock": "0.2.4",
+      "name": "espeakng-loader"
+    },
+    {
+      "folder": "runtime/p02-deps",
+      "installed": "7.2.2",
+      "license_metadata": "BSD-3-Clause",
+      "lock": "7.2.2",
+      "name": "psutil"
+    },
+    {
+      "folder": "runtime/p02-deps",
+      "installed": "3.2.9",
+      "license_metadata": "GNU Lesser General Public License v3 (LGPLv3)",
+      "lock": "3.2.9",
+      "name": "psycopg"
+    },
+    {
+      "folder": "runtime/p02-deps",
+      "installed": "3.2.9",
+      "license_metadata": "GNU Lesser General Public License v3 (LGPLv3)",
+      "lock": "3.2.9",
+      "name": "psycopg-binary"
+    },
+    {
+      "folder": "runtime/p02-deps",
+      "installed": "2026.6",
+      "license_metadata": "Apache-2.0",
+      "lock": "2026.6",
+      "name": "tzdata"
+    },
+    {
+      "folder": "runtime/pg16",
+      "installed": "0.1.4",
+      "license_metadata": null,
+      "lock": "0.1.4",
+      "name": "pgserver"
+    },
+    {
+      "folder": "runtime/retell-desktop-deps",
+      "installed": "0.8.0",
+      "license_metadata": "MIT",
+      "lock": "0.8.0",
+      "name": "annotated-types"
+    },
+    {
+      "folder": "runtime/retell-desktop-deps",
+      "installed": "4.16.0",
+      "license_metadata": "MIT",
+      "lock": "4.16.0",
+      "name": "anyio"
+    },
+    {
+      "folder": "runtime/retell-desktop-deps",
+      "installed": "2026.11.20",
+      "license_metadata": "MPL-2.0",
+      "lock": "2026.11.20",
+      "name": "certifi"
+    },
+    {
+      "folder": "runtime/retell-desktop-deps",
+      "installed": "8.5.1",
+      "license_metadata": "BSD-3-Clause",
+      "lock": "8.5.1",
+      "name": "click"
+    },
+    {
+      "folder": "runtime/retell-desktop-deps",
+      "installed": "0.115.12",
+      "license_metadata": "MIT License",
+      "lock": "0.115.12",
+      "name": "fastapi"
+    },
+    {
+      "folder": "runtime/retell-desktop-deps",
+      "installed": "0.16.0",
+      "license_metadata": "MIT",
+      "lock": "0.16.0",
+      "name": "h11"
+    },
+    {
+      "folder": "runtime/retell-desktop-deps",
+      "installed": "1.0.9",
+      "license_metadata": "BSD-3-Clause",
+      "lock": "1.0.9",
+      "name": "httpcore"
+    },
+    {
+      "folder": "runtime/retell-desktop-deps",
+      "installed": "0.28.1",
+      "license_metadata": "BSD-3-Clause",
+      "lock": "0.28.1",
+      "name": "httpx"
+    },
+    {
+      "folder": "runtime/retell-desktop-deps",
+      "installed": "3.22",
+      "license_metadata": "BSD-3-Clause",
+      "lock": "3.22",
+      "name": "idna"
+    },
+    {
+      "folder": "runtime/retell-desktop-deps",
+      "installed": "2.14.4",
+      "license_metadata": "MIT",
+      "lock": "2.14.4",
+      "name": "pydantic"
+    },
+    {
+      "folder": "runtime/retell-desktop-deps",
+      "installed": "2.50.5",
+      "license_metadata": "MIT",
+      "lock": "2.50.5",
+      "name": "pydantic-core"
+    },
+    {
+      "folder": "runtime/retell-desktop-deps",
+      "installed": "0.46.2",
+      "license_metadata": "BSD-3-Clause",
+      "lock": "0.46.2",
+      "name": "starlette"
+    },
+    {
+      "folder": "runtime/retell-desktop-deps",
+      "installed": "4.16.0",
+      "license_metadata": "PSF-2.0",
+      "lock": "4.16.0",
+      "name": "typing-extensions"
+    },
+    {
+      "folder": "runtime/retell-desktop-deps",
+      "installed": "0.4.5",
+      "license_metadata": "MIT",
+      "lock": "0.4.5",
+      "name": "typing-inspection"
+    },
+    {
+      "folder": "runtime/retell-desktop-deps",
+      "installed": "0.34.2",
+      "license_metadata": "BSD-3-Clause",
+      "lock": "0.34.2",
+      "name": "uvicorn"
+    },
+    {
+      "folder": "runtime/rtc-deps",
+      "folder_version": "0.15.1",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "0.15.1",
+      "name": "aioice"
+    },
+    {
+      "folder": "runtime/rtc-deps",
+      "folder_version": "1.14.0",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "1.14.0",
+      "name": "aiortc"
+    },
+    {
+      "folder": "runtime/rtc-deps",
+      "folder_version": "16.1.0",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "16.1.0",
+      "name": "av"
+    },
+    {
+      "folder": "runtime/rtc-deps",
+      "folder_version": "2.1.1",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "2.1.1",
+      "name": "cffi"
+    },
+    {
+      "folder": "runtime/rtc-deps",
+      "folder_version": "51.0.1",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "51.0.1",
+      "name": "cryptography"
+    },
+    {
+      "folder": "runtime/rtc-deps",
+      "folder_version": "2.9.2",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "2.9.2",
+      "name": "dnspython"
+    },
+    {
+      "folder": "runtime/rtc-deps",
+      "folder_version": "1.9.1",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "1.9.1",
+      "name": "google-crc32c"
+    },
+    {
+      "folder": "runtime/rtc-deps",
+      "folder_version": "0.2.0",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "0.2.0",
+      "name": "ifaddr"
+    },
+    {
+      "folder": "runtime/rtc-deps",
+      "folder_version": "3.12",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "3.12",
+      "name": "pycparser"
+    },
+    {
+      "folder": "runtime/rtc-deps",
+      "folder_version": "16.1.0",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "16.1.0",
+      "name": "pyee"
+    },
+    {
+      "folder": "runtime/rtc-deps",
+      "folder_version": "1.1.0",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "1.1.0",
+      "name": "pylibsrtp"
+    },
+    {
+      "folder": "runtime/rtc-deps",
+      "folder_version": "26.5.1",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "26.5.1",
+      "name": "pyopenssl"
+    },
+    {
+      "folder": "runtime/rtc-deps",
+      "folder_version": "4.16.0",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "4.16.0",
+      "name": "typing-extensions"
+    },
+    {
+      "folder": "runtime/rtc-deps",
+      "folder_version": "2.0.14",
+      "installed": null,
+      "license_metadata": null,
+      "lock": "2.0.14",
+      "name": "webrtcvad-wheels"
+    },
+    {
+      "folder": "runtime/voice-deps",
+      "installed": "0.2.4",
+      "license_metadata": null,
+      "lock": "0.2.4",
+      "name": "espeakng-loader"
+    },
+    {
+      "folder": "runtime/voice-deps",
+      "installed": "5.0.4",
+      "license_metadata": "BSD License",
+      "lock": "5.0.4",
+      "name": "pocketsphinx"
+    }
+  ],
+  "scope": "Local Python folders only. Metadata, not licence clearance or vulnerability assessment.",
+  "unverified_core_pins": [
+    "fasteners",
+    "greenlet",
+    "platformdirs",
+    "playwright",
+    "pyee",
+    "sounddevice"
+  ],
+  "unverified_rtc_pins": [
+    "aioice",
+    "aiortc",
+    "av",
+    "cffi",
+    "cryptography",
+    "dnspython",
+    "google-crc32c",
+    "ifaddr",
+    "pycparser",
+    "pyee",
+    "pylibsrtp",
+    "pyopenssl",
+    "typing-extensions",
+    "webrtcvad-wheels"
+  ]
+}

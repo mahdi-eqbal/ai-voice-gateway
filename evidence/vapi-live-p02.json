@@ -1,0 +1,43 @@
+{
+  "commit": "80a288a5e15f953ccd671db3d34a168335610a5e",
+  "mode": "LOCAL_LIVE ASGI TestClient, synthetic, DB routing override",
+  "at": "2026-12-17T12:32:47.537680+00:00",
+  "ticket": "05dd063e-d692-5f03-8213-76eb94bc8685",
+  "case": "584ea4d502644e46ba92b4fcc89d3aaf",
+  "status": "hold",
+  "events": [
+    "intake"
+  ],
+  "classification": "rfq",
+  "counts": {
+    "cases": 11,
+    "sources": 11,
+    "orders": 0,
+    "outbox": 0
+  },
+  "errors": [
+    "ERP unavailable"
+  ],
+  "replay": "receipt cached",
+  "origin": "vapi-live synthetic speech scenario, scripted lab roles",
+  "parsed_line": {
+    "part": "F15",
+    "qty": 50,
+    "unit": "each"
+  },
+  "events_gateway": [
+    "human",
+    "edit",
+    "confirm",
+    "verify",
+    "approve"
+  ],
+  "fields": {
+    "sku": "F15",
+    "date": null,
+    "unit": "each",
+    "intent": "RFQ",
+    "catalog": 1,
+    "quantity": 50
+  }
+}

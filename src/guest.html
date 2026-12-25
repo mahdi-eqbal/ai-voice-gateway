@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fenmere · Customer demo</title>
+<link rel="stylesheet" href="./guest.css">
+<header><strong>FENMERE</strong><small>Private demo · 30-minute invitation</small><button id="leave" hidden>Exit demo</button></header>
+<h1>Request a quotation</h1>
+<p>Try a sample filter enquiry with our review desk. Use fictional details only. No orders are placed.</p>
+<ol id="journey" hidden><li>Prepare</li><li>Check details</li><li>Desk review</li></ol>
+<main aria-live="polite">
+<section><small id="step">Connecting</small><h2 id="title">Checking your invitation…</h2>
+<p id="detail"></p><div id="actions"></div></section>
+<aside><small>ENQUIRY SUMMARY</small><h2 id="line">—</h2><p id="reference"></p></aside>
+</main>
+<p id="error" role="alert"></p>
+<script src="./wav.js"></script><script src="./live.js"></script>
+<script src="./guest.js"></script></html>

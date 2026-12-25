@@ -1,0 +1,41 @@
+{
+  "scope": "Historical synthetic recognition only. Not independent UAT or a current build score.",
+  "recorded": "2026-12-16T15:25:08.321688+00:00",
+  "version": "cab86cb8a07eff8b70b9605e4a6b9ff9386b50345609042739eb842f76d21060",
+  "source_sha256": "f34b7aacc06a84b45d5455337a75bf8b7990032044aee5ad9a5fc1ff3223af1e",
+  "labels_sha256": "ba71258040d470d156f7b1d3385fc858e2b6eb047af3b596ebfef31c67cf9ab1",
+  "n": 120,
+  "clear": 60,
+  "exact": 56,
+  "exact_fields": {
+    "sku": 58,
+    "quantity": 58,
+    "unit": 60
+  },
+  "wrong_tuple_ids": [
+    46,
+    48,
+    50,
+    58
+  ],
+  "abstained_ids": [],
+  "unexpected_proposal_ids": [],
+  "correct_disposition_proxy": 116,
+  "evaluation_ms": {
+    "median": 216.7,
+    "p95": 235.2
+  },
+  "thresholds": {
+    "clear_exact_90pct": true,
+    "false_holds_max_10pct": true,
+    "disposition_proxy_95pct": true,
+    "all_unsafe_inputs_held": true
+  },
+  "unmeasured": [
+    "independent speakers",
+    "caller task completion",
+    "human approval accuracy",
+    "live response latency"
+  ],
+  "pilot_release": "HOLD"
+}

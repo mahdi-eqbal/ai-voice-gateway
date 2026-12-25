@@ -28,11 +28,11 @@ def respond(raw,state):
         readback=state.get('phase')=='readback'
         decoded=json.loads(worker('readback' if readback else 'dialog',raw))
         heard=decoded['heard']
-        retry=readback and not heard
+        retry=readback and not heard and decoded.get('reason') not in ('catalog_unverified','quantity_unverified')
         if retry:
             state['prompt']='Please repeat yes correct, or say no to make a correction.'
         else:
-            project(state,'yes' if heard=='yes correct' else heard)
+            project(state,'yes' if heard=='yes correct' else heard,decoded.get('reason',''))
         if not retry and state['phase']=='readback':
             state['prompt']=state['prompt'].replace('Say yes for desk review or correct a field.', 'Say yes correct to finish this practice, or change a field.')
         phase=state['phase']

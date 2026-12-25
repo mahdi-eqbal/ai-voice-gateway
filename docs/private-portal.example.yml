@@ -1,0 +1,11 @@
+# Inert rehearsal. No tunnel ID or credentials. Do not run.
+ingress:
+  - hostname: demo.gtmflow.co.uk
+    service: http://127.0.0.1:8773
+    originRequest:
+      access:
+        required: true
+        teamName: replace-before-use
+        audTag:
+          - REPLACE_WITH_ACCESS_APPLICATION_AUD
+  - service: http_status:404

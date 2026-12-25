@@ -1,0 +1,13 @@
+{
+  "mode": "VENDOR_SANDBOX_LIVE to Gateway FIXTURE",
+  "reference": "f8ebf14ee7",
+  "created": "2026-12-17T13:20:31.803775+00:00",
+  "queue_matches": 1,
+  "events": 1,
+  "status": "callback",
+  "action": "human",
+  "sku": "F15",
+  "quantity": 50,
+  "unit": "each",
+  "p02_submitted": false
+}

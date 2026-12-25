@@ -1,5 +1,5 @@
 """Run one temporary Retell review session against the local Gateway."""
-import getpass
+from src.key_prompt import ask_key
 import hashlib
 import re
 import socket
@@ -23,12 +23,14 @@ def main():
     if not re.fullmatch(r"agent_[a-zA-Z0-9]+", agent):
         raise SystemExit("Invalid test agent ID")
     probe = "--probe" in sys.argv[2:]
-    key = b"synthetic-connectivity-probe-only" if probe else getpass.getpass("Paste Webhook key (hidden): ").strip().encode()
-    app = build(key, agent)
+    import secrets
+    app = build(secrets.token_bytes(32), "agent_probe")
+    print("Checking tunnel before requesting key...", flush=True)
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         port = listener.getsockname()[1]
-        server = uvicorn.Server(uvicorn.Config(app, lifespan="off", access_log=False,
+        marker = secrets.token_hex(16)
+        server = uvicorn.Server(uvicorn.Config(app, headers=[("x-lab-probe",marker)], lifespan="off", access_log=False,
                                                 proxy_headers=False, log_level="warning"))
         worker = threading.Thread(target=server.run, kwargs={"sockets": [listener]}, daemon=True)
         worker.start()
@@ -39,13 +41,19 @@ def main():
             raise SystemExit("Receiver unavailable")
         published = []
         diagnostics = []
-        proc = subprocess.Popen([str(BIN.resolve()),"tunnel","--no-autoupdate","--protocol","http2",
+        connected = threading.Event()
+        proc = subprocess.Popen([str(BIN.resolve()),"tunnel","--no-autoupdate","--protocol","http2","--edge-ip-version","4",
             "--metrics","127.0.0.1:0","--url",f"http://127.0.0.1:{port}"],
             stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
             text=True, errors="replace")
         def collect():
             for line in proc.stdout:
-                if " ERR " in line:
+                if "Registered tunnel connection" in line:
+                    connected.set()
+                    print("Cloudflare edge registered", flush=True)
+                if "could not lookup srv" in line.lower():
+                    print("DNS SRV lookup failed", flush=True)
+                if re.search(r'\b(?:ERR|ERROR|WARN)\b',line,re.I):
                     diagnostics.append(re.sub(r"https?://\S+","[url]",line.strip())[:240])
                 match = re.search(r"https://[a-z0-9-]+\.trycloudflare\.com\b", line)
                 if match and not published:
@@ -53,19 +61,36 @@ def main():
         threading.Thread(target=collect, daemon=True).start()
         try:
             verified = False
-            ready_until = time.monotonic() + 55
+            ready_until = time.monotonic() + (40 if probe else 90)
             while proc.poll() is None and time.monotonic() < (app.end if verified else ready_until):
-                if published and not verified:
+                if published and connected.is_set() and not verified:
                     try:
-                        with httpx.Client(timeout=3,trust_env=False) as client:
+                        with httpx.Client(timeout=8,trust_env=False) as client:
                             base = published[0]
-                            verified = all(client.get(base+p).status_code == 404 for p in (PATH,"/v1/queue"))
-                    except httpx.HTTPError:
-                        pass
+                            replies=[client.get(base+p) for p in (PATH,"/v1/queue")]
+                            statuses=[r.status_code for r in replies]
+                            verified = statuses == [404,404] and all(
+                                r.headers.get("x-lab-probe")==marker for r in replies)
+                            if not verified:
+                                diagnostics.append(f"HTTPS verification statuses: {statuses}")
+                    except httpx.HTTPError as error:
+                        diagnostics.append(f"HTTPS verification transport: {type(error).__name__}")
                     if verified:
-                        print("HTTPS verified. Review URL:", published[0]+PATH, flush=True)
                         if probe:
+                            print("HTTPS probe passed", flush=True)
                             return
+                        print("HTTPS probe passed.", flush=True)
+                        expiry = threading.Timer(max(0, app.end-time.monotonic()), proc.terminate)
+                        expiry.daemon = True
+                        expiry.start()
+                        try:
+                            key = ask_key('Retell Webhook key').encode()
+                        finally:
+                            expiry.cancel()
+                        if proc.poll() is not None or time.monotonic() >= app.end:
+                            raise SystemExit("Tunnel expired before activation")
+                        app.app = build(key, agent).app
+                        print("HTTPS verified. Review URL:", published[0]+PATH, flush=True)
                 time.sleep(.5)
         finally:
             if proc.poll() is None:

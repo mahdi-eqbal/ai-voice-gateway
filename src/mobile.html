@@ -1,0 +1,36 @@
+<!doctype html><html dir="rtl" lang="fa"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تمرین صوتی</title>
+<style>body{background:#edf4f2;color:#123735;font:16px/1.9 Tahoma,sans-serif;margin:20px auto;max-width:510px;padding:12px}main{background:white;border-radius:20px;padding:20px}button{width:100%;border:0;border-radius:10px;padding:12px;background:#075e57;color:white;font:inherit;margin:5px 0}button:disabled{opacity:.42}#stop{background:#973a29}#log{max-height:33vh;overflow:auto;line-height:1.55}p{margin:8px 0}small{color:#436864}meter{width:100%}h2{margin:0}</style>
+<main><small>Business Voice Gateway • تمرین انگلیسی</small><h2>گفت‌وگوی آزمایشی</h2>
+<p id="status" role="status">ابتدا پنج ثانیه صحبت کنید و صدای خودتان را بشنوید.</p>
+<meter min="0" max="1" value="0" id="level"></meter>
+<label><input type="checkbox" id="freeTalk"> گفت‌وگوی آزاد بدون متن ثابت</label>
+<section id="guide" style="border:1px solid #a6cac4;background:#f1faf6;border-radius:12px;padding:12px" aria-live="polite">
+<small id="step">تمرین • بعد از خوشامدگویی بگویید</small>
+<div dir="ltr" id="say" style="font:600 21px/1.45 Arial;color:#094c46">I need fifteen units of filter fifteen.</div>
+<div id="hint">هدف نهایی ۵۰ عدد از مدل F15 است. ابتدا ۱۵ عدد بخواهید.</div>
+</section>
+<details open id="script"><summary>هر سه جملهٔ تمرین</summary>
+<ol dir="ltr" style="font:17px/1.6 Arial;padding-left:22px">
+<li>I need fifteen units of filter fifteen.</li>
+<li>Actually, make it fifty units.</li>
+<li>Yes, that’s correct.</li></ol>
+فقط وقتی ۵۰ عدد از مدل ۱۵ را شنیدید جملهٔ سوم را بگویید. اگر اشتباه بود، بگویید
+<p dir="ltr">I need fifty units of filter fifteen.</p>
+منتظر خلاصه بمانید. فقط اگر F15 × 50 درست است دکمهٔ تأیید و ارسال را بزنید.
+</details>
+<div id="setup"><button id="echo">آزمون محلی میکروفون و بلندگو</button>
+<p>تماس زنده تا ۶۰ ثانیه از اعتبار Vapi مصرف می‌کند. صدا برای پردازش به Vapi و سرویس‌های گفتار و مدل در خارج از دستگاه و احتمالاً خارج از اروپا می‌رود. ضبط در تنظیمات تماس خاموش است. در محیط خصوصی فقط از اطلاعات ساختگی استفاده کنید. سفارشی ثبت نمی‌شود.</p>
+<label><input type="checkbox" id="consent"> با پردازش صدای خودم برای این تماس موافقم.</label>
+<button id="live" disabled>شروع تماس زنده با Vapi</button></div>
+<button id="preview" hidden>پایان تماس و دیدن خلاصه</button>
+<section id="summary" hidden>
+<strong id="line" dir="ltr"></strong>
+<p>فقط مدل و تعداد به صف محلی بررسی می‌رود. سفارش یا پروندهٔ P02 ساخته نمی‌شود. برای تأیید ۴۰ ثانیه فرصت دارید.</p>
+<button id="review">تأیید و ارسال به صف آزمایشی</button>
+</section>
+<button id="stop" disabled>قطع و پاک کردن متن</button>
+<div dir="ltr" id="log"></div>
+</main>
+<script src="/mobile.js"></script></html>
+

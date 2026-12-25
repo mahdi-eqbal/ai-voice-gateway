@@ -1,3 +1,7 @@
+# Local candidate fenmere-bc479a3ca1103c04
+- Bound guest voice turns to server-side invite state. Required explicit request fields and added cancellation and individual revocation.
+- Added historical scoring, dependency inventory, build verification and offline paired acceptance workbook. Human observations pending.
+
 # 2026-12-16
 - Verified ten historical reference hashes. Adopted V2. Locked initial text and audio cases.
 - Added local FastAPI/PostgreSQL ledger, desk and synthetic browser workflow.

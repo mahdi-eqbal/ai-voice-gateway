@@ -2,7 +2,13 @@
 import os, sys, secrets, subprocess, pathlib, time
 ROOT=pathlib.Path(__file__).resolve().parent
 os.chdir(ROOT)
-sys.path.insert(0,str(ROOT/'.deps'))
+if os.path.isfile(ROOT/'.deps'/'psycopg'/'__init__.py'):
+    sys.path.insert(0,str(ROOT/'.deps'))
+else:
+    for folder in ('p02-deps','retell-desktop-deps'):
+        sys.path.insert(0,str(ROOT/'runtime'/folder))
+patched=ROOT/'runtime/core-isolated/patched'
+if patched.is_dir():sys.path.insert(0,str(patched))
 import psycopg
 data=ROOT/'runtime'/'pg'
 key=data.parent/'db.key'
@@ -11,7 +17,10 @@ def connect():
     return psycopg.connect(host='127.0.0.1',port=port,user='voice_lab',dbname='postgres',
         password=key.read_text().strip(),connect_timeout=3,sslmode='disable',options='-c statement_timeout=4000')
 def binary(name,*args):
-    subprocess.run([ROOT/'.deps'/'pgserver'/'pginstall'/'bin'/(name+'.exe'),*args],check=True)
+    base=ROOT/'runtime'/'pg16'
+    if not base.is_dir():
+        base=ROOT/'.deps'
+    subprocess.run([base/'pgserver'/'pginstall'/'bin'/(name+'.exe'),*args],check=True)
 if __name__=='__main__':
     data.parent.mkdir(exist_ok=True)
     if sys.argv[1:]==['stop']:

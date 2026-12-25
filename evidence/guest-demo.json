@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-20",
+  "scope": "local FIXTURE, Chrome at mobile width, synthetic files",
+  "corrected_review": {"ref":"adefe66a85","from":"V20 x 2","to":"F15 x 50","stale_confirmation":"rejected","result":"approved_fixture","p02_receipt":false},
+  "previous_p02_receipt_checked": "f0fceabd8a",
+  "recorded_replay": "6816029732",
+  "fresh_local_decode": {"ref":"9390a3250b","turns":5,"sku":"F15","quantities":[15,50],"result":"human review required"},
+  "voicemail": {"ref":"abe0f16f56","sku":"F15","quantity":15,"status":"audio_hold","desk_replay":"200 RIFF"},
+  "concurrent_callback_http":[200,409],
+  "offline_cancel_and_restart":"pass"
+}

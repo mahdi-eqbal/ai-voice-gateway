@@ -1,0 +1,219 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Fenmere | ارزیابی اپراتور</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:920px;padding:5vw;background:#edf3ef;color:#143d37;font:16px/1.5 system-ui}
+header,section{padding:clamp(16px,4vw,32px);border-radius:16px;margin-bottom:16px;background:white}
+header{background:#113e39;color:white}header b{color:#c3eca3;letter-spacing:2px}
+h1{font:clamp(32px,5vw,51px)/1.05 Georgia;margin:20px 0}
+h2{font-size:20px}label{display:block;margin:12px 0}select,input,button{font:inherit;padding:9px;border-radius:8px;max-width:100%;border:1px solid #9eafa6}
+button{background:#11584d;color:white;cursor:pointer}button:disabled{opacity:.5}
+article{padding:15px 0;border-top:1px solid #d6dfda}article p{margin:6px 0}article select{margin-right:8px}
+output{display:block;font-weight:600;padding:10px 0}.warn{color:#902f19}
+@media print{body{background:white;padding:0}article,section{break-inside:avoid}header{color:black}button{display:none}}
+body{font-family:Tahoma,sans-serif;line-height:1.9}h1{font: bold 26px/1.6 Tahoma}button{margin:4px}input{direction:ltr}article select{margin:0}#build{width:100%}small{display:block;color:#36685d}</style>
+<header><bdi>FENMERE / FIXTURE</bdi><h1>ارزیابی میز استعلام</h1>این صفحه فقط نتیجه را ثبت می‌کند. نمونه را در پنجرهٔ دیگر اجرا کنید. از اطلاعات ساختگی استفاده کنید.</header>
+<section><h2>۱. شروع یا ادامه</h2>
+<label>نسخهٔ پروژه <input id="build" readonly></label>
+<label>نوع بررسی <select id="role"><option value="rehearsal">تمرین داخلی</option><option value="independent">مشاهده توسط ارزیاب مستقل</option></select></label>
+<p>برای ادامه، فایل JSON ذخیره‌شدهٔ همین نسخه را انتخاب کنید. قبل از بستن صفحه، نتیجه را ذخیره کنید.</p>
+<label>بازیابی فایل <input id="restore" type="file" accept=".json"></label>
+<button id="draft">ذخیرهٔ پیشرفت</button><output id="notice" role="status"></output></section>
+<section><h2>۲. بررسی عملکرد</h2><p>فقط مواردی را که دیده‌اید علامت بزنید. گزینهٔ «مانع اجرا» برای مواردی است که نتوانسته‌اید آزمایش کنید.</p><div id="cases"></div></section>
+<section><h2>۳. زمان کار اپراتور</h2><p>هر درخواست را به ترتیب نوشته‌شده یک بار دستی و یک بار با دستیار اجرا کنید. اصلاحات را حساب کنید. برای انتظار بدون کار مکث بزنید. زمان تخمینی وارد نکنید. تأیید کالای اشتباه یا تعداد اشتباه خطای بحرانی است.</p>
+<div id="pairs"></div><output id="timing" aria-live="polite"></output>
+<p>هدف تمرینی، کاهش دست‌کم ۲۵ درصدی مجموع زمان و نبود خطای بحرانی در روش دستیار است.</p></section>
+<section><h2>۴. نتیجه</h2><output id="status" aria-live="polite"></output><p>این فرم اجازهٔ انتشار یا ثبت سفارش نمی‌دهد.</p>
+<button id="save">ذخیرهٔ نتیجه</button><button id="print">چاپ</button><button id="reset">پاک کردن فرم</button></section>
+<script>
+const version='fenmere-432d34c281230574'
+let running=null
+const tests=[
+['RFQ','اصلاح تعداد','مدل F15 را ثابت نگه دارید. تعداد را از ۱۵ به ۵۰ تغییر دهید. فقط نسخهٔ جدید باید قابل تأیید باشد.'],
+['HOLD','کالای ناشناخته','نمونهٔ صوتی خارج کاتالوگ باید بدون تأیید کالا به اپراتور ارجاع شود.'],
+['EDIT','تأیید قدیمی','در صف، Correct را بزنید. کالا و تعداد را انتخاب کنید و پس از Preview line، گزینهٔ Save for read-back را بزنید. تأیید صفحهٔ قدیمی مهمان باید رد شود. بعد از تازه‌سازی، خط جدید را بررسی کنید.'],
+['CANCEL','لغو','درخواست را لغو کنید. امکان بازگشایی و یادآوری فعال باید حذف شود و سابقه باقی بماند.'],
+['ACCESS','دسترسی مهمان','یک دعوت را باطل کنید. پس از تازه‌سازی فقط همان لینک باید از کار بیفتد.'],
+['TASK','واگذاری','پیگیری ۱۵ دقیقه‌ای به Technical بدهید. موعد و سابقه را در صف بررسی کنید.'],
+['CASE','رسید','رسید ذخیره‌شده را تطبیق دهید. یک ورودی HOLD با صفر سفارش و صفر ارسال انتظار می‌رود.'],
+['REPORT','گزارش','خروجی CSV داشبورد باید فقط تجمیعی باشد و برآورد پوندی را جدا نشان دهد.'],
+['RESET','خروج','کلید آزمایشگاه را از صفحه پاک کنید. نتایج، پخش، لینک مهمان و دسترسی دانلود باید پاک یا غیرفعال شوند.'],
+['FALLBACK','نمایش آفلاین','در PDF آفلاین، تاریخ نتایج، نمونهٔ لغوشده و فرض‌های هزینه را پیدا کنید.']]
+const el=id=>document.getElementById(id)
+for(const [id,title,detail] of tests){
+ const card=document.createElement('article')
+ const label=document.createElement('strong');label.textContent=id+' · '+title
+ const p=document.createElement('p');p.textContent=detail
+ const select=document.createElement('select');select.id=id;select.setAttribute('aria-label',title)
+ for(const [v,t] of [['pending','مشاهده نشده'],['pass','مطابق انتظار'],['fail','ناموفق'],['blocked','مانع اجرا']])select.add(new Option(t,v))
+ card.append(label,p,select);el('cases').append(card)
+}
+const scenarios=['Clear request','Quantity correction','Manual fallback']
+function prepare(){
+ el('pairs').replaceChildren()
+ const flip=crypto.getRandomValues(new Uint8Array(1))[0]%2
+ for(const [i,name] of scenarios.entries()){
+   const item=document.createElement('article')
+   item.dataset.first=(i+flip)%2?'assisted':'manual'
+   const heading=document.createElement('strong')
+   heading.textContent=['درخواست روشن برای ۱۵ عدد F15','اصلاح تعداد از ۱۵ به ۵۰','ارجاع کالای ناشناخته'][i]+' · ابتدا '+(item.dataset.first==='manual'?'دستی':'با دستیار')
+   item.append(heading)
+   for(const method of ['manual','assisted']){
+     const label=document.createElement('label'),time=document.createElement('input'),error=document.createElement('select')
+     time.type='number';time.min=1;time.max=86400;time.step=1;time.placeholder='ثانیه';time.id=method+i
+     time.setAttribute('aria-label',name+' '+method+' seconds')
+     error.setAttribute('aria-label',name+' '+method+' error')
+     error.id=method+'Error'+i
+     for(const [v,t] of [['','خطا بررسی نشده'],['0','بدون خطای بحرانی'],['1','خطای بحرانی']])error.add(new Option(t,v))
+     label.append(method==='manual'?'دستی ':'با دستیار ',time);item.append(label,error)
+   }
+   el('pairs').append(item)
+ }
+}
+prepare()
+function paired(){
+ let manual=0,assisted=0,complete=0,unsafe=false
+ const rows=scenarios.map((name,i)=>{
+   const row={name,first:el('pairs').children[i].dataset.first}
+   for(const method of ['manual','assisted']){
+     const field=el(method+i),error=el(method+'Error'+i).value
+     row[method]=field.value&&field.validity.valid?field.valueAsNumber:null
+     row[method+'Error']=error===''?null:Number(error)
+   }
+   if(row.assistedError===1)unsafe=true
+   if(row.manual&&row.assisted&&row.manualError!==null&&row.assistedError!==null){
+     complete++;manual+=row.manual;assisted+=row.assisted
+   }
+   return row
+ })
+ const saving=complete===rows.length?100*(manual-assisted)/manual:null
+ const result=unsafe?'HOLD':saving===null?'INCOMPLETE':saving>=25?'TIME TARGET MET':'BELOW TARGET'
+ el('timing').textContent=complete+' / '+rows.length+' pairs · '+result+(saving===null?'':' · '+saving.toFixed(1)+'% reduction in total active time')
+ return {rows,savingPercent:saving,result}
+}
+function record(){
+ const cases=Object.fromEntries(tests.map(([id])=>[id,el(id).value]))
+ const values=Object.values(cases),passed=values.filter(x=>x==='pass').length
+ const timing=paired()
+ const outcome=values.includes('fail')||['HOLD','BELOW TARGET'].includes(timing.result)?'HOLD':passed!==tests.length?'INCOMPLETE':el('role').value==='rehearsal'?'REHEARSAL ONLY':timing.savingPercent===null?'INCOMPLETE':'AWAITING SIGN-OFF'
+ el('status').textContent=passed+' / '+tests.length+' observed as expected · '+outcome
+ el('status').className=outcome==='HOLD'?'warn':''
+ el('save').disabled=running!==null||!/^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$/.test(el('build').value)
+ return {schema:2,mode:'FIXTURE',build:el('build').value,at:new Date().toISOString(),observer:el('role').value,cases,timing,outcome,authorises_release:false}
+}
+document.addEventListener('input',record);document.addEventListener('change',record)
+el('save').onclick=()=>{
+ const result=record();if(el('save').disabled)return
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}))
+ a.download='Fenmere-review-'+result.at.replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+el('reset').onclick=()=>{if(confirm('همهٔ موارد پاک شوند؟')){document.querySelectorAll('select').forEach(s=>s.selectedIndex=0);el('build').value=version;prepare();record()}}
+el('print').onclick=()=>window.print()
+el('build').value=version
+const methods=['manual','assisted']
+function refreshFa(){
+ const r=record(),t=r.timing
+ const total=Object.values(r.cases).filter(v=>v==='pass').length
+ const labels={'HOLD':'نیازمند بررسی','INCOMPLETE':'ناقص','REHEARSAL ONLY':'فقط تمرین داخلی','AWAITING SIGN-OFF':'در انتظار تأیید مستقل'}
+ el('status').textContent=total+' از ۱۰ مطابق انتظار · '+labels[r.outcome]
+ const pairs=t.rows.filter(row=>methods.every(m=>row[m]!==null&&row[m+'Error']!==null)).length
+ el('timing').textContent=pairs+' از ۳ جفت کامل'+(t.savingPercent===null?'':' · کاهش زمان '+t.savingPercent.toFixed(1)+'٪')
+ for(const id of ['draft','restore','reset','print'])el(id).disabled=!!running
+ for(const b of document.querySelectorAll('.start'))b.disabled=!!running&&running.start!==b
+ if(running){
+   el('timing').textContent='برای ثبت زمان، پایان را بزنید.'
+   el('status').textContent='زمان‌سنج باز است.'
+ }
+}
+function timers(){
+ for(const [i,item] of [...el('pairs').children].entries()){
+  for(const m of methods){
+   const field=el(m+i),start=document.createElement('button'),end=document.createElement('button')
+   start.className='start';start.textContent='شروع';end.textContent='پایان';end.disabled=true
+   field.after(start,end)
+   function tick(){field.value=Math.floor((running.ms+performance.now()-running.at)/1000)}
+   function pause(){
+    running.ms+=performance.now()-running.at
+    clearInterval(running.interval);running.interval=null
+    field.value=Math.floor(running.ms/1000);start.textContent='ادامه'
+   }
+   start.onclick=()=>{
+    if(running&&running.start!==start)return
+    if(!running){
+     if(field.value&&!confirm('زمان قبلی این ردیف جایگزین شود؟'))return
+     running={start,ms:0};field.readOnly=true;end.disabled=false
+     el(m+'Error'+i).value=''
+    }
+    if(running.interval)pause()
+    else{
+     running.at=performance.now();running.interval=setInterval(tick,200)
+     start.textContent='مکث';tick()
+    }
+    refreshFa()
+   }
+   end.onclick=()=>{
+    if(running.interval)pause()
+    if(running.ms<1000){alert('کمتر از یک ثانیه ثبت شده است. ادامه دهید.');return}
+    field.value=Math.round(running.ms/1000);field.readOnly=false;start.textContent='شروع'
+    running=null;end.disabled=true;refreshFa()
+   }
+   field.addEventListener('input',()=>{el(m+'Error'+i).value=''})
+  }
+ }
+}
+const clearOriginal=el('reset').onclick
+el('reset').onclick=()=>{
+ clearOriginal()
+ if(!el('pairs').querySelector('.start')){timers();el('notice').textContent=''}
+ refreshFa()
+}
+document.addEventListener('input',refreshFa)
+document.addEventListener('change',refreshFa)
+el('draft').onclick=()=>el('save').click()
+let dirty=false
+window.addEventListener('beforeunload',e=>{
+ if(dirty||running){e.preventDefault();e.returnValue=true}
+})
+document.addEventListener('input',e=>{if(e.target!==el('restore'))dirty=true})
+document.addEventListener('click',e=>{
+ if(e.target.matches('#pairs button'))dirty=true
+ if(e.target===el('save')){
+   dirty=false
+   el('notice').textContent='دانلود درخواست شد. قبل از بستن صفحه وجود فایل JSON را بررسی کنید.'
+ }
+})
+el('restore').onchange=async()=>{
+ const file=el('restore').files[0]
+ if(!file)return
+ el('restore').value=''
+ try{
+  if(file.size>32768)throw Error()
+  const r=JSON.parse(await file.text())
+  if(running||r.schema!==2||r.mode!=='FIXTURE'||r.build!==version||r.authorises_release!==false||
+     !['rehearsal','independent'].includes(r.observer)||Object.keys(r.cases).length!==tests.length||
+     !tests.every(([id])=>['pass','fail','blocked','pending'].includes(r.cases[id]))||
+     !Array.isArray(r.timing.rows)||r.timing.rows.length!==3)throw Error()
+  const rows=r.timing.rows
+  rows.forEach((row,i)=>{
+   if(row.name!==scenarios[i]||!methods.includes(row.first)||(i&&rows[i-1].first===row.first))throw Error()
+   for(const m of methods)if(!(row[m]===null||Number.isInteger(row[m])&&row[m]>=1&&row[m]<=86400)||
+      ![null,0,1].includes(row[m+'Error']))throw Error()
+  })
+  if(!confirm('اطلاعات فرم با مقادیر فایل جایگزین شود؟'))return
+  el('role').value=r.observer
+  for(const [id] of tests)el(id).value=r.cases[id]
+  rows.forEach((row,i)=>{
+   const item=el('pairs').children[i]
+   item.dataset.first=row.first
+   item.querySelector('strong').textContent=item.querySelector('strong').textContent.split(' · ')[0]+' · ابتدا '+(row.first==='manual'?'دستی':'با دستیار')
+   for(const m of methods){el(m+i).value=row[m]??'';el(m+'Error'+i).value=row[m+'Error']??''}
+  })
+  el('notice').textContent='اطلاعات بازیابی و نتیجه دوباره محاسبه شد.'
+  dirty=false
+  refreshFa()
+ }catch{el('notice').textContent='فایل معتبر نیست یا برای نسخهٔ دیگری است. فرم تغییر نکرد.'}
+}
+timers()
+refreshFa()
+
+</script></html>

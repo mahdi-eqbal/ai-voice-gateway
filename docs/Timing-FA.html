@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Fenmere | زمان‌سنج ارزیابی</title>
+<style>
+*{box-sizing:border-box}body{background:#edf4f1;color:#123b36;font:16px/1.9 Tahoma,sans-serif;margin:auto;max-width:820px;padding:20px}
+header,article{background:white;padding:20px;border-radius:16px;margin:14px 0}
+header{background:#103f39;color:white}h1{font-size:23px;margin:0}h2{font-size:17px;margin:0}p{margin:8px 0}
+button,select{font:inherit;padding:7px 12px;border-radius:9px;border:1px solid #97b5aa;background:white;color:#12473e;cursor:pointer}
+button:first-of-type{background:#136454;color:white}button:disabled{opacity:.5;cursor:default}
+section{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 0;border-top:1px solid #dceae4}
+b{min-width:125px}output{min-width:84px;font:23px monospace;direction:ltr}small{display:block}summary{cursor:pointer}
+</style>
+<header><bdi>FENMERE / 03</bdi><h1>زمان‌سنج کار اپراتور</h1>
+<p>فرم اصلی را در پنجرهٔ دیگری باز نگه دار. برای هر ردیف، ترتیب نوشته‌شده در فرم را انتخاب کن. زمان انجام کار و اصلاحات را حساب کن. برای انتظار بدون کار، مکث بزن.</p>
+<small>فقط تمرین با درخواست ساختگی • بدون ضبط صدا • بستن صفحه زمان‌ها را پاک می‌کند</small></header>
+<main></main>
+<article><h2 id="count" aria-live="polite"></h2>
+<p>عدد هر ردیف تمام‌شده را در خانهٔ هم‌نام بخش ۰۳ فرم اصلی وارد کن. خطای هر اجرا را هم جداگانه بررسی کن. اگر مدل یا تعداد اشتباه تأیید شد، آن را خطای بحرانی ثبت کن. زمان‌سنج هیچ نتیجه‌ای را تأیید نمی‌کند.</p>
+<button id="save" disabled>ذخیره زمان‌ها برای خودم</button></article>
+<script>
+const rows=[],main=document.querySelector('main'),save=document.querySelector('#save')
+let active=null
+function update(){
+ const n=rows.filter(r=>r.done).length
+ document.querySelector('#count').textContent=n+' از ۶ زمان ثبت شد'
+ save.disabled=!n
+ for(const r of rows){
+ r.start.disabled=r.done||!!(active&&active!==r)||(!r.first&&!r.peer.done)
+ r.start.textContent=active===r?'مکث':r.ms?'ادامه':'شروع'
+ r.end.disabled=r.done||(!r.ms&&active!==r)
+ r.reset.disabled=!!active||(!r.ms&&!r.done)||(r.first&&(r.peer.ms>0||r.peer.done))
+ r.order.disabled=r.ms>0||r.peer.ms>0||active===r||active===r.peer
+ }
+}
+function paint(r){
+ const seconds=(r.ms+(active===r?performance.now()-r.at:0))/1000
+ r.out.value=r.done?String(Math.round(seconds)):seconds.toFixed(1)
+}
+function pause(r){r.ms+=performance.now()-r.at;active=null;paint(r)}
+for(const [name,desc] of [['Clear request','درخواست روشن برای ۱۵ عدد فیلتر F15'],['Quantity correction','اصلاح تعداد از ۱۵ به ۵۰ با حفظ مدل F15'],['Manual fallback','محصول ناشناخته و ارجاع به اپراتور بدون تأیید کالا']]){
+ const card=document.createElement('article')
+ card.innerHTML='<h2 dir="ltr"></h2><p></p><label>ترتیب فرم <select><option value="">انتخاب کن</option><option value="manual">manual first</option><option value="assisted">assisted first</option></select></label>'
+ card.querySelector('h2').textContent=name;card.querySelector('p').textContent=desc
+ main.append(card)
+ const order=card.querySelector('select'),pair=[]
+ for(const method of ['manual','assisted']){
+ const el=document.createElement('section')
+ el.innerHTML='<b></b><output>0.0</output> ثانیه <button>شروع</button><button>پایان</button><button>از نو</button>'
+ el.querySelector('b').textContent=method==='manual'?'دستی · manual':'دستیار · assisted'
+ const [start,end,reset]=el.querySelectorAll('button')
+ const r={name,method,order,el,start,end,reset,out:el.querySelector('output'),done:false,ms:0}
+ pair.push(r);rows.push(r);card.append(el)
+ start.onclick=()=>{if(active===r)pause(r);else{active=r;r.at=performance.now()}update()}
+ end.onclick=()=>{if(active===r)pause(r);if(r.ms<1000)alert('زمان کمتر از یک ثانیه است. ادامه بده.');else r.done=true;paint(r);update()}
+ reset.onclick=()=>{if(confirm('زمان همین ردیف پاک شود؟')){r.ms=0;r.done=false;paint(r);update()}}
+ }
+ pair[0].peer=pair[1];pair[1].peer=pair[0]
+ order.onchange=()=>{for(const r of pair){r.first=r.method===order.value;if(!r.first)card.append(r.el)}update()}
+}
+setInterval(()=>{if(active)paint(active)},200)
+save.onclick=()=>{
+ const text=rows.filter(r=>r.done).map(r=>[r.name,r.order.value+' first',r.method,r.out.value+' seconds'].join(' | ')).join('\n')
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download='Fenmere-times.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+update()
+</script></html>

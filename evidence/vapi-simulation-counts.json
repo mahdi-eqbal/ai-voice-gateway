@@ -1,0 +1,30 @@
+{
+  "webchat": {
+    "status": "ended",
+    "itemCounts": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "running": 0,
+      "queued": 0,
+      "canceled": 0,
+      "distinctSimulationTotal": 3,
+      "distinctSimulationFailed": 0
+    },
+    "cost": null
+  },
+  "websocket": {
+    "status": "ended",
+    "itemCounts": {
+      "total": 1,
+      "passed": 0,
+      "failed": 1,
+      "running": 0,
+      "queued": 0,
+      "canceled": 0,
+      "distinctSimulationTotal": 1,
+      "distinctSimulationFailed": 1
+    },
+    "cost": null
+  }
+}

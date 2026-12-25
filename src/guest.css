@@ -1,0 +1,30 @@
+*{box-sizing:border-box}
+body{margin:auto;max-width:980px;padding:5vw;background:#f4f4ed;color:#153a37;font:17px/1.5 system-ui}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #becdc6;padding-bottom:20px}
+strong{letter-spacing:.14em}
+h1{font:normal clamp(38px,6vw,66px)/1.07 Georgia;margin:50px 0 16px}
+main{display:grid;grid-template-columns:3fr 2fr;margin:32px 0;background:white;border-radius:20px;overflow:hidden}
+section,aside{padding:clamp(22px,4vw,40px)}
+aside,button{background:#124842;color:white}
+small{font-size:14px}aside small{color:#b6dfcf}h2{font-size:23px;margin:8px 0}
+button{font:inherit;border:0;border-radius:9px;padding:12px 18px;cursor:pointer;margin:6px 6px 0 0}
+button:hover{background:#22695e}button:disabled{opacity:.55}
+button+button{color:#124842;background:#e6eeea}
+#error{color:#912820}
+.voice-options{display:grid;border-top:1px solid #becdc6;margin-top:22px}
+.voice-options h3{margin-bottom:4px}
+.voice-options button{background:#e6eeea;color:#124842;text-align:left;margin-right:0}
+.voice-options button:hover{background:#c9e6db}
+.voice-options small{padding:4px 0 8px}
+aside{overflow-wrap:anywhere}
+@media(max-width:680px){aside{grid-row:1}aside p:empty{display:none}}
+form{margin:18px 0}
+label{display:block;margin-bottom:12px}
+input,select{display:block;width:100%;padding:10px;font:inherit;color:inherit;background:white;border:1px solid #8da49e;border-radius:8px}
+@media(max-width:680px){main{grid-template-columns:1fr}}
+#leave{font-size:14px;background:transparent;border:1px solid #53766d;color:#124842;margin:0}
+#journey:not([hidden]){display:flex;gap:8px;padding:0;list-style:none;margin:24px 0 0}
+#journey li{flex:1;font-size:14px;padding:10px 0;border-top:4px solid #c7d6ce;color:#536762}
+#journey [aria-current]{border-color:#157962;color:#103e39;font-weight:bold}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c88726;outline-offset:3px}
+@media(max-width:680px){h1{margin:24px 0 12px}main{margin-top:12px}#journey li{font-size:13px}aside{padding:18px}aside h2{font-size:20px}}

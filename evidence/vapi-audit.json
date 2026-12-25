@@ -1,0 +1,12 @@
+{
+  "non_silent_bytes": 319360,
+  "turns": 10,
+  "mismatches": [
+    "intent",
+    "product",
+    "initial_quantity",
+    "correction",
+    "readback"
+  ],
+  "gateway": "blocked"
+}

@@ -18,7 +18,18 @@ class Call(BaseModel):
 class Wrapped(Candidate):
     call: Call
 
-def receiver(key: bytes, agent: str, lookup, enqueue):
+class Inbound(Call):
+    call_type: Literal['phone_call']
+    direction: Literal['inbound']
+    to_number: str = Field(pattern=r'^\+[1-9][0-9]{6,14}$')
+
+class PhoneReview(Candidate):
+    call: Inbound
+
+def receiver(key: bytes, agent: str, lookup, enqueue, *, inbound_number=None):
+    if inbound_number is not None and not re.fullmatch(r'\+[1-9][0-9]{6,14}',inbound_number):
+        raise ValueError('invalid inbound destination')
+    envelope=PhoneReview if inbound_number else Wrapped
     if len(key)<16 or not agent:
         raise ValueError('missing integration configuration')
     app=FastAPI(docs_url=None,redoc_url=None,openapi_url=None)
@@ -40,12 +51,15 @@ def receiver(key: bytes, agent: str, lookup, enqueue):
         if not hmac.compare_digest(expected,m[2]):
             raise HTTPException(403)
         try:
-            event=Wrapped.model_validate_json(bytes(raw))
+            event=envelope.model_validate_json(bytes(raw))
         except ValidationError:
             raise HTTPException(422,'invalid review request') from None
         if event.call.agent_id!=agent:
             raise HTTPException(403)
-        session=uuid5(NAMESPACE_URL,f'urn:bvg:retell:v1:{agent}:{event.call.call_id}')
+        if inbound_number and event.call.to_number!=inbound_number:
+            raise HTTPException(403)
+        scope='phone:v1' if inbound_number else 'v1'
+        session=uuid5(NAMESPACE_URL,f'urn:bvg:retell:{scope}:{agent}:{event.call.call_id}')
         projected=event.model_dump(exclude={'call'})
         try:
             draft=await run_in_threadpool(review_event,session,projected,lookup)
