@@ -1,77 +1,51 @@
-# Fenmere | Business Voice Gateway
-English UK HVAC RFQ lab. Synthetic, single local caller identity. No live orders, quotes, payment, stock or customer lookup. See PROJECT_STATE.md, ROADMAP.md, docs/ADR.md and docs/PROGRESS_LOG_FA.md.
+# AI Voice Gateway
 
-## Windows lab
-Run PowerShell 7 from this folder. This desktop already has .deps. For a fresh isolated copy use Python 3.12 x64 and install requirements.lock into .deps using pip --target .deps -r requirements.lock. Use the same user for all processes. Do not copy runtime to a new host. Do not share the machine or deploy as a service.
-~~~powershell
-$p = 'C:/Users/BahaRayaneh/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe'
-$env:PYTHONPATH='.deps;.'
-& $p lab.py
-~~~
-The database runs in the foreground on 127.0.0.1:55487. In a second terminal repeat the first two lines then run
-~~~powershell
-& $p gateway.py
-~~~
-If already active, check http://127.0.0.1:8765/health first. A stale PID needs investigation. Never delete a PID file or stop an unrelated process. Stop Gateway with Ctrl+C in its own console then run `& $p lab.py stop` from the project. Set INTAKE=off or REVIEW=off in the process environment before restart to disable intake or desk writes. .env.example is illustrative. External transport is absent by design.
+**Fenmere** is a private demo for UK HVAC teams that handle requests for quotation (RFQs). It turns a spoken enquiry into a line that a caller can check and an operator can review.
 
-## Synthetic walkthrough
-Open http://127.0.0.1:8765/ in separate tabs. Use the matching generated runtime/caller.key, desk.key or verifier.key privately in the Lab key field. Never send or capture keys. The local identities are simulated roles. Only use the provided synthetic WAVs with this lab. Do not authorize personal recording.
-1. Caller enters "quote filter" then loads runtime/clip3.wav. Look for an unverified F50 proposal and disabled confirmation.
-2. Desk opens Review queue, replays the clip and uses Correct with "quote F50 2 each". Match the ticket. Caller selects Check corrections then confirms the displayed revision. An ambiguous request belongs in callback, where desk acknowledges it.
-3. Verifier refreshes queue and attests a simulated contact check. Desk refreshes and approves review only. The HTTP app has no external delivery button.
-4. New enquiry starts a new ticket without losing history. For a complete reset use a fresh checkout with a new runtime after stopping this lab. Preserve the previous runtime separately under access control. Never reset P02.
+> “I need fifty Filter 15 units.”
+>
+> The product is **F15**. The quantity is **50**. If the caller changes the quantity, the product code should stay the same.
 
-## Verification
-In a third PowerShell session with the same variables, run tests in sequence against the isolated service. These append synthetic cases. The mailbox test expects an empty pending queue. Only the explicit P02 command below creates P02 test records. Browser tests use installed Chrome and Node Playwright.
-~~~powershell
-& $p tests/check.py
-& $p tests/mail.py
-& $p tests/receipt.py
-& $p tests/evaluate.py
-& $p tests/compare.py
-& $p tests/sip_lab.py
-& $p tests/load.py
-& $p tests/restore.py
-$env:NODE_PATH='C:/Users/BahaRayaneh/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'
-node tests/browser.cjs
-node tests/latency.cjs
-& $p commercial.py
-~~~
-Run `& $p voicemail.py ([guid]::NewGuid()) clip0.wav` for one synthetic delivery. Save and reuse the GUID for a retry. Running voicemail.py with no argument services up to ten jobs and expires old audio. No background scheduler.
-Opt-in only after the browser test and integrity checks, from this approved desktop
-~~~powershell
-& $p tests/p02.py 'C:/Users/BahaRayaneh/AppData/Local/P02Second/app' --exercise --browser
-~~~
-The runner snapshots selected tracked files via git show, checks the exact clean commit and uses ASGI TestClient with a test-only database factory. The default dry run omits --exercise and --browser. A lost receipt freezes delivery. Reconcile manually against SHA, ticket, operator and actual timeline before clearing any unknown outcome. Never retry by changing the payload.
+The [v1.0 demo](https://github.com/mahdi-eqbal/ai-voice-gateway/tree/v1.0-demo) uses fictional enquiries. Approval records a local review result. It does not issue a quotation, reserve stock, take payment or place an order.
 
-## Scope
-See docs/requirements.md for API and safety. Server and UI are prototype code. Pinned dependencies reflect this host, not a vulnerability assessment. Do not redistribute speech binaries, models or recordings before licence review.
+## Follow an enquiry
 
-## Guided voice update
-Before using a fresh runtime, build synthetic references from this project root after creating runtime with lab.py. Use the same Python environment as above.
-~~~powershell
-& $p -m src.acoustic
-& $p tests/dialog.py
-node tests/dialog.cjs
-node tests/handsfree.cjs --regression
-& $p tests/cancel.py
-& $p tests/turn_safety.py
-& $p tests/voices.py
-& $p tests/novel.py
-& $p tests/paired.py rerun
-& $p tests/shift.py
-node tests/device.cjs
-~~~
-The generated bank, noisy, phone and dialog NPZs stay in runtime. No template bank means grammar-only fallback with materially weaker recognition. Run the builder as a standalone process. Its input is locally generated speech, no microphone or existing customer data. Tests write local evidence.
+| Stage | What happens |
+| --- | --- |
+| Capture | The caller opens a time-limited invitation and speaks the product and quantity in separate turns. |
+| Check | The gateway reads back the proposed line. The caller can correct it, cancel or ask the desk for help. Unverified details require clarification. |
+| Submit | The caller explicitly sends the enquiry for review. The operator checks the line and returns it for confirmation. |
+| Verify | The caller confirms the current revision. A verifier reviews it, and the caller can refresh the status on mobile to see the outcome. |
 
-The main lab retains synthetic media. Use the caller key and Guided conversation with synthetic inputs only. Start guided call begins a new ticket, listens after each completed prompt and stops on review, callback, cancel, silence, page hiding, interruption or the 8-turn limit. Push-to-talk also works with the context checkbox. Example sequence is quote filter → filter fifteen → fifteen each → change quantity to fifty each → change product to valve twenty → yes. Use human for a callback or cancel to close. Voice yes has no commercial authority. Desk users can review each turn under Turn history before entering the full correction.
+## How Fenmere works with P02
 
-For hardware only, visit http://127.0.0.1:8765/device in a private quiet room with speaker output low. This separate diagnostic does not use a lab key, upload or persist sound. Click once and grant microphone access. Listen for four tones. Report the audible count and displayed count separately. It cannot certify speech accuracy, echo handling or latency.
+[**P02 · AI Opportunity to Order**](https://github.com/mahdi-eqbal/p02-ai-opportunity-to-order) is a separate private project. Fenmere handles the conversation and the caller’s confirmation. P02 provides the downstream case review workflow. The standard mobile demo runs independently of P02.
 
-## Android hardware preflight
-Run phone.py with the above Python from this folder. In desktop Chrome use chrome://inspect/#devices and USB forwarding from port 8771 to 127.0.0.1:8771. On the trusted Android device open http://localhost:8771/ in Chrome. Only static diagnostics are available. Disable forwarding and USB debugging afterwards. Do not expose the Gateway or forward its port. tests/phone.cjs checks the synthetic loop at mobile width. Physical Android pending.
+The [integration runner](tests/p02.py) loads selected P02 modules from pinned commit [80a288a](https://github.com/mahdi-eqbal/p02-ai-opportunity-to-order/commit/80a288a5e15f953ccd671db3d34a168335610a5e) into an isolated test database. It submits a synthetic text enquiry for E03 review and reads the resulting case through the in-process API. It leaves the original P02 checkout and database untouched.
 
-### Android conversation practice
-With phone.py active and the existing 8771 reverse connection, visit http://127.0.0.1:8771/talk on the phone. Root remains a static tone check. Only the owner may use their own voice in this explicitly scoped test, in private with fictitious phrases only. Start each turn manually and wait for playback to finish. Stop clears the screen and cancels capture. Each clip is sent to the desktop via ADB forwarding, up to 8 seconds, processed in memory without application-level audio/transcript persistence. Signed state has a three-minute lifetime and a ten-turn ceiling. No ledger, case creation, service accounts or outbound processing. No pilot use. Close the tab, press Enter in the connector and disable wireless debugging when finished.
+The gateway associates a delivery receipt with the ticket and its contents. Replaying the same submission should return the same receipt. A changed payload is rejected. If delivery is uncertain, the desk must reconcile the case before retrying. The exercise stops at review and never invokes order execution.
 
-For the optional phone readback recognizer run python -m src.assent from the project root using the configured lab Python after building the acoustic bank. A blank readback keeps prior slots for retry. Say yes correct to finish a practice or no to correct. Only the ephemeral phone path uses this recognizer.
+See the [guided handoff](evidence/guided-p02.json) and [mobile replay](evidence/mobile-f49fe17085-replay-p02.json) for recorded examples.
+
+## Run a private demonstration
+
+On the configured Windows host, launch [Start-Fenmere.cmd](Start-Fenmere.cmd) and open the [local operator desk](http://127.0.0.1:8765/). The launcher expects the existing PostgreSQL database, local runtime, owner configuration and saved Cloudflare Tunnel credentials.
+
+1. Allow the guest through Cloudflare Access and create a 30-minute invitation with [New-CustomerInvite.cmd](New-CustomerInvite.cmd).
+2. Open the full invitation on the guest’s phone. If the portal requests an invitation after sign-in, reopen the full link in the same tab.
+3. Start the voice demo. Say “Filter fifteen” and then “Fifty each” at the respective prompts. Check **F15 × 50** before sending it to the desk.
+4. Complete the review, refresh the mobile status and revoke the invitation with [Revoke-Customer.cmd](Revoke-Customer.cmd). Remove the temporary guest permission from Cloudflare Access.
+
+For an offline walkthrough, extract the separately distributed **Customer-Preview.zip** and open **Start.html**. The recorded examples run without a live desk.
+
+## Project guide
+
+| Resource | Purpose |
+| --- | --- |
+| [Customer overview](docs/Fenmere.pdf) · [Presenter notes](docs/Presenter.pdf) | One-page introduction and five-minute walkthrough |
+| [Local lab reference](docs/LAB_REFERENCE.md) | Development setup, synthetic fixtures, device exercises and optional P02 checks |
+| [Architecture decisions](docs/ADR.md) · [Requirements](docs/requirements.md) | Design rationale, roles and review rules |
+| [Evidence index](evidence/INDEX.md) | Recorded checks and their scope |
+| [Recovery guide](docs/RECOVERY_SHOW_FA.md) · [Dependency review](docs/DEPENDENCY_REVIEW_FA.md) | Operator recovery instructions and outstanding dependency findings, in Persian |
+
+Keep credentials, invitation links, recordings and database files out of Git. Use only fictional details in demonstrations.
